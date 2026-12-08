@@ -22,7 +22,13 @@ if (process.env.SKIP_NODE_CHECK) {
   process.exit(0);
 }
 
-if (current !== REQUIRED_NODE_VERSION) {
+// Vercel only lets a project pick a major version and controls the minor and
+// patch itself, so only the major can be enforced there.
+const isSupported = process.env.VERCEL
+  ? current.split(".")[0] === REQUIRED_NODE_VERSION.split(".")[0]
+  : current === REQUIRED_NODE_VERSION;
+
+if (!isSupported) {
   console.error(
     styleText(
       "red",

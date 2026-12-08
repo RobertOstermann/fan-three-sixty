@@ -2,6 +2,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { ApiCall } from "@/components/custom/ApiCall";
+import { LegalLinks } from "@/components/custom/LegalLinks";
 import { ThemeController } from "@/components/custom/ThemeController";
 import { Button } from "@/components/shadcn/ui/button";
 import { authClient } from "@/helper/auth";
@@ -29,6 +30,7 @@ function HomePage() {
   return (
     <main className="mx-auto flex max-w-md flex-col items-start gap-4 p-8">
       <h1 className="text-2xl font-semibold">{t("pages.home.title")}</h1>
+      <p>{t("pages.home.description")}</p>
 
       {session.data ? (
         <>
@@ -55,6 +57,7 @@ function HomePage() {
       <ApiCall name="me" query={me} />
 
       <ThemeController variant="button" />
+      <LegalLinks />
     </main>
   );
 }

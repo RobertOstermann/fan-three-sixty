@@ -75,6 +75,10 @@
     },
     "theme_controller": {
       "toggle": "Toggle Theme"
+    },
+    "legal_links": {
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Service"
     }
   },
   "form": {
@@ -95,7 +99,8 @@
       "sign_out": "Sign out",
       "signed_in_as": "Signed in as {{email}}",
       "title": "FanThreeSixty",
-      "call": "Call {{name}}"
+      "call": "Call {{name}}",
+      "description": "A demonstration app for tracking everyday work in an organization."
     },
     "sign_in": {
       "email": "Email",
@@ -107,6 +112,58 @@
       "sign_up": "Create account",
       "social_error": "Google sign-in did not complete. Please try again.",
       "title": "Sign in"
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "intro": "This application is a demonstration project built for a job interview. It is run by its developer as an individual, not by or on behalf of any company.",
+      "collect": {
+        "heading": "What is collected",
+        "body": "When you sign in with Google, the app receives your name, email address and profile picture. When you create an account with email and password, it receives your email address and password. The password is stored only in hashed form. The sign-in service also records session details such as your IP address and browser type."
+      },
+      "use": {
+        "heading": "How it is used",
+        "body": "This information is used only to sign you in and to show you your own account. It is not sold, used for advertising or used to train models. Google account data is not used for any other purpose."
+      },
+      "storage": {
+        "heading": "Where it is stored",
+        "body": "Account data is stored with Neon, which provides the database and sign-in service. It is shared with no one else, apart from the providers needed to host the app or where the law requires it."
+      },
+      "cookies": {
+        "heading": "Cookies and local storage",
+        "body": "The app uses cookies to keep you signed in and stores your theme choice in your browser. It uses no advertising or tracking cookies."
+      },
+      "deletion": {
+        "heading": "Retention and deletion",
+        "body": "Data is kept while the demonstration is running. To have your account and data deleted, email the support address shown on the Google sign-in screen. You can also remove the app's access in your Google Account settings."
+      }
+    },
+    "terms": {
+      "title": "Terms of Service",
+      "intro": "By using this application you agree to these terms.",
+      "purpose": {
+        "heading": "Demonstration only",
+        "body": "This is a demonstration project built for a job interview. It is not a commercial service. Do not enter confidential or sensitive information."
+      },
+      "use": {
+        "heading": "Acceptable use",
+        "body": "Do not misuse the app, try to access other people's data, or disrupt the service."
+      },
+      "warranty": {
+        "heading": "No warranty",
+        "body": "The app is provided as is, without warranties of any kind. To the extent the law allows, the developer is not liable for any loss arising from its use."
+      },
+      "changes": {
+        "heading": "Changes and availability",
+        "body": "The app, these terms and your access may change or end at any time, and stored data may be deleted without notice."
+      },
+      "contact": {
+        "heading": "Contact",
+        "body": "For questions, email the support address shown on the Google sign-in screen."
+      }
+    },
+    "legal": {
+      "home": "Back to home",
+      "updated": "Last updated December 8, 2026"
     }
   },
   "text": {

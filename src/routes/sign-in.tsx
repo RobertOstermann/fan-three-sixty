@@ -2,6 +2,7 @@ import { useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { z } from "zod";
 
+import { LegalLinks } from "@/components/custom/LegalLinks";
 import { Button } from "@/components/shadcn/ui/button";
 import { Divider } from "@/components/shadcn/ui/custom/divider";
 import { authClient } from "@/helper/auth";
@@ -117,6 +118,8 @@ function SignInPage() {
           isSignUp ? "pages.sign_in.have_account" : "pages.sign_in.no_account",
         )}
       </Button>
+
+      <LegalLinks />
     </main>
   );
 }
