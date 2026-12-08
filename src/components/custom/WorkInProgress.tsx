@@ -16,7 +16,7 @@ const KERNELS = [
 ];
 
 type Props = {
-  page: "admin" | "manage" | "queue" | "order";
+  page: "admin" | "manage" | "order";
 };
 
 /** Stands in for a page that is not built yet, listing what it will do. */

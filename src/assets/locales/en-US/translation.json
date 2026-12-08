@@ -287,6 +287,8 @@
       "active": "Open",
       "inactive": "Closed",
       "edit": "Edit details",
+      "owner": "Owner: {{name}} ({{email}})",
+      "no_owner": "No owner",
       "tabs": {
         "label": "Stand sections",
         "menu": "Menu",
@@ -338,7 +340,35 @@
     },
     "queue": {
       "title": "Order queue",
-      "description": "Soon incoming orders will appear here, ready to start and complete."
+      "description": "Start and complete your stand's orders.",
+      "load_error": "The orders could not be loaded.",
+      "retry": "Try again",
+      "order": "Order #{{id}}",
+      "item": "{{quantity}} × {{name}}",
+      "tabs": {
+        "label": "Order status",
+        "pending": "New",
+        "in_progress": "In progress",
+        "completed": "Completed"
+      },
+      "empty": {
+        "pending": "No new orders.",
+        "in_progress": "Nothing is being made.",
+        "completed": "No completed orders yet."
+      },
+      "advance": {
+        "in_progress": "Start order",
+        "completed": "Mark completed",
+        "pending": "Move back to New"
+      },
+      "customer": "{{name}} · {{ticket}}",
+      "move_error": "The order could not be updated. It may have already moved.",
+      "back": {
+        "pending": "Move back to New",
+        "in_progress": "Move back to In progress",
+        "completed": "Move back to Completed"
+      },
+      "refresh": "Refresh"
     },
     "order": {
       "title": "Order ahead",

@@ -22,6 +22,7 @@ import { MenuTable, StaffTable } from "@/components/stand/StandTables";
 import { DataTableSkeleton } from "@/components/tanstack/table/DataTableSkeleton";
 import { useTRPC } from "@/helper/trpc";
 import { tKey } from "@/i18n/constants";
+import { useTranslation } from "@/i18n/hooks";
 import { useToasts } from "@/store/local/toast/useToasts";
 
 type Removal =
@@ -33,13 +34,18 @@ type Props = {
   search: StandSearch;
   /** Shown above the title, such as a way back for admins */
   breadcrumb?: React.ReactNode;
+  /** Extra buttons beside the title */
+  actions?: React.ReactNode;
+  /** Names the owner under the title, for admins */
+  showOwner?: boolean;
 };
 
 /** A stand's details, menu, and staff, for its owner or an admin. */
 export function StandManager(props: Props) {
-  const { standId, search, breadcrumb } = props;
+  const { standId, search, breadcrumb, actions, showOwner } = props;
   const { tab = "menu", open } = search;
 
+  const { t } = useTranslation();
   const trpc = useTRPC();
   const navigate = useNavigate();
   const toasts = useToasts();
@@ -110,8 +116,14 @@ export function StandManager(props: Props) {
       <PageHeader
         breadcrumb={breadcrumb}
         title={data.name}
+        subtitle={
+          showOwner &&
+          (data.owner
+            ? t("pages.manage.owner", data.owner)
+            : t("pages.manage.no_owner"))
+        }
         actions={
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-4">
             <Badge variant={data.isActive ? "default" : "secondary"}>
               <Typography
                 text={
@@ -121,6 +133,7 @@ export function StandManager(props: Props) {
                 }
               />
             </Badge>
+            {actions}
             <Button variant="outline" onClick={() => setOpen("details")}>
               <Pencil />
               <Typography text="pages.manage.edit" />

@@ -58,7 +58,12 @@ export function AppSidebar({ viewer }: { viewer: Viewer }) {
         <SidebarHeader>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton size="lg" render={<Link to="/" />}>
+              {/* Branding only: styled like a menu button, but not interactive */}
+              <SidebarMenuButton
+                size="lg"
+                className="pointer-events-none"
+                render={<div />}
+              >
                 <Logo className="size-8 shrink-0" />
                 <span className="truncate font-semibold">
                   {t("pages.home.title")}

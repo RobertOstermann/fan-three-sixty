@@ -61,9 +61,10 @@ order's status until it is ready to pick up.
 - **Active stands:** customers only see stands that are active and not deleted.
 - **Order lines:** the item name and price are copied onto the order, and the
   server calculates the total. Money is stored in cents.
-- **Order status:** `pending` → `in_progress` → `completed`, forward only.
+- **Order status:** `pending` → `in_progress` → `completed`. Forward one
+  step at a time; staff can move an order back to fix a mistake.
 - **Order visibility:** staff and owners see only their own stands' orders.
-- **Updates:** the staff queue and customer status poll every 5 seconds.
+- **Updates:** no automatic updates yet; the staff queue has a refresh button.
 - **Payment:** none; customers pay at pickup.
 
 ### Data model
@@ -121,16 +122,18 @@ and translations.
 
 ## 4. Staff
 
-- [ ] Orders router: list by stand and status, advance status
-- [ ] Order queue for the user's stands, with polling
-- [ ] Seed a few orders to build against, since customers come next
+- [x] Orders router: list by stand and status, move between statuses
+- [x] Order queue for the user's stands, with a refresh button
+- [x] Board layout, with drag and drop on wider screens
+- [x] Admin: open any stand's queue from its page
+- [x] Seed a few orders to build against, since customers come next
 
 ## 5. Customer
 
 - [ ] List active stands, then a stand's menu
 - [ ] Cart with quantities, ticket code, and place order
 - [ ] Server checks the ticket, the stand, and the items, and sets the prices
-- [ ] Order status page with polling, limited to the customer's own orders
+- [ ] Order status page with a refresh button, limited to the customer's own orders
 
 ## 6. Deploy and finish
 
@@ -151,6 +154,7 @@ and translations.
 - Payments
 - Owning or working at more than one stand
 - Email invitations for people who have not signed in yet
-- Pickup times, notifications, and push updates instead of polling
+- Poll the staff queue and customer order status every 5 seconds
+- Pickup times, notifications, and push updates
 - Inventory and sold-out items
 - Server-side pagination and filtering

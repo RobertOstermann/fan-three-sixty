@@ -37,7 +37,7 @@ export const standRouter = router({
     const stand = await db.orm.public.Stand.first({ id: standId });
     if (!stand || stand.deletedAt) throw new TRPCError({ code: "NOT_FOUND" });
 
-    const [items, staff] = await Promise.all([
+    const [items, staff, owner] = await Promise.all([
       db.orm.public.MenuItem.where({ standId })
         .where((item) => item.deletedAt.isNull())
         .orderBy((item) => item.name.asc())
@@ -45,12 +45,18 @@ export const standRouter = router({
       db.orm.public.StandMember.where({ standId, role: "staff" })
         .include("user")
         .all(),
+      db.orm.public.StandMember.where({ standId, role: "owner" })
+        .include("user")
+        .first(),
     ]);
 
     return {
       id: stand.id,
       name: stand.name,
       isActive: stand.isActive,
+      owner: owner?.user
+        ? { name: owner.user.name, email: owner.user.email }
+        : null,
       items: items.map((item) => ({
         id: item.id,
         name: item.name,

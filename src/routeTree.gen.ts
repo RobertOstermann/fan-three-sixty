@@ -25,6 +25,7 @@ import { Route as AppAdminStandIdRouteImport } from './routes/_app/admin_.$stand
 import { Route as AppAdminUsersRouteImport } from './routes/_app/admin_.users'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
 import { Route as ApiTrpcSplatRouteImport } from './routes/api/trpc.$'
+import { Route as AppAdminStandIdQueueRouteImport } from './routes/_app/admin_.$standId_.queue'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -105,6 +106,11 @@ const ApiTrpcSplatRoute = ApiTrpcSplatRouteImport.update({
   path: '/api/trpc/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppAdminStandIdQueueRoute = AppAdminStandIdQueueRouteImport.update({
+  id: '/admin_/$standId_/queue',
+  path: '/admin/$standId/queue',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -122,6 +128,7 @@ export interface FileRoutesByFullPath {
   '/admin/users': typeof AppAdminUsersRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/trpc/$': typeof ApiTrpcSplatRoute
+  '/admin/$standId/queue': typeof AppAdminStandIdQueueRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -139,6 +146,7 @@ export interface FileRoutesByTo {
   '/admin/users': typeof AppAdminUsersRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/trpc/$': typeof ApiTrpcSplatRoute
+  '/admin/$standId/queue': typeof AppAdminStandIdQueueRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -158,6 +166,7 @@ export interface FileRoutesById {
   '/_app/admin_/users': typeof AppAdminUsersRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/trpc/$': typeof ApiTrpcSplatRoute
+  '/_app/admin_/$standId_/queue': typeof AppAdminStandIdQueueRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -177,6 +186,7 @@ export interface FileRouteTypes {
     | '/admin/users'
     | '/api/auth/$'
     | '/api/trpc/$'
+    | '/admin/$standId/queue'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -194,6 +204,7 @@ export interface FileRouteTypes {
     | '/admin/users'
     | '/api/auth/$'
     | '/api/trpc/$'
+    | '/admin/$standId/queue'
   id:
     | '__root__'
     | '/'
@@ -212,6 +223,7 @@ export interface FileRouteTypes {
     | '/_app/admin_/users'
     | '/api/auth/$'
     | '/api/trpc/$'
+    | '/_app/admin_/$standId_/queue'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -340,6 +352,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiTrpcSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_app/admin_/$standId_/queue': {
+      id: '/_app/admin_/$standId_/queue'
+      path: '/admin/$standId/queue'
+      fullPath: '/admin/$standId/queue'
+      preLoaderRoute: typeof AppAdminStandIdQueueRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
@@ -351,6 +370,7 @@ interface AppRouteChildren {
   AppViewAsRoute: typeof AppViewAsRoute
   AppAdminStandIdRoute: typeof AppAdminStandIdRoute
   AppAdminUsersRoute: typeof AppAdminUsersRoute
+  AppAdminStandIdQueueRoute: typeof AppAdminStandIdQueueRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
@@ -361,6 +381,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppViewAsRoute: AppViewAsRoute,
   AppAdminStandIdRoute: AppAdminStandIdRoute,
   AppAdminUsersRoute: AppAdminUsersRoute,
+  AppAdminStandIdQueueRoute: AppAdminStandIdQueueRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)

@@ -1,5 +1,6 @@
 import { getViewer, isRemoved } from "@/server/access/viewer";
 import { accountsRouter } from "./accountsRouter";
+import { ordersRouter } from "./ordersRouter";
 import { standRouter } from "./standRouter";
 import { standsRouter } from "./standsRouter";
 import { publicProcedure, router } from "./trpc";
@@ -15,6 +16,7 @@ export const appRouter = router({
   isRemoved: publicProcedure.query(({ ctx }) =>
     isRemoved(ctx.request, ctx.responseHeaders),
   ),
+  orders: ordersRouter,
   stand: standRouter,
   stands: standsRouter,
   users: usersRouter,
