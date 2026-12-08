@@ -98,7 +98,7 @@ function StandForm(
   const options = {
     onSuccess: () => {
       onSaved();
-      // Owners decide who an admin can "view as"
+      // Owners decide who an admin can impersonate
       void refreshViewer();
     },
     onError: (error: { message: string; data?: { code?: string } | null }) =>

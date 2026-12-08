@@ -1,13 +1,13 @@
 import { getViewer } from "@/server/access/viewer";
 import { accountsRouter } from "./accountsRouter";
 import { customerRouter } from "./customerRouter";
+import { impersonateRouter } from "./impersonateRouter";
 import { ordersRouter } from "./ordersRouter";
 import { profileRouter } from "./profileRouter";
 import { standRouter } from "./standRouter";
 import { standsRouter } from "./standsRouter";
 import { publicProcedure, router } from "./trpc";
 import { usersRouter } from "./usersRouter";
-import { viewAsRouter } from "./viewAsRouter";
 
 export const appRouter = router({
   accounts: accountsRouter,
@@ -21,7 +21,7 @@ export const appRouter = router({
   stand: standRouter,
   stands: standsRouter,
   users: usersRouter,
-  viewAs: viewAsRouter,
+  impersonate: impersonateRouter,
 });
 
 export type AppRouter = typeof appRouter;

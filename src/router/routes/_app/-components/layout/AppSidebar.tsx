@@ -30,7 +30,7 @@ import {
   useSidebar,
 } from "@/components/shadcn/ui/sidebar";
 import { appHotkeys } from "@/helper/tanstack/tanstackHotkeys";
-import { ROLE_PAGES, switchView } from "@/helper/view";
+import { ROLE_PAGES, switchImpersonation } from "@/helper/view";
 import { usePersistStore } from "@/store/persistStore";
 
 export function AppSidebar({ viewer }: { viewer: Viewer }) {
@@ -99,16 +99,16 @@ export function AppSidebar({ viewer }: { viewer: Viewer }) {
               <Typography text="components.nav.account" />
             </SidebarGroupLabel>
             <SidebarMenu>
-              {viewer.isViewingAs && (
+              {viewer.isImpersonating && (
                 <SidebarMenuItem>
                   <SidebarMenuButton
                     variant="outline"
-                    tooltip="components.view_as.back"
-                    onClick={() => switchView(undefined)}
+                    tooltip="components.impersonate.back"
+                    onClick={() => switchImpersonation(undefined)}
                   >
                     <Undo2 />
                     <SidebarMenuButtonLabel>
-                      <Typography text="components.view_as.back" />
+                      <Typography text="components.impersonate.back" />
                     </SidebarMenuButtonLabel>
                   </SidebarMenuButton>
                 </SidebarMenuItem>

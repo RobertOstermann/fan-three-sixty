@@ -1,5 +1,5 @@
 /**
- * Who a person is and whom they may view the app as. Pure rules, shared by the
+ * Who a person is and whom they may impersonate. Pure rules, shared by the
  * server (which enforces them) and the browser (which only displays them).
  */
 
@@ -9,8 +9,8 @@ export type Role = "admin" | "owner" | "staff" | "customer";
 export type View =
   { role: "admin" | "customer" } | { role: "owner" | "staff"; standId: number };
 
-/** The cookie holding the id of the person being viewed as */
-export const VIEW_COOKIE = "view_as";
+/** The cookie holding the id of the person being impersonated */
+export const IMPERSONATE_COOKIE = "impersonate";
 
 /** A person's highest role. */
 export function getOwnView(
@@ -26,10 +26,10 @@ export function getOwnView(
 }
 
 /**
- * Whether someone may use the app as another person: admins as anyone but an
- * admin, owners as their stand's staff.
+ * Whether someone may impersonate another person: admins anyone but an admin,
+ * owners their stand's staff.
  */
-export function canViewAs(actor: View, target: View) {
+export function canImpersonate(actor: View, target: View) {
   if (actor.role === "admin") return target.role !== "admin";
 
   return (

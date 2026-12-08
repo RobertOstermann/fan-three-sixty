@@ -13,7 +13,7 @@ import type { Viewer } from "@/router/routes/_app/+layout";
 import { useSidebar } from "@/components/shadcn/ui/sidebar";
 import { authClient } from "@/helper/auth";
 import { useUserShortcuts } from "@/helper/shortcuts/useUserShortcuts";
-import { ROLE_PAGES, switchView } from "@/helper/view";
+import { ROLE_PAGES, switchImpersonation } from "@/helper/view";
 import { useTranslation } from "@/i18n/hooks";
 import { useLocalStore } from "@/store/localStore";
 import { usePersistStore } from "@/store/persistStore";
@@ -24,12 +24,12 @@ function useBuildGroups(viewer: Viewer): ShortcutActionGroup[] {
   const openShortcuts = useLocalStore(
     (state) => state.shortcutsDialog.setIsOpen,
   );
-  const { view, canViewAs } = viewer;
+  const { view, canImpersonate } = viewer;
 
   const pagePaths = [
     ...ROLE_PAGES[view.role],
     "/profile" as const,
-    ...(canViewAs ? (["/view-as"] as const) : []),
+    ...(canImpersonate ? (["/impersonate"] as const) : []),
   ];
   const pages = pagePaths.map((to): ShortcutAction => ({
     id: to,
@@ -55,7 +55,7 @@ function useBuildGroups(viewer: Viewer): ShortcutActionGroup[] {
       label: "components.nav.sign_out",
       run: async () => {
         await authClient.signOut();
-        switchView(undefined);
+        switchImpersonation(undefined);
       },
     },
   ];

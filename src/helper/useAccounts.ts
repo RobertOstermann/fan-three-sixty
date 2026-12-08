@@ -2,7 +2,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 
 import { useTRPC } from "@/helper/trpc";
-import { switchView } from "@/helper/view";
+import { switchImpersonation } from "@/helper/view";
 import { useToasts } from "@/store/local/toast/useToasts";
 
 /** The accounts signed in on this browser, and how to change between them. */
@@ -21,7 +21,7 @@ export function useAccounts() {
     trpc.accounts.switch.mutationOptions({
       meta: { invalidate: false },
       // Reloads, so nothing cached for the previous account survives
-      onSuccess: () => switchView(undefined),
+      onSuccess: () => switchImpersonation(undefined),
       onError: () => {
         void list.refetch();
         toasts.queue({ text: "components.accounts.switch_error" });

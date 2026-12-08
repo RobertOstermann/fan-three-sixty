@@ -11,12 +11,12 @@ Fans miss part of the event waiting in concession lines, and stands lose sales
 to people who give up. Fans pre-order from a stand and watch the
 order's status until it is ready to pick up.
 
-| Role     | Applies to | Can do                                                 |
-| -------- | ---------- | ------------------------------------------------------ |
-| Customer | Everyone   | Choose an active stand, order, follow it            |
-| Staff    | One stand  | See the stand's orders, move them along                |
-| Owner    | One stand  | Staff abilities, plus edit the stand, menu, and staff  |
-| Admin    | The app    | Manage stands and users, plus all of the above         |
+| Role     | Applies to | Can do                                                |
+| -------- | ---------- | ----------------------------------------------------- |
+| Customer | Everyone   | Choose an active stand, order, follow it              |
+| Staff    | One stand  | See the stand's orders, move them along               |
+| Owner    | One stand  | Staff abilities, plus edit the stand, menu, and staff |
+| Admin    | The app    | Manage stands and users, plus all of the above        |
 
 ### Decisions
 
@@ -41,12 +41,12 @@ order's status until it is ready to pick up.
   (`StandMember.userId` is unique), and a stand has one owner. Deleting a stand
   removes its memberships. Anyone can still order as a customer.
 - **Ordering:** every role has the order page and can order for themselves.
-- **View as:** admins can use the app as any person who is not an admin, and
+- **Impersonate:** admins can use the app as any person who is not an admin, and
   owners as their stand's staff. They get that person's role, stand, orders, and
   profile, and what they do is saved as that person's.
 
   The server enforces it: the browser sends the chosen person's id with each
-  request, and the server checks that the real user may view as them.
+  request, and the server checks that the real user may impersonate them.
 
 - **Tickets:** customers don't enter one. The server generates a random
   six-character ticket code for each order, shown to the customer and staff.
@@ -97,9 +97,9 @@ and translations.
 - [x] `npm run db:emit`, `npm run db:plan`, `npm run db:migrate`
 - [x] Create the `User` row on first sign-in
 - [x] `adminProcedure`, plus stand-level checks for staff and owners
-- [x] Server resolves the real user and the viewed person on each request
+- [x] Server resolves the real user and the impersonated person on each request
 - [x] Role-aware navigation and route guards
-- [x] "View as" page, clearing cached queries on each switch
+- [x] Impersonate page, clearing cached queries on each switch
 - [x] Set the first admin: `npm run db:role -- <email> admin`
 
 ## 3. Admin and owner

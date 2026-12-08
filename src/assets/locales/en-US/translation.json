@@ -99,8 +99,8 @@
       "tools": "Tools",
       "users": "Users"
     },
-    "view_as": {
-      "title": "View as",
+    "impersonate": {
+      "title": "Impersonate",
       "roles": {
         "admin": "Admin",
         "owner": "Owner",
@@ -108,7 +108,7 @@
         "customer": "Customer"
       },
       "back": "Back to your account",
-      "viewing": "Viewing as {{role}}"
+      "impersonating": "Impersonating {{role}}"
     },
     "shortcut_actions": {
       "pages": "Pages",
@@ -193,7 +193,7 @@
       },
       "cookies": {
         "heading": "Cookies and local storage",
-        "body": "The app uses cookies to keep you signed in, including to any other accounts you add, and to remember which role you are viewing. Your theme, sidebar and keyboard shortcuts are stored in your browser. It uses no advertising or tracking cookies."
+        "body": "The app uses cookies to keep you signed in, including to any other accounts you add, and to remember who you are impersonating. Your theme, sidebar and keyboard shortcuts are stored in your browser. It uses no advertising or tracking cookies."
       },
       "deletion": {
         "heading": "Retention and deletion",
@@ -476,16 +476,16 @@
       "name_description": "Stands see this name on your orders.",
       "error": "Your name could not be saved."
     },
-    "view_as": {
-      "title": "View as",
+    "impersonate": {
+      "title": "Impersonate",
       "description": "Use the app as another person: their role, stand, and orders. What you do is saved as theirs.",
       "name": "Name",
       "role": "Role",
       "stand": "Stand",
       "actions": "Actions",
-      "view": "View as",
-      "current": "Viewing",
-      "empty": "There is nobody to view as yet."
+      "start": "Impersonate",
+      "current": "Impersonating",
+      "empty": "There is nobody to impersonate yet."
     }
   },
   "seo": {

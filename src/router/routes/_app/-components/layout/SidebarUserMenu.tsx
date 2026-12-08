@@ -1,5 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { ChevronsUpDown, Eye, LogOut, UserPlus, UserRound } from "lucide-react";
+import {
+  ChevronsUpDown,
+  LogOut,
+  UserPlus,
+  UserRound,
+  VenetianMask,
+} from "lucide-react";
 
 import type { Viewer } from "@/router/routes/_app/+layout";
 
@@ -22,17 +28,17 @@ import {
 } from "@/components/shadcn/ui/sidebar";
 import { authClient } from "@/helper/auth";
 import { useAccounts } from "@/helper/useAccounts";
-import { switchView } from "@/helper/view";
+import { switchImpersonation } from "@/helper/view";
 import { useTranslation } from "@/i18n/hooks";
 
 /**
- * The user button at the bottom of the sidebar. Shows the role being viewed,
- * and opens a menu to switch accounts, go to "View as", or sign out.
+ * The user button at the bottom of the sidebar. Shows the role in use, and
+ * opens a menu to switch accounts, impersonate someone, or sign out.
  */
 export function SidebarUserMenu({ viewer }: { viewer: Viewer }) {
   const { t } = useTranslation();
   const { isMobile } = useSidebar();
-  const { user, view, actor, isViewingAs } = viewer;
+  const { user, view, actor, isImpersonating } = viewer;
   const { accounts, switchTo, add } = useAccounts();
   const others = accounts.filter((account) => account.id !== actor.id);
 
@@ -56,15 +62,17 @@ export function SidebarUserMenu({ viewer }: { viewer: Viewer }) {
             <div className="grid flex-1 text-start leading-tight">
               <span className="truncate text-sm font-medium">{user.name}</span>
               <span className="truncate text-xs text-muted-foreground">
-                {isViewingAs ? (
+                {isImpersonating ? (
                   <Typography
-                    text="components.view_as.viewing"
+                    text="components.impersonate.impersonating"
                     textOptions={{
-                      role: t(`components.view_as.roles.${view.role}`),
+                      role: t(`components.impersonate.roles.${view.role}`),
                     }}
                   />
                 ) : (
-                  <Typography text={`components.view_as.roles.${view.role}`} />
+                  <Typography
+                    text={`components.impersonate.roles.${view.role}`}
+                  />
                 )}
               </span>
             </div>
@@ -76,11 +84,11 @@ export function SidebarUserMenu({ viewer }: { viewer: Viewer }) {
             align="end"
             sideOffset={8}
           >
-            {viewer.canViewAs && (
+            {viewer.canImpersonate && (
               <>
-                <DropdownMenuItem render={<Link to="/view-as" />}>
-                  <Eye />
-                  <Typography text="components.view_as.title" />
+                <DropdownMenuItem render={<Link to="/impersonate" />}>
+                  <VenetianMask />
+                  <Typography text="components.impersonate.title" />
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
               </>
@@ -110,7 +118,7 @@ export function SidebarUserMenu({ viewer }: { viewer: Viewer }) {
               onClick={async () => {
                 await authClient.signOut();
                 // Also forgets the chosen view
-                switchView(undefined);
+                switchImpersonation(undefined);
               }}
             >
               <LogOut />

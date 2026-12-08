@@ -1,5 +1,5 @@
 import type { Role } from "@/server/access/roles";
-import { VIEW_COOKIE } from "@/server/access/roles";
+import { IMPERSONATE_COOKIE } from "@/server/access/roles";
 
 /**
  * The pages each role can open, the first being where it lands. Everyone can
@@ -13,13 +13,13 @@ export const ROLE_PAGES = {
 } as const satisfies Record<Role, readonly string[]>;
 
 /**
- * Views as a person, or as yourself without one, and reloads so nothing cached
+ * Impersonates a person, or stops without one, and reloads so nothing cached
  * for the previous person survives. The server checks the cookie, so editing it
  * grants nothing.
  */
-export function switchView(userId: string | undefined) {
+export function switchImpersonation(userId: string | undefined) {
   const maxAge = userId ? "" : "; max-age=0";
 
-  document.cookie = `${VIEW_COOKIE}=${encodeURIComponent(userId ?? "")}; path=/; samesite=lax${maxAge}`;
+  document.cookie = `${IMPERSONATE_COOKIE}=${encodeURIComponent(userId ?? "")}; path=/; samesite=lax${maxAge}`;
   window.location.assign("/");
 }

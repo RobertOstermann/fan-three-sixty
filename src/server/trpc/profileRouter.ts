@@ -2,7 +2,7 @@ import { db } from "@/server/prisma/db";
 import { profileSchema } from "@/server/users/userSchema";
 import { protectedProcedure, router } from "./trpc";
 
-/** A person's own details, whatever role they are viewing as */
+/** A person's own details, even while impersonated */
 export const profileRouter = router({
   update: protectedProcedure
     .input(profileSchema)

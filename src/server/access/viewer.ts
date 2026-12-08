@@ -2,7 +2,7 @@ import { getSessionUser } from "@/server/auth";
 import { readCookies } from "@/server/cookies";
 import { db } from "@/server/prisma/db";
 import type { View } from "./roles";
-import { canViewAs, getOwnView, VIEW_COOKIE } from "./roles";
+import { canImpersonate, getOwnView, IMPERSONATE_COOKIE } from "./roles";
 
 type SessionUser = { id: string; email: string; name: string };
 
@@ -29,7 +29,7 @@ async function findView(user: { id: string; isAdmin: boolean }) {
   return getOwnView(user.isAdmin, membership);
 }
 
-/** The person being viewed as, if the actor may do that */
+/** The person being impersonated, if the actor may do that */
 async function findTarget(actorView: View, id: string | undefined) {
   if (!id) return null;
 
@@ -37,13 +37,13 @@ async function findTarget(actorView: View, id: string | undefined) {
   if (!target || target.deletedAt) return null;
   const view = await findView(target);
 
-  return canViewAs(actorView, view) ? { user: target, view } : null;
+  return canImpersonate(actorView, view) ? { user: target, view } : null;
 }
 
 /**
  * The signed-in person, and who the request acts as: themselves, or the person
- * they are viewing as. `viewer` is `null` when not signed in, or when an admin
- * deleted the person, which `isRemoved` tells apart.
+ * they are impersonating. `viewer` is `null` when not signed in, or when an
+ * admin deleted the person, which `isRemoved` tells apart.
  */
 async function findViewer(request: Request, responseHeaders: Headers) {
   const sessionUser = await getSessionUser(request, responseHeaders);
@@ -53,7 +53,7 @@ async function findViewer(request: Request, responseHeaders: Headers) {
   if (actor.deletedAt) return { viewer: null, isRemoved: true };
   const actorView = await findView(actor);
   // A forged or stale cookie falls back to the person themselves
-  const viewCookie = readCookies(request).get(VIEW_COOKIE);
+  const viewCookie = readCookies(request).get(IMPERSONATE_COOKIE);
   const target = await findTarget(
     actorView,
     viewCookie && decodeURIComponent(viewCookie),
@@ -68,8 +68,8 @@ async function findViewer(request: Request, responseHeaders: Headers) {
       view,
       /** Who actually signed in */
       actor: { id: actor.id, view: actorView },
-      isViewingAs: Boolean(target),
-      canViewAs: actorView.role === "admin" || actorView.role === "owner",
+      isImpersonating: Boolean(target),
+      canImpersonate: actorView.role === "admin" || actorView.role === "owner",
     },
     isRemoved: false,
   };

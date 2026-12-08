@@ -36,7 +36,7 @@ export function StandDetailsForm(props: FormSheetHandlers & { stand: Stand }) {
     trpc.stand.update.mutationOptions({
       onSuccess: () => {
         onSaved();
-        // The sidebar's "View as" shows stand names
+        // The Impersonate page shows stand names
         void refreshViewer();
       },
       onError: (error) =>

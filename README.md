@@ -38,8 +38,8 @@ Everyone, whatever their role, can also order for themselves.
 - **Order tracking:** progress steps for each order, with current and past
   orders.
 - **Stand setup:** clipart menu pictures, and a sample menu to fill an empty one.
-- **View as:** admins can use the app as anyone who is not an admin, and owners
-  as one of their staff. Handy for demoing every role from one account.
+- **Impersonate:** admins can use the app as anyone who is not an admin, and
+  owners as one of their staff. Handy for demoing every role from one account.
 - **Accounts:** stay signed in to several and switch between them, and change
   your name on the profile page.
 - **Comfort:** light and dark themes, and customizable keyboard shortcuts.
@@ -142,7 +142,7 @@ and Homebrew, install dependencies, and create `.env`.
 | -------------------- | -------------------------------------------------------------- |
 | `src/router`         | Router setup, pages, plus the `/api/trpc` and `/api/auth` APIs |
 | `src/server/trpc`    | tRPC routers                                                   |
-| `src/server/access`  | Roles, "View as", and permission checks                        |
+| `src/server/access`  | Roles, impersonation, and permission checks                    |
 | `src/server`         | Also auth, and order, stand, and user logic                    |
 | `src/server/prisma`  | Prisma contract (schema) and database client                   |
 | `src/components`     | shadcn, form, table, and shared components                     |

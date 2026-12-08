@@ -43,19 +43,19 @@ interactively on warnings or failures, so run the commands individually.
 
 ## Layout
 
-| Path                       | Contents                                   |
-| -------------------------- | ------------------------------------------ |
-| `src/router/routes`        | File-based pages and API routes            |
-| `src/router/components`    | Error, pending, and 404                    |
-| `src/router/utils`         | Route guards, page titles and link preview |
-| `src/server/trpc`          | `router.ts` (procedures), `trpc.ts` (base) |
-| `src/server/prisma`        | `contract.prisma` (schema), `db.ts`        |
-| `src/server/access`        | Roles, "view as", and permission checks    |
-| `src/components/shadcn`    | shadcn primitives                          |
-| `src/components/custom`    | Shared app components                      |
-| `src/components/tanstack`  | Form, table, and chart wrappers            |
-| `src/helper`               | Non-component utilities and library setup  |
-| `src/assets/locales/en-US` | Translations                               |
+| Path                       | Contents                                    |
+| -------------------------- | ------------------------------------------- |
+| `src/router/routes`        | File-based pages and API routes             |
+| `src/router/components`    | Error, pending, and 404                     |
+| `src/router/utils`         | Route guards, page titles and link preview  |
+| `src/server/trpc`          | `router.ts` (procedures), `trpc.ts` (base)  |
+| `src/server/prisma`        | `contract.prisma` (schema), `db.ts`         |
+| `src/server/access`        | Roles, impersonation, and permission checks |
+| `src/components/shadcn`    | shadcn primitives                           |
+| `src/components/custom`    | Shared app components                       |
+| `src/components/tanstack`  | Form, table, and chart wrappers             |
+| `src/helper`               | Non-component utilities and library setup   |
+| `src/assets/locales/en-US` | Translations                                |
 
 ## Conventions
 

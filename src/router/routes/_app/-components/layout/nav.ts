@@ -1,11 +1,11 @@
 import {
   ClipboardList,
-  Eye,
   ShoppingBag,
   Store,
   UserPen,
   Users,
   UtensilsCrossed,
+  VenetianMask,
 } from "lucide-react";
 
 /** How each signed-in page shows in the sidebar and search */
@@ -16,7 +16,7 @@ export const NAV_ITEMS = {
   "/queue": { label: "components.nav.queue", Icon: ClipboardList },
   "/order": { label: "components.nav.order", Icon: ShoppingBag },
   "/profile": { label: "components.nav.profile", Icon: UserPen },
-  "/view-as": { label: "components.view_as.title", Icon: Eye },
+  "/impersonate": { label: "components.impersonate.title", Icon: VenetianMask },
 } as const;
 
 /** The sidebar page a path belongs to: itself, or the page it sits under */

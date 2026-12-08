@@ -94,7 +94,7 @@ function UserRoleForm(
     trpc.users.setRole.mutationOptions({
       onSuccess: () => {
         onSaved();
-        // This may change the admin's own "View as" options
+        // This may change the admin's own options to impersonate
         void refreshViewer();
       },
       onError: () => toasts.queue({ text: "pages.users.form.error" }),

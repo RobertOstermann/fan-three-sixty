@@ -16,7 +16,7 @@ export const publicProcedure = t.procedure;
 
 /**
  * A procedure that requires a signed-in user. `ctx.user` and `ctx.view` are who
- * the request acts as; `ctx.actor` is who signed in, for "View as" only.
+ * the request acts as; `ctx.actor` is who signed in, for impersonation only.
  */
 export const protectedProcedure = t.procedure.use(async ({ ctx, next }) => {
   const { viewer } = await getViewer(ctx.request, ctx.responseHeaders);
