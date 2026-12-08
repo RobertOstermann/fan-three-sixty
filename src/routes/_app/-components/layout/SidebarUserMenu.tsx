@@ -30,9 +30,9 @@ import type { Viewer } from "@/routes/_app/+layout";
 export function SidebarUserMenu({ viewer }: { viewer: Viewer }) {
   const { t } = useTranslation();
   const { isMobile } = useSidebar();
-  const { user, view, options } = viewer;
+  const { user, view, actor, isViewingAs } = viewer;
   const { accounts, switchTo, add } = useAccounts();
-  const others = accounts.filter((account) => account.id !== user.id);
+  const others = accounts.filter((account) => account.id !== actor.id);
 
   return (
     <SidebarMenu>
@@ -54,7 +54,11 @@ export function SidebarUserMenu({ viewer }: { viewer: Viewer }) {
             <div className="grid flex-1 text-start leading-tight">
               <span className="truncate text-sm font-medium">{user.name}</span>
               <span className="truncate text-xs text-muted-foreground">
-                {t(`components.view_as.roles.${view.role}`)}
+                {isViewingAs
+                  ? t("components.view_as.viewing", {
+                      role: t(`components.view_as.roles.${view.role}`),
+                    })
+                  : t(`components.view_as.roles.${view.role}`)}
               </span>
             </div>
             <ChevronsUpDown className="ms-auto" />
@@ -65,8 +69,7 @@ export function SidebarUserMenu({ viewer }: { viewer: Viewer }) {
             align="end"
             sideOffset={8}
           >
-            {/* Customers have nothing to switch to */}
-            {options.length > 1 && (
+            {viewer.canViewAs && (
               <>
                 <DropdownMenuItem render={<Link to="/view-as" />}>
                   <Eye />

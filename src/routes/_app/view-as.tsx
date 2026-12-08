@@ -1,104 +1,91 @@
+import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, redirect } from "@tanstack/react-router";
+import type { inferRouterOutputs } from "@trpc/server";
 
+import { LoadError } from "@/components/custom/LoadError";
 import { PageHeader } from "@/components/custom/PageHeader";
 import { Typography } from "@/components/custom/Typography";
 import { Button } from "@/components/shadcn/ui/button";
 import { DataTable } from "@/components/tanstack/table/DataTable";
+import { DataTableSkeleton } from "@/components/tanstack/table/DataTableSkeleton";
 import { TanstackTable } from "@/helper/tanstack/tanstackTable";
+import { useTRPC } from "@/helper/trpc";
 import { switchView } from "@/helper/view";
 import { useTranslation } from "@/i18n/hooks";
-import type { Viewer } from "@/routes/_app/+layout";
-import { viewKey } from "@/server/access/roles";
+import type { AppRouter } from "@/server/trpc/router";
 
 export const Route = createFileRoute("/_app/view-as")({
-  // Open from any view, so there is always a way back
+  // Open while viewing as someone, so there is always a way back
   beforeLoad: ({ context }) => {
-    if (context.viewer.options.length < 2) throw redirect({ to: "/" });
+    if (!context.viewer.canViewAs) throw redirect({ to: "/" });
   },
   component: ViewAsPage,
 });
 
-type Option = Viewer["options"][number];
+type Person = inferRouterOutputs<AppRouter>["viewAs"]["people"][number];
 
-const columnHelper = TanstackTable.createColumnHelper<Option>();
+const columnHelper = TanstackTable.createColumnHelper<Person>();
+
+/** Columns a phone has no room for; the name cell shows them instead */
+const WIDE_ONLY = {
+  className: "hidden md:table-cell",
+  columnClassName: "hidden md:table-cell",
+};
 
 function ViewAsPage() {
   const { viewer } = Route.useRouteContext();
-  const { view, options } = viewer;
   const { t } = useTranslation();
-
-  const isAdmin = options[0]?.role === "admin";
-  // An admin picks a stand from the table; others have only a few choices
-  const roles = isAdmin
-    ? options.filter((option) => !("standId" in option))
-    : options;
-  const stands = isAdmin
-    ? options.filter((option) => option.role === "owner")
-    : [];
-
-  const roleButton = (option: Option) => {
-    const isCurrent = viewKey(option) === viewKey(view);
-    const role = t(`components.view_as.roles.${option.role}`);
-
-    return (
-      <Button
-        key={viewKey(option)}
-        size="sm"
-        variant={isCurrent ? "default" : "outline"}
-        disabled={isCurrent}
-        onClick={() =>
-          // The first option is the person's own role
-          switchView(
-            viewKey(option) === viewKey(options[0]!)
-              ? undefined
-              : viewKey(option),
-          )
-        }
-      >
-        {isCurrent ? `${role} (${t("pages.view_as.current")})` : role}
-      </Button>
-    );
-  };
+  const trpc = useTRPC();
+  const people = useQuery(trpc.viewAs.people.queryOptions());
 
   const columns = [
-    columnHelper.accessor((option) => option.standName ?? "", {
-      id: "stand",
-      header: t("pages.view_as.stand"),
-      cell: ({ row }) => (
+    columnHelper.accessor("name", {
+      header: t("pages.view_as.name"),
+      cell: ({ row: { original } }) => (
         <div className="flex flex-col">
-          <span className="font-medium">{row.original.standName}</span>
+          <span className="font-medium">{original.name}</span>
+          <span className="text-xs text-muted-foreground">
+            {original.email}
+          </span>
           <span className="text-xs text-muted-foreground md:hidden">
-            {row.original.ownerName}
+            {t(`components.view_as.roles.${original.role}`)}
           </span>
         </div>
       ),
     }),
-    columnHelper.accessor((option) => option.ownerName ?? "", {
-      id: "owner",
-      header: t("pages.view_as.owner"),
-      meta: {
-        className: "hidden md:table-cell",
-        columnClassName: "hidden md:table-cell",
-      },
+    columnHelper.accessor(
+      (person) => t(`components.view_as.roles.${person.role}`),
+      { id: "role", header: t("pages.view_as.role"), meta: WIDE_ONLY },
+    ),
+    columnHelper.accessor("standName", {
+      header: t("pages.view_as.stand"),
+      meta: WIDE_ONLY,
     }),
     columnHelper.display({
       id: "actions",
       header: () => (
         <span className="sr-only">{t("pages.view_as.actions")}</span>
       ),
-      cell: ({ row: { original } }) => (
-        // Stacked on a phone, where there is no room side by side
-        <div className="flex flex-col items-end gap-2 sm:flex-row sm:justify-end">
-          {options
-            .filter(
-              (option) =>
-                "standId" in option &&
-                "standId" in original &&
-                option.standId === original.standId,
-            )
-            .map(roleButton)}
-        </div>
-      ),
+      cell: ({ row: { original } }) => {
+        const isCurrent = original.id === viewer.user.id;
+
+        return (
+          <div className="flex justify-end">
+            <Button
+              size="sm"
+              variant={isCurrent ? "default" : "outline"}
+              disabled={isCurrent}
+              onClick={() => switchView(original.id)}
+            >
+              <Typography
+                text={
+                  isCurrent ? "pages.view_as.current" : "pages.view_as.view"
+                }
+              />
+            </Button>
+          </div>
+        );
+      },
     }),
   ];
 
@@ -108,17 +95,18 @@ function ViewAsPage() {
         title={<Typography text="pages.view_as.title" />}
         subtitle={<Typography text="pages.view_as.description" />}
       />
-      <div className="flex flex-wrap gap-2">{roles.map(roleButton)}</div>
-      {isAdmin &&
-        (stands.length ? (
-          <DataTable
-            columns={columns}
-            data={stands}
-            features={{ download: false, visibility: false }}
-          />
-        ) : (
-          <Typography text="pages.view_as.no_owners" />
-        ))}
+      {people.isPending ? (
+        <DataTableSkeleton />
+      ) : !people.data ? (
+        <LoadError onRetry={() => void people.refetch()} />
+      ) : (
+        <DataTable
+          columns={columns}
+          data={people.data}
+          emptyText="pages.view_as.empty"
+          features={{ download: false, visibility: false }}
+        />
+      )}
     </div>
   );
 }

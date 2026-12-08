@@ -17,6 +17,12 @@ type PageHeaderProps = {
   /** Buttons beside the title, which wrap under it on narrow screens */
   actions?: ReactNode;
   className?: string;
+  /**
+   * `h2` for a section further down a page.
+   *
+   * @default "h1"
+   */
+  titleAs?: "h1" | "h2";
 };
 
 /**
@@ -24,7 +30,14 @@ type PageHeaderProps = {
  * page's actions. A long title is cut to one line.
  */
 export function PageHeader(props: PageHeaderProps) {
-  const { breadcrumb, title, subtitle, actions, className } = props;
+  const {
+    breadcrumb,
+    title,
+    subtitle,
+    actions,
+    className,
+    titleAs: Title = "h1",
+  } = props;
 
   return (
     <div
@@ -35,7 +48,11 @@ export function PageHeader(props: PageHeaderProps) {
     >
       <div className="flex min-w-0 flex-col gap-1">
         {breadcrumb}
-        <h1 className="truncate text-4xl">{title}</h1>
+        <Title
+          className={cn("truncate", Title === "h1" ? "text-4xl" : "text-2xl")}
+        >
+          {title}
+        </Title>
         {subtitle && (
           <div className="text-sm wrap-break-word text-muted-foreground">
             {subtitle}

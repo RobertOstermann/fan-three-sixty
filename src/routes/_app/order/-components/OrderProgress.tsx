@@ -4,7 +4,7 @@ import { Check } from "lucide-react";
 import { useTranslation } from "@/i18n/hooks";
 import { STATUS_ICONS } from "@/routes/_app/order/-components/orderStatusStyle";
 import type { OrderStatus } from "@/server/orders/orderStatus";
-import { ORDER_STATUSES } from "@/server/orders/orderStatus";
+import { OPEN_STATUSES, ORDER_STATUSES } from "@/server/orders/orderStatus";
 
 /** The steps an order goes through, with the one it is on picked out */
 export function OrderProgress(props: { status: OrderStatus }) {
@@ -12,14 +12,15 @@ export function OrderProgress(props: { status: OrderStatus }) {
 
   const { t } = useTranslation();
   const reached = ORDER_STATUSES.indexOf(status);
-  const ready = status === "completed";
+  // A picked up order has been through every step
+  const ready = status === "ready" || status === "completed";
 
   return (
     <ol
       aria-label={t("pages.order.progress")}
       className="isolate grid w-full grid-cols-3"
     >
-      {ORDER_STATUSES.map((step, index) => {
+      {OPEN_STATUSES.map((step, index) => {
         const done = ready || index < reached;
         const current = !ready && index === reached;
         const Icon = done ? Check : STATUS_ICONS[step];

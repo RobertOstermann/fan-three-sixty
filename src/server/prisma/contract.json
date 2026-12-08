@@ -45,6 +45,10 @@
                 "value": "in_progress"
               },
               {
+                "name": "ready",
+                "value": "ready"
+              },
+              {
                 "name": "completed",
                 "value": "completed"
               }
@@ -809,8 +813,8 @@
             "Order": {
               "checks": [
                 {
-                  "expression": "\"status\" IN ('pending', 'in_progress', 'completed')",
-                  "name": "Order_status_check_98e37476",
+                  "expression": "\"status\" IN ('pending', 'in_progress', 'ready', 'completed')",
+                  "name": "Order_status_check_622b8baa",
                   "prefix": "Order_status_check"
                 }
               ],
@@ -1283,6 +1287,7 @@
               "values": [
                 "pending",
                 "in_progress",
+                "ready",
                 "completed"
               ]
             },
@@ -1299,7 +1304,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "967d78f043037552c59105ec4500b85bd13d522816170f9a4f1d962494d8e93a"
+    "storageHash": "5a77bf6163b6829e52f02370e6e68646c737aa1603dc9b92be9ee3bbe260e0a4"
   },
   "requiredCapabilities": [
     "conn.interactiveTransactions",

@@ -10,10 +10,10 @@ import { protectedProcedure, router } from "./trpc";
 
 const id = z.number().int().positive();
 
-/** Finished orders are a record, so only unfinished ones can be changed */
+/** Once made, an order is a record, so only ones before that can be changed */
 const unfinished = (tx: Pick<Tx, "orm">, orderId: number, standId: number) =>
   tx.orm.public.Order.where({ id: orderId, standId }).where((order) =>
-    order.status.neq("completed"),
+    order.status.in(["pending", "in_progress"]),
   );
 
 /** A procedure for the stand's staff and owner, or an admin. */
@@ -25,9 +25,6 @@ const staffProcedure = protectedProcedure
     return next();
   });
 
-/** The finished orders shown, so the list does not grow all day */
-const COMPLETED_LIMIT = 20;
-
 /** A stand's incoming orders */
 export const ordersRouter = router({
   list: staffProcedure
@@ -37,13 +34,14 @@ export const ordersRouter = router({
         .include("items")
         .include("user");
 
-      // Waiting orders: longest first. Finished ones: newest first
-      const orders = await (status === "completed"
-        ? query
-            .orderBy((order) => order.createdAt.desc())
-            .limit(COMPLETED_LIMIT)
-            .all()
-        : query.orderBy((order) => order.createdAt.asc()).all());
+      // Waiting orders: longest first. Completed ones: newest first
+      const orders = await query
+        .orderBy((order) =>
+          status === "completed"
+            ? order.createdAt.desc()
+            : order.createdAt.asc(),
+        )
+        .all();
 
       return orders.map((order) => ({
         id: order.id,

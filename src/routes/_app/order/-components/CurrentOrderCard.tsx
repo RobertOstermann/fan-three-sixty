@@ -29,7 +29,7 @@ export function CurrentOrderCard(props: Props) {
       params={{ orderId: order.id }}
       className={cn(
         "flex flex-col gap-4 rounded-2xl border bg-card p-4 shadow-sm hover:shadow-md",
-        order.status === "completed" && "border-success bg-success/10",
+        order.status === "ready" && "border-success bg-success/10",
       )}
     >
       <span className="flex items-center gap-3">

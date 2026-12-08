@@ -28,7 +28,10 @@ own:
 | Owner    | Also edit their stand, its menu, and its staff        |
 | Admin    | Manage all stands and users                           |
 
-People with more than one role can use "View as" to see the app as a lower one.
+Everyone, whatever their role, can also order for themselves.
+
+Admins can use "View as" to use the app as another person, and owners as one of
+their staff.
 
 ## How it works
 

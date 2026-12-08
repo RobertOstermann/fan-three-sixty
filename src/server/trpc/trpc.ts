@@ -15,14 +15,16 @@ export const router = t.router;
 export const publicProcedure = t.procedure;
 
 /**
- * A procedure that requires a signed-in user, available as `ctx.user`.
- * Permissions follow `ctx.view`, the role they are acting as.
+ * A procedure that requires a signed-in user. `ctx.user` and `ctx.view` are who
+ * the request acts as; `ctx.actor` is who signed in, for "View as" only.
  */
 export const protectedProcedure = t.procedure.use(async ({ ctx, next }) => {
   const viewer = await getViewer(ctx.request, ctx.responseHeaders);
   if (!viewer) throw new TRPCError({ code: "UNAUTHORIZED" });
 
-  return next({ ctx: { ...ctx, user: viewer.user, view: viewer.view } });
+  const { user, view, actor } = viewer;
+
+  return next({ ctx: { ...ctx, user, view, actor } });
 });
 
 export const adminProcedure = protectedProcedure.use(({ ctx, next }) => {

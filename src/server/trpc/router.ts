@@ -7,6 +7,7 @@ import { standRouter } from "./standRouter";
 import { standsRouter } from "./standsRouter";
 import { publicProcedure, router } from "./trpc";
 import { usersRouter } from "./usersRouter";
+import { viewAsRouter } from "./viewAsRouter";
 
 export const appRouter = router({
   accounts: accountsRouter,
@@ -24,6 +25,7 @@ export const appRouter = router({
   stand: standRouter,
   stands: standsRouter,
   users: usersRouter,
+  viewAs: viewAsRouter,
 });
 
 export type AppRouter = typeof appRouter;

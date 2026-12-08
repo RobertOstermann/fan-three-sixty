@@ -14,13 +14,18 @@ import { requirePage } from "@/helper/requireRole";
 import { useTRPC } from "@/helper/trpc";
 import { useRefreshViewer } from "@/helper/useRefreshViewer";
 import { tKey } from "@/i18n/constants";
+import { OrderQueue } from "@/routes/_app/-components/queue/OrderQueue";
+import { queueSearchSchema } from "@/routes/_app/-components/queue/queueSearch";
 import type { StandRow } from "@/routes/_app/admin/-components/StandFormSheet";
 import { StandFormSheet } from "@/routes/_app/admin/-components/StandFormSheet";
+import { StandSelect } from "@/routes/_app/admin/-components/StandSelect";
 import { StandsTable } from "@/routes/_app/admin/-components/StandsTable";
 import { useToasts } from "@/store/local/toast/useToasts";
 
 /** Loose, so the table's own search params pass through */
-const searchSchema = z.looseObject({
+const searchSchema = queueSearchSchema.extend({
+  /** The stand whose orders are shown */
+  queue: z.number().int().positive().optional().catch(undefined),
   /** The stand open in the sheet */
   stand: z
     .union([z.literal("new"), z.number().int().positive()])
@@ -35,7 +40,13 @@ export const Route = createFileRoute("/_app/admin/")({
 });
 
 function AdminPage() {
-  const { stand: target } = Route.useSearch();
+  const {
+    stand: target,
+    queue,
+    tab = "pending",
+    order,
+    completed,
+  } = Route.useSearch();
   const navigate = Route.useNavigate();
   const refreshViewer = useRefreshViewer();
   const trpc = useTRPC();
@@ -63,6 +74,15 @@ function AdminPage() {
     }),
   );
 
+  // The first stand until another is picked
+  const queueStand =
+    stands.data?.find((stand) => stand.id === queue) ?? stands.data?.[0];
+  const showQueue = (queue: number) =>
+    void navigate({
+      search: (previous) => ({ ...previous, queue, order: undefined }),
+      resetScroll: false,
+    });
+
   const openSheet = (stand: "new" | number | undefined) =>
     void navigate({ search: (previous) => ({ ...previous, stand }) });
 
@@ -74,7 +94,7 @@ function AdminPage() {
   );
 
   return (
-    <div className="mx-auto flex w-full max-w-5xl flex-col gap-4">
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-4">
       <PageHeader
         title={<Typography text="pages.admin.title" />}
         subtitle={<Typography text="pages.admin.description" />}
@@ -104,6 +124,24 @@ function AdminPage() {
             setIsConfirmOpen(true);
           }}
         />
+      )}
+      {queueStand && (
+        <div className="mt-6 flex flex-col border-t pt-6">
+          <OrderQueue
+            key={queueStand.id}
+            standId={queueStand.id}
+            tab={tab}
+            openOrderId={order}
+            showCompleted={completed}
+            standPicker={
+              <StandSelect
+                stands={stands.data ?? []}
+                value={queueStand.id}
+                onChange={showQueue}
+              />
+            }
+          />
+        </div>
       )}
       <StandFormSheet
         target={target}

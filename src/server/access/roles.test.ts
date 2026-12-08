@@ -1,36 +1,36 @@
 import { describe, expect, it } from "vitest";
 
-import { getOwnView, getViewOptions, resolveView, viewKey } from "./roles";
+import type { View } from "./roles";
+import { canViewAs } from "./roles";
 
-const keys = (options: ReturnType<typeof getViewOptions>) =>
-  options.map(viewKey);
+const admin: View = { role: "admin" };
+const owner: View = { role: "owner", standId: 2 };
+const staff: View = { role: "staff", standId: 2 };
+const customer: View = { role: "customer" };
 
 describe("view as", () => {
-  it("offers only lower roles", () => {
-    expect(keys(getViewOptions(getOwnView(true, null), [1]))).toEqual([
-      "admin",
-      "owner:1",
-      "staff:1",
-      "customer",
-    ]);
-    expect(
-      keys(getViewOptions(getOwnView(false, { role: "owner", standId: 2 }))),
-    ).toEqual(["owner:2", "staff:2", "customer"]);
-    expect(
-      keys(getViewOptions(getOwnView(false, { role: "staff", standId: 2 }))),
-    ).toEqual(["staff:2", "customer"]);
-    expect(keys(getViewOptions(getOwnView(false, null)))).toEqual(["customer"]);
+  it("lets an admin view as anyone but an admin", () => {
+    for (const target of [owner, staff, customer]) {
+      expect(canViewAs(admin, target)).toBe(true);
+    }
+    expect(canViewAs(admin, admin)).toBe(false);
   });
 
-  it("ignores a view the person may not use", () => {
-    const staff = getViewOptions({ role: "staff", standId: 2 });
-
-    for (const forged of ["admin", "owner:2", "staff:3", "nonsense"]) {
-      expect(resolveView(staff, forged)).toEqual({
-        role: "staff",
-        standId: 2,
-      });
+  it("limits an owner to their own stand's staff", () => {
+    expect(canViewAs(owner, staff)).toBe(true);
+    for (const target of [
+      admin,
+      owner,
+      customer,
+      { role: "staff", standId: 3 } as const,
+    ]) {
+      expect(canViewAs(owner, target)).toBe(false);
     }
-    expect(resolveView(staff, "customer")).toEqual({ role: "customer" });
+  });
+
+  it("gives staff and customers nobody", () => {
+    for (const actor of [staff, customer]) {
+      expect(canViewAs(actor, customer)).toBe(false);
+    }
   });
 });

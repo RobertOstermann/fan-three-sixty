@@ -10,6 +10,7 @@ enum OrderStatus {
   @@type("pg/text@1")
   pending    = "pending"
   inProgress = "in_progress"
+  ready      = "ready"
   completed  = "completed"
 }
 

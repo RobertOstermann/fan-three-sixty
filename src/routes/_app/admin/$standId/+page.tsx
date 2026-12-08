@@ -1,6 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ClipboardList } from "lucide-react";
+import { createFileRoute, notFound } from "@tanstack/react-router";
 import { z } from "zod";
 
 import {
@@ -9,7 +8,6 @@ import {
   BreadcrumbPage,
 } from "@/components/custom/PageHeader";
 import { Typography } from "@/components/custom/Typography";
-import { Button } from "@/components/shadcn/ui/button";
 import { requirePage } from "@/helper/requireRole";
 import { useTRPC } from "@/helper/trpc";
 import { StandManager } from "@/routes/_app/-components/stand/StandManager";
@@ -42,16 +40,6 @@ function AdminStandPage() {
       standId={standId}
       search={search}
       showOwner
-      actions={
-        <Button
-          variant="outline"
-          nativeButton={false}
-          render={<Link to="/admin/$standId/queue" params={{ standId }} />}
-        >
-          <ClipboardList />
-          <Typography text="components.nav.queue" />
-        </Button>
-      }
       breadcrumb={
         <Breadcrumb label="pages.manage.breadcrumb">
           <BreadcrumbLink key="stands" to="/admin">

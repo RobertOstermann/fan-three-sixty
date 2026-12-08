@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'967d78f043037552c59105ec4500b85bd13d522816170f9a4f1d962494d8e93a'>;
+  StorageHashBase<'5a77bf6163b6829e52f02370e6e68646c737aa1603dc9b92be9ee3bbe260e0a4'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'acce1918cc027c4643d54a338c3244818bcb05a68c5bf3bee655dc1ed12e8310'>;
@@ -274,8 +274,8 @@ type FieldTypeOverrides = {
     readonly models: {
       readonly Order: {
         readonly status: {
-          readonly output: 'pending' | 'in_progress' | 'completed';
-          readonly input: 'pending' | 'in_progress' | 'completed';
+          readonly output: 'pending' | 'in_progress' | 'ready' | 'completed';
+          readonly input: 'pending' | 'in_progress' | 'ready' | 'completed';
         };
       };
       readonly StandMember: {
@@ -304,8 +304,8 @@ type ColumnTypeOverrides = {
   readonly public: {
     readonly Order: {
       readonly status: {
-        readonly output: 'pending' | 'in_progress' | 'completed';
-        readonly input: 'pending' | 'in_progress' | 'completed';
+        readonly output: 'pending' | 'in_progress' | 'ready' | 'completed';
+        readonly input: 'pending' | 'in_progress' | 'ready' | 'completed';
       };
     };
     readonly StandMember: {
@@ -872,7 +872,7 @@ type ContractBase = Omit<
           readonly valueSet: {
             readonly OrderStatus: {
               readonly kind: 'valueSet';
-              readonly values: readonly ['pending', 'in_progress', 'completed'];
+              readonly values: readonly ['pending', 'in_progress', 'ready', 'completed'];
             };
             readonly StandRole: {
               readonly kind: 'valueSet';
@@ -1327,6 +1327,7 @@ type ContractBase = Omit<
             readonly members: readonly [
               { readonly name: 'pending'; readonly value: 'pending' },
               { readonly name: 'inProgress'; readonly value: 'in_progress' },
+              { readonly name: 'ready'; readonly value: 'ready' },
               { readonly name: 'completed'; readonly value: 'completed' },
             ];
           };
@@ -1342,6 +1343,7 @@ type ContractBase = Omit<
           readonly OrderStatus: readonly [
             { readonly name: 'pending'; readonly value: 'pending' },
             { readonly name: 'inProgress'; readonly value: 'in_progress' },
+            { readonly name: 'ready'; readonly value: 'ready' },
             { readonly name: 'completed'; readonly value: 'completed' },
           ];
           readonly StandRole: readonly [

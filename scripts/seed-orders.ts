@@ -44,6 +44,7 @@ async function main() {
     "pending",
     "pending",
     "in_progress",
+    "ready",
     "completed",
   ] as const;
 

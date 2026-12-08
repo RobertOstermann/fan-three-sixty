@@ -40,18 +40,13 @@ order's status until it is ready to pick up.
 - **One stand each:** a person is owner or staff of at most one stand
   (`StandMember.userId` is unique), and a stand has one owner. Deleting a stand
   removes its memberships. Anyone can still order as a customer.
-- **View as:** a page lets people see and act as a lower role, and switch
-  back to their own:
+- **Ordering:** every role has the order page and can order for themselves.
+- **View as:** admins can use the app as any person who is not an admin, and
+  owners as their stand's staff. They get that person's role, stand, orders, and
+  profile, and what they do is saved as that person's.
 
-  | Highest role | Can view as                                          |
-  | ------------ | ---------------------------------------------------- |
-  | Admin        | A chosen owner, that stand's staff view, or customer |
-  | Owner        | Staff of their stand, or customer                    |
-  | Staff        | Customer                                             |
-
-  The server enforces it: the browser sends the chosen view with each request,
-  the server checks that the real user may use it, and permissions then follow
-  the viewed role. Orders placed in customer view belong to the real user.
+  The server enforces it: the browser sends the chosen person's id with each
+  request, and the server checks that the real user may view as them.
 
 - **Tickets:** there is no ticketing system, so a ticket code is checked against
   a fixed demo list on the server (`DEMO-1001` to `DEMO-1010`) and saved on the order.
@@ -64,9 +59,10 @@ order's status until it is ready to pick up.
 - **Active stands:** customers only see stands that are active and not deleted.
 - **Order lines:** the item name and price are copied onto the order, and the
   server calculates the total. Money is stored in cents.
-- **Order status:** `pending` → `in_progress` → `completed`. Forward one
-  step at a time; staff can move an order back to fix a mistake.
-- **Changing orders:** staff can edit or delete an order until it is completed.
+- **Order status:** `pending` → `in_progress` → `ready` → `completed`
+  (picked up). Completed orders leave the queue and are listed separately.
+  Forward one step at a time; staff can move an order back to fix a mistake.
+- **Changing orders:** staff can edit or delete an order until it is ready.
   Lines already ordered keep their price. Deleting removes the order for good.
 - **Order visibility:** staff and owners see only their own stands' orders.
 - **Updates:** no automatic updates yet; the staff queue has a refresh button.
@@ -101,7 +97,7 @@ and translations.
 - [x] `npm run db:emit`, `npm run db:plan`, `npm run db:migrate`
 - [x] Create the `User` row on first sign-in
 - [x] `adminProcedure`, plus stand-level checks for staff and owners
-- [x] Server resolves the real user and the viewed role on each request
+- [x] Server resolves the real user and the viewed person on each request
 - [x] Role-aware navigation and route guards
 - [x] "View as" page, clearing cached queries on each switch
 - [x] Set the first admin: `npm run db:role -- <email> admin`
@@ -132,8 +128,10 @@ and translations.
 - [x] Orders router: list by stand and status, move between statuses
 - [x] Order queue for the user's stands, with a refresh button
 - [x] Board layout, with drag and drop on wider screens
-- [x] Admin: open any stand's queue from its page
+- [x] Admin: see any stand's queue below the stand list
+- [x] Mark orders picked up, and view all completed orders
 - [x] Click an unfinished order to edit its items or delete it
+- [x] Right-click (or long-press) an order to move or delete it
 - [x] Seed a few orders to build against, since customers come next
 
 ## 5. Customer

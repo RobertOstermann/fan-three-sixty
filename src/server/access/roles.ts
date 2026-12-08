@@ -1,5 +1,5 @@
 /**
- * Who a person is and what they are viewing as. Pure rules, shared by the
+ * Who a person is and whom they may view the app as. Pure rules, shared by the
  * server (which enforces them) and the browser (which only displays them).
  */
 
@@ -9,11 +9,8 @@ export type Role = "admin" | "owner" | "staff" | "customer";
 export type View =
   { role: "admin" | "customer" } | { role: "owner" | "staff"; standId: number };
 
-/** The cookie holding the chosen view */
+/** The cookie holding the id of the person being viewed as */
 export const VIEW_COOKIE = "view_as";
-
-export const viewKey = (view: View) =>
-  "standId" in view ? `${view.role}:${view.standId}` : view.role;
 
 /** A person's highest role. */
 export function getOwnView(
@@ -29,33 +26,15 @@ export function getOwnView(
 }
 
 /**
- * Every view a person may use: their own, then the lower ones.
- *
- * @param own - Their highest role.
- * @param ownedStandIds - Stands that have an owner, which admins can imitate.
+ * Whether someone may use the app as another person: admins as anyone but an
+ * admin, owners as their stand's staff.
  */
-export function getViewOptions(own: View, ownedStandIds: number[] = []) {
-  const options: View[] = [own];
+export function canViewAs(actor: View, target: View) {
+  if (actor.role === "admin") return target.role !== "admin";
 
-  if (own.role === "admin") {
-    for (const standId of ownedStandIds) {
-      options.push({ role: "owner", standId }, { role: "staff", standId });
-    }
-  }
-  if (own.role === "owner") {
-    options.push({ role: "staff", standId: own.standId });
-  }
-  if (own.role !== "customer") options.push({ role: "customer" });
-
-  return options;
-}
-
-/**
- * The view a request acts as. Anything not in `options`, such as a forged or
- * stale cookie, falls back to the person's own role.
- */
-export function resolveView(options: View[], requested: string | undefined) {
-  const [own] = options as [View, ...View[]];
-
-  return options.find((option) => viewKey(option) === requested) ?? own;
+  return (
+    actor.role === "owner" &&
+    target.role === "staff" &&
+    target.standId === actor.standId
+  );
 }

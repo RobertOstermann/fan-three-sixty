@@ -10,15 +10,6 @@ import { protectedProcedure, router } from "./trpc";
 
 const id = z.number().int().positive();
 
-/** The customer's own orders shown, newest first */
-const ORDER_LIMIT = 10;
-
-/**
- * Nothing marks an order as picked up, so a ready one stays current for about
- * the length of an event
- */
-const READY_FOR_MS = 3 * 60 * 60 * 1000;
-
 /** Ordering ahead, for any signed-in person */
 export const customerRouter = router({
   /** The stands taking orders */
@@ -107,7 +98,6 @@ export const customerRouter = router({
       .include("stand")
       .include("items")
       .orderBy((order) => order.createdAt.desc())
-      .limit(ORDER_LIMIT)
       .all();
 
     return orders.map((order) => ({
@@ -116,9 +106,6 @@ export const customerRouter = router({
       status: order.status,
       totalCents: order.totalCents,
       createdAt: order.createdAt,
-      isCurrent:
-        order.status !== "completed" ||
-        Date.now() - order.createdAt.getTime() < READY_FOR_MS,
       items: order.items.map(({ id, name, quantity }) => ({
         id,
         name,

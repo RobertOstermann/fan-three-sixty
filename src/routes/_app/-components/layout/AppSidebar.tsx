@@ -27,7 +27,6 @@ import { KeyboardShortcutsItem } from "@/routes/_app/-components/layout/shortcut
 import { ShortcutActionsProvider } from "@/routes/_app/-components/layout/shortcuts/ShortcutActions";
 import { SidebarUserMenu } from "@/routes/_app/-components/layout/SidebarUserMenu";
 import type { Viewer } from "@/routes/_app/+layout";
-import { viewKey } from "@/server/access/roles";
 import { usePersistStore } from "@/store/persistStore";
 
 export function AppSidebar({ viewer }: { viewer: Viewer }) {
@@ -36,12 +35,7 @@ export function AppSidebar({ viewer }: { viewer: Viewer }) {
   const { pathname } = useLocation();
   const toggleTheme = usePersistStore((state) => state.theme.toggleTheme);
 
-  // The first option is the person's own role
-  const own = viewer.options[0]!;
-  const isEmulating = viewKey(viewer.view) !== viewKey(own);
-  const backLabel = t("components.view_as.back", {
-    role: t(`components.view_as.roles.${own.role}`),
-  });
+  const backLabel = t("components.view_as.back");
 
   useHotkey(appHotkeys.toggleSidebar, () => toggleSidebar());
   useHotkey(appHotkeys.toggleTheme, () => toggleTheme());
@@ -77,30 +71,13 @@ export function AppSidebar({ viewer }: { viewer: Viewer }) {
           <SidebarGroup>
             <SidebarGroupLabel>{t("components.nav.menu")}</SidebarGroupLabel>
             <SidebarMenu>
-              {[...ROLE_PAGES[viewer.view.role], "/profile" as const].map(
-                (page) => {
-                  const { label, Icon } = NAV_ITEMS[page];
-
-                  return (
-                    <SidebarMenuItem key={page}>
-                      <SidebarMenuButton
-                        tooltip={t(label)}
-                        isActive={getNavPage(pathname) === page}
-                        render={<Link to={page} />}
-                      >
-                        <Icon />
-                        <SidebarMenuButtonLabel>
-                          {t(label)}
-                        </SidebarMenuButtonLabel>
-                      </SidebarMenuButton>
-                    </SidebarMenuItem>
-                  );
-                },
-              )}
+              {ROLE_PAGES[viewer.view.role].map((page) => (
+                <NavItem key={page} page={page} />
+              ))}
             </SidebarMenu>
           </SidebarGroup>
 
-          <SidebarGroup>
+          <SidebarGroup className="mt-auto">
             <SidebarGroupLabel>{t("components.nav.tools")}</SidebarGroupLabel>
             <SidebarMenu>
               <KeyboardShortcutsItem />
@@ -110,24 +87,49 @@ export function AppSidebar({ viewer }: { viewer: Viewer }) {
         </SidebarContent>
 
         <SidebarFooter>
-          {isEmulating && (
+          {/* No padding of its own, to line up with the groups above */}
+          <SidebarGroup className="p-0">
+            <SidebarGroupLabel>{t("components.nav.account")}</SidebarGroupLabel>
             <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuButton
-                  variant="outline"
-                  tooltip={backLabel}
-                  onClick={() => switchView(undefined)}
-                >
-                  <Undo2 />
-                  <SidebarMenuButtonLabel>{backLabel}</SidebarMenuButtonLabel>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
+              {viewer.isViewingAs && (
+                <SidebarMenuItem>
+                  <SidebarMenuButton
+                    variant="outline"
+                    tooltip={backLabel}
+                    onClick={() => switchView(undefined)}
+                  >
+                    <Undo2 />
+                    <SidebarMenuButtonLabel>{backLabel}</SidebarMenuButtonLabel>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              )}
+              <NavItem page="/profile" />
             </SidebarMenu>
-          )}
+          </SidebarGroup>
           <SidebarUserMenu viewer={viewer} />
         </SidebarFooter>
         <SidebarRail />
       </Sidebar>
     </ShortcutActionsProvider>
+  );
+}
+
+/** A sidebar link to a page, marked while on it or under it */
+function NavItem({ page }: { page: keyof typeof NAV_ITEMS }) {
+  const { t } = useTranslation();
+  const { pathname } = useLocation();
+  const { label, Icon } = NAV_ITEMS[page];
+
+  return (
+    <SidebarMenuItem>
+      <SidebarMenuButton
+        tooltip={t(label)}
+        isActive={getNavPage(pathname) === page}
+        render={<Link to={page} />}
+      >
+        <Icon />
+        <SidebarMenuButtonLabel>{t(label)}</SidebarMenuButtonLabel>
+      </SidebarMenuButton>
+    </SidebarMenuItem>
   );
 }

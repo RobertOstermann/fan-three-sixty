@@ -12,12 +12,17 @@ export const Route = createFileRoute("/_app/queue")({
 
 function QueuePage() {
   const { viewer } = Route.useRouteContext();
-  const { tab = "pending", order } = Route.useSearch();
+  const { tab = "pending", order, completed } = Route.useSearch();
 
   // The guard above lets only owners and staff in, and they have a stand
   if (!("standId" in viewer.view)) return null;
 
   return (
-    <OrderQueue standId={viewer.view.standId} tab={tab} openOrderId={order} />
+    <OrderQueue
+      standId={viewer.view.standId}
+      tab={tab}
+      openOrderId={order}
+      showCompleted={completed}
+    />
   );
 }

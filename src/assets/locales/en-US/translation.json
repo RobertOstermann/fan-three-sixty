@@ -105,6 +105,7 @@
       "terms": "Terms of Service"
     },
     "nav": {
+      "account": "Account",
       "admin": "Stands",
       "manage": "My stand",
       "order": "Order",
@@ -123,12 +124,12 @@
         "staff": "Staff",
         "customer": "Customer"
       },
-      "back": "Back to {{role}}"
+      "back": "Back to your account",
+      "viewing": "Viewing as {{role}}"
     },
     "shortcut_actions": {
       "pages": "Pages",
-      "actions": "Actions",
-      "view_as": "View as {{role}}"
+      "actions": "Actions"
     },
     "accounts": {
       "switch": "Switch account",
@@ -282,7 +283,8 @@
         "save_conflict": "That person already belongs to another stand.",
         "save_error": "The stand could not be saved.",
         "not_found": "This stand no longer exists."
-      }
+      },
+      "queue_stand": "Stand"
     },
     "manage": {
       "title": "Your stand",
@@ -348,7 +350,7 @@
     },
     "queue": {
       "title": "Order queue",
-      "description": "Start and complete your stand's orders.",
+      "description": "Start your stand's orders and hand them over.",
       "load_error": "The orders could not be loaded.",
       "order": "Order #{{id}}",
       "item": "{{quantity}} × {{name}}",
@@ -356,16 +358,17 @@
         "label": "Order status",
         "pending": "New",
         "in_progress": "In progress",
-        "completed": "Completed"
+        "ready": "Ready for pickup"
       },
       "empty": {
         "pending": "No new orders.",
         "in_progress": "Nothing is being made.",
-        "completed": "No completed orders yet."
+        "ready": "Nothing is waiting for pickup."
       },
       "advance": {
         "in_progress": "Start order",
-        "completed": "Mark completed",
+        "ready": "Mark ready",
+        "completed": "Mark picked up",
         "pending": "Move back to New"
       },
       "customer": "{{name}} · {{ticket}}",
@@ -373,6 +376,7 @@
       "back": {
         "pending": "Move back to New",
         "in_progress": "Move back to In progress",
+        "ready": "Move back to Ready for pickup",
         "completed": "Move back to Completed"
       },
       "refresh": "Refresh",
@@ -384,9 +388,22 @@
         "delete": "Delete order",
         "delete_description": "Order #{{id}} for {{name}} will be permanently deleted.",
         "load_error": "The menu could not be loaded.",
-        "not_found": "This order is completed or no longer exists.",
+        "not_found": "This order is already made or no longer exists.",
         "save_error": "The order could not be saved. It may have changed.",
         "delete_error": "The order could not be deleted. It may have changed."
+      },
+      "show_completed": "Completed orders",
+      "show_board": "Back to queue",
+      "completed": {
+        "empty": "No completed orders yet.",
+        "columns": {
+          "order": "Order",
+          "customer": "Customer",
+          "items": "Items",
+          "total": "Total",
+          "placed": "Placed",
+          "actions": "Actions"
+        }
       }
     },
     "order": {
@@ -401,7 +418,8 @@
       "status": {
         "pending": "Received",
         "in_progress": "Being made",
-        "completed": "Ready for pickup"
+        "completed": "Picked up",
+        "ready": "Ready for pickup"
       },
       "checkout": {
         "title": "Your order",
@@ -425,12 +443,14 @@
       "headline": {
         "pending": "We have your order",
         "in_progress": "Your order is being made",
-        "completed": "Your order is ready!"
+        "completed": "Order picked up",
+        "ready": "Your order is ready!"
       },
       "message": {
         "pending": "The stand will start on it soon.",
         "in_progress": "Hang tight, it will not be long.",
-        "completed": "Head to {{stand}} to pick it up."
+        "completed": "Thanks, enjoy the event!",
+        "ready": "Head to {{stand}} to pick it up."
       }
     },
     "users": {
@@ -484,12 +504,14 @@
     },
     "view_as": {
       "title": "View as",
-      "description": "See the app as a lower role, and switch back here.",
-      "current": "Current",
+      "description": "Use the app as another person: their role, stand, and orders. What you do is saved as theirs.",
+      "name": "Name",
+      "role": "Role",
       "stand": "Stand",
-      "owner": "Owner",
       "actions": "Actions",
-      "no_owners": "No stand owners yet"
+      "view": "View as",
+      "current": "Viewing",
+      "empty": "There is nobody to view as yet."
     }
   },
   "text": {

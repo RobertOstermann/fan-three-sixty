@@ -27,7 +27,6 @@ import { Route as AppOrderStandIdRouteImport } from './routes/_app/order/$standI
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as ApiTrpcSplatRouteImport } from './routes/api/trpc/$'
 import { Route as AppAdminStandIdChar43pageRouteImport } from './routes/_app/admin/$standId/+page'
-import { Route as AppAdminStandIdQueueRouteImport } from './routes/_app/admin/$standId/queue'
 import { Route as AppOrderStatusOrderIdRouteImport } from './routes/_app/order/status/$orderId'
 
 const Char43pageRoute = Char43pageRouteImport.update({
@@ -120,11 +119,6 @@ const AppAdminStandIdChar43pageRoute =
     path: '/admin/$standId/',
     getParentRoute: () => AppChar43layoutRoute,
   } as any)
-const AppAdminStandIdQueueRoute = AppAdminStandIdQueueRouteImport.update({
-  id: '/admin/$standId/queue',
-  path: '/admin/$standId/queue',
-  getParentRoute: () => AppChar43layoutRoute,
-} as any)
 const AppOrderStatusOrderIdRoute = AppOrderStatusOrderIdRouteImport.update({
   id: '/order/status/$orderId',
   path: '/order/status/$orderId',
@@ -148,7 +142,6 @@ export interface FileRoutesByFullPath {
   '/api/trpc/$': typeof ApiTrpcSplatRoute
   '/admin/': typeof AppAdminChar43pageRoute
   '/order/': typeof AppOrderChar43pageRoute
-  '/admin/$standId/queue': typeof AppAdminStandIdQueueRoute
   '/order/status/$orderId': typeof AppOrderStatusOrderIdRoute
   '/admin/$standId/': typeof AppAdminStandIdChar43pageRoute
 }
@@ -169,7 +162,6 @@ export interface FileRoutesByTo {
   '/api/trpc/$': typeof ApiTrpcSplatRoute
   '/admin': typeof AppAdminChar43pageRoute
   '/order': typeof AppOrderChar43pageRoute
-  '/admin/$standId/queue': typeof AppAdminStandIdQueueRoute
   '/order/status/$orderId': typeof AppOrderStatusOrderIdRoute
   '/admin/$standId': typeof AppAdminStandIdChar43pageRoute
 }
@@ -192,7 +184,6 @@ export interface FileRoutesById {
   '/api/trpc/$': typeof ApiTrpcSplatRoute
   '/_app/admin/': typeof AppAdminChar43pageRoute
   '/_app/order/': typeof AppOrderChar43pageRoute
-  '/_app/admin/$standId/queue': typeof AppAdminStandIdQueueRoute
   '/_app/order/status/$orderId': typeof AppOrderStatusOrderIdRoute
   '/_app/admin/$standId/': typeof AppAdminStandIdChar43pageRoute
 }
@@ -215,7 +206,6 @@ export interface FileRouteTypes {
     | '/api/trpc/$'
     | '/admin/'
     | '/order/'
-    | '/admin/$standId/queue'
     | '/order/status/$orderId'
     | '/admin/$standId/'
   fileRoutesByTo: FileRoutesByTo
@@ -236,7 +226,6 @@ export interface FileRouteTypes {
     | '/api/trpc/$'
     | '/admin'
     | '/order'
-    | '/admin/$standId/queue'
     | '/order/status/$orderId'
     | '/admin/$standId'
   id:
@@ -258,7 +247,6 @@ export interface FileRouteTypes {
     | '/api/trpc/$'
     | '/_app/admin/'
     | '/_app/order/'
-    | '/_app/admin/$standId/queue'
     | '/_app/order/status/$orderId'
     | '/_app/admin/$standId/'
   fileRoutesById: FileRoutesById
@@ -403,13 +391,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAdminStandIdChar43pageRouteImport
       parentRoute: typeof AppChar43layoutRoute
     }
-    '/_app/admin/$standId/queue': {
-      id: '/_app/admin/$standId/queue'
-      path: '/admin/$standId/queue'
-      fullPath: '/admin/$standId/queue'
-      preLoaderRoute: typeof AppAdminStandIdQueueRouteImport
-      parentRoute: typeof AppChar43layoutRoute
-    }
     '/_app/order/status/$orderId': {
       id: '/_app/order/status/$orderId'
       path: '/order/status/$orderId'
@@ -429,7 +410,6 @@ interface AppChar43layoutRouteChildren {
   AppOrderStandIdRoute: typeof AppOrderStandIdRoute
   AppAdminChar43pageRoute: typeof AppAdminChar43pageRoute
   AppOrderChar43pageRoute: typeof AppOrderChar43pageRoute
-  AppAdminStandIdQueueRoute: typeof AppAdminStandIdQueueRoute
   AppOrderStatusOrderIdRoute: typeof AppOrderStatusOrderIdRoute
   AppAdminStandIdChar43pageRoute: typeof AppAdminStandIdChar43pageRoute
 }
@@ -443,7 +423,6 @@ const AppChar43layoutRouteChildren: AppChar43layoutRouteChildren = {
   AppOrderStandIdRoute: AppOrderStandIdRoute,
   AppAdminChar43pageRoute: AppAdminChar43pageRoute,
   AppOrderChar43pageRoute: AppOrderChar43pageRoute,
-  AppAdminStandIdQueueRoute: AppAdminStandIdQueueRoute,
   AppOrderStatusOrderIdRoute: AppOrderStatusOrderIdRoute,
   AppAdminStandIdChar43pageRoute: AppAdminStandIdChar43pageRoute,
 }

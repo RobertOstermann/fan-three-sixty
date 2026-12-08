@@ -91,6 +91,7 @@ export function SearchTabs<T extends string>(props: SearchTabsProps<T>) {
               <Link
                 to="."
                 search={search}
+                resetScroll={false}
                 onClick={isActive ? undefined : onLeaveTab}
                 aria-current={isActive ? "page" : undefined}
                 className={cn("bg-background", isActive && ACTIVE_CLASS)}

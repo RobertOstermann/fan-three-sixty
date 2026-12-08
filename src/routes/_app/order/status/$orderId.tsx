@@ -50,7 +50,7 @@ function OrderStatusPage() {
   if (!order.data) return <LoadError onRetry={() => void order.refetch()} />;
 
   const { data } = order;
-  const ready = data.status === "completed";
+  const ready = data.status === "ready";
   const StatusIcon = STATUS_ICONS[data.status];
   const title = t("pages.queue.order", { id: data.id });
 

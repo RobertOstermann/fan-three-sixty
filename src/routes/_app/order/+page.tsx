@@ -30,8 +30,10 @@ function OrderPage() {
     trpc.customer.orders.queryOptions(undefined, { staleTime: 0 }),
   );
 
-  const current = orders.data?.filter((order) => order.isCurrent) ?? [];
-  const past = orders.data?.filter((order) => !order.isCurrent) ?? [];
+  const current =
+    orders.data?.filter((order) => order.status !== "completed") ?? [];
+  const past =
+    orders.data?.filter((order) => order.status === "completed") ?? [];
 
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">

@@ -1,17 +1,27 @@
-import { useDraggable, useDroppable } from "@dnd-kit/core";
+import { useState } from "react";
+import { useDndMonitor, useDraggable, useDroppable } from "@dnd-kit/core";
 import { cn } from "cn";
+import { ArrowRight, Trash2, Undo2 } from "lucide-react";
 
 import { Typography } from "@/components/custom/Typography";
 import { Badge } from "@/components/shadcn/ui/badge";
+import {
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuSeparator,
+  ContextMenuTrigger,
+} from "@/components/shadcn/ui/context-menu";
 import type { TranslationKey } from "@/i18n/constants";
 import type { Order } from "@/routes/_app/-components/queue/OrderCard";
 import { OrderCard } from "@/routes/_app/-components/queue/OrderCard";
-import type { OrderStatus } from "@/server/orders/orderStatus";
+import type { OPEN_STATUSES, OrderStatus } from "@/server/orders/orderStatus";
+import { canMove, ORDER_STATUSES } from "@/server/orders/orderStatus";
 
 const DOT_CLASSES = {
   pending: "bg-cherry-500",
   in_progress: "bg-popcorn-300",
-  completed: "bg-green-500",
+  ready: "bg-green-500",
 };
 
 function DraggableOrder(props: {
@@ -19,8 +29,11 @@ function DraggableOrder(props: {
   status: OrderStatus;
   onMove: (to: OrderStatus) => void;
   onOpen?: () => void;
+  onDelete: () => void;
 }) {
-  const { order, status, onMove, onOpen } = props;
+  const { order, status, onMove, onOpen, onDelete } = props;
+
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   // Only the pointer listeners: keyboard users have the card's button
   const { setNodeRef, listeners, isDragging } = useDraggable({
@@ -28,26 +41,65 @@ function DraggableOrder(props: {
     data: { id: order.id, status },
   });
 
+  // A long press both lifts the card and opens the menu; moving means a drag
+  useDndMonitor({
+    onDragMove: ({ active, delta }) => {
+      if (active.id === order.id && Math.hypot(delta.x, delta.y) > 5) {
+        setIsMenuOpen(false);
+      }
+    },
+  });
+
   return (
-    <li
-      ref={setNodeRef}
-      {...listeners}
-      data-order-id={order.id}
-      className={cn("select-none md:cursor-grab", isDragging && "opacity-40")}
-    >
-      <OrderCard
-        order={order}
-        status={status}
-        onMove={onMove}
-        onOpen={onOpen}
-      />
-    </li>
+    <ContextMenu open={isMenuOpen} onOpenChange={setIsMenuOpen}>
+      <ContextMenuTrigger
+        render={<li ref={setNodeRef} {...listeners} />}
+        data-order-id={order.id}
+        className={cn("md:cursor-grab", isDragging && "opacity-40")}
+      >
+        <OrderCard
+          order={order}
+          status={status}
+          onMove={onMove}
+          onOpen={onOpen}
+        />
+      </ContextMenuTrigger>
+      <ContextMenuContent className="min-w-56">
+        {ORDER_STATUSES.filter((to) => canMove(status, to)).map((to) => {
+          const isBack =
+            ORDER_STATUSES.indexOf(to) < ORDER_STATUSES.indexOf(status);
+
+          return (
+            <ContextMenuItem key={to} onClick={() => onMove(to)}>
+              {isBack ? <Undo2 /> : <ArrowRight />}
+              <Typography
+                text={
+                  isBack
+                    ? `pages.queue.back.${to}`
+                    : `pages.queue.advance.${to}`
+                }
+              />
+            </ContextMenuItem>
+          );
+        })}
+        <ContextMenuSeparator />
+        {/* Like editing, only until the order is ready */}
+        <ContextMenuItem
+          variant="destructive"
+          disabled={status === "ready"}
+          onClick={onDelete}
+        >
+          <Trash2 />
+          <Typography text="pages.queue.edit.delete" />
+        </ContextMenuItem>
+      </ContextMenuContent>
+    </ContextMenu>
   );
 }
 
 /** One status of the board, which takes cards dragged from the others */
 export function OrderColumn(props: {
-  status: OrderStatus;
+  status: (typeof OPEN_STATUSES)[number];
   label: TranslationKey;
   orders: Order[];
   isHiddenOnPhone: boolean;
@@ -55,9 +107,10 @@ export function OrderColumn(props: {
   canDrop: boolean;
   onMove: (orderId: number, to: OrderStatus) => void;
   onOpen: (orderId: number) => void;
+  onDelete: (order: Order) => void;
 }) {
-  const { status, label, orders, isHiddenOnPhone, canDrop, onMove, onOpen } =
-    props;
+  const { status, label, orders, isHiddenOnPhone, canDrop } = props;
+  const { onMove, onOpen, onDelete } = props;
 
   const { setNodeRef, isOver } = useDroppable({
     id: status,
@@ -94,9 +147,8 @@ export function OrderColumn(props: {
               order={order}
               status={status}
               onMove={(to) => onMove(order.id, to)}
-              onOpen={
-                status === "completed" ? undefined : () => onOpen(order.id)
-              }
+              onOpen={status === "ready" ? undefined : () => onOpen(order.id)}
+              onDelete={() => onDelete(order)}
             />
           ))}
         </ul>

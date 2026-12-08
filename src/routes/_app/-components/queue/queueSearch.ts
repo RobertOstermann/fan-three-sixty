@@ -1,10 +1,12 @@
 import { z } from "zod";
 
-import { ORDER_STATUSES } from "@/server/orders/orderStatus";
+import { OPEN_STATUSES } from "@/server/orders/orderStatus";
 
 /** A queue page's URL state */
 export const queueSearchSchema = z.looseObject({
-  tab: z.enum(ORDER_STATUSES).optional().catch(undefined),
+  tab: z.enum(OPEN_STATUSES).optional().catch(undefined),
+  /** Shows the completed orders instead of the board */
+  completed: z.boolean().optional().catch(undefined),
   /** The order open in the sheet */
   order: z.number().int().positive().optional().catch(undefined),
 });
