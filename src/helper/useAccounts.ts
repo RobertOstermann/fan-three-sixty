@@ -3,7 +3,6 @@ import { useNavigate } from "@tanstack/react-router";
 
 import { useTRPC } from "@/helper/trpc";
 import { switchView } from "@/helper/view";
-import { tKey } from "@/i18n/constants";
 import { useToasts } from "@/store/local/toast/useToasts";
 
 /** The accounts signed in on this browser, and how to change between them. */
@@ -25,7 +24,7 @@ export function useAccounts() {
       onSuccess: () => switchView(undefined),
       onError: () => {
         void list.refetch();
-        toasts.queue({ text: tKey("components.accounts.switch_error") });
+        toasts.queue({ text: "components.accounts.switch_error" });
       },
     }),
   );
@@ -38,7 +37,7 @@ export function useAccounts() {
       remember.mutate(undefined, {
         onSuccess: () => void navigate({ to: "/sign-in" }),
         onError: () =>
-          toasts.queue({ text: tKey("components.accounts.switch_error") }),
+          toasts.queue({ text: "components.accounts.switch_error" }),
       }),
   };
 }

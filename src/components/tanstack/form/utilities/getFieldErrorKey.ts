@@ -1,6 +1,5 @@
 import { Logger } from "@/helper/logger";
 import type { TranslationKey } from "@/i18n/constants";
-import { tKey } from "@/i18n/constants";
 
 const warnedMessages = new Set<string>();
 
@@ -32,8 +31,8 @@ function asTranslationKey(message: string, code?: unknown): TranslationKey {
   }
 
   return typeof code === "string" && EMPTY_VALUE_CODES.has(code)
-    ? tKey("form.error.required")
-    : tKey("form.error.pattern");
+    ? "form.error.required"
+    : "form.error.pattern";
 }
 
 /**

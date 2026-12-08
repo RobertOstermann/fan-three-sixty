@@ -34,16 +34,16 @@ import { Typography } from "@/components/custom/Typography";
 import { Button } from "@/components/shadcn/ui/button";
 import { Skeleton } from "@/components/shadcn/ui/skeleton";
 import { useTRPC } from "@/helper/trpc";
-import { tKey } from "@/i18n/constants";
+import type { TranslationKey } from "@/i18n/constants";
 import type { OrderStatus } from "@/server/orders/orderStatus";
 import { canMove, OPEN_STATUSES } from "@/server/orders/orderStatus";
 import { useToasts } from "@/store/local/toast/useToasts";
 
 const TAB_LABELS = {
-  pending: tKey("pages.queue.tabs.pending"),
-  in_progress: tKey("pages.queue.tabs.in_progress"),
-  ready: tKey("pages.queue.tabs.ready"),
-};
+  pending: "pages.queue.tabs.pending",
+  in_progress: "pages.queue.tabs.in_progress",
+  ready: "pages.queue.tabs.ready",
+} satisfies Record<string, TranslationKey>;
 
 type Dragged = { id: number; status: OrderStatus };
 
@@ -146,7 +146,7 @@ export function OrderQueue(props: {
           );
         });
       },
-      onError: () => toasts.queue({ text: tKey("pages.queue.move_error") }),
+      onError: () => toasts.queue({ text: "pages.queue.move_error" }),
       // The server has the last word, which also undoes a failed move
       onSettled: () =>
         queryClient.invalidateQueries({
@@ -161,8 +161,7 @@ export function OrderQueue(props: {
   const confirm = useConfirm<Order>();
   const remove = useMutation(
     trpc.orders.delete.mutationOptions({
-      onError: () =>
-        toasts.queue({ text: tKey("pages.queue.edit.delete_error") }),
+      onError: () => toasts.queue({ text: "pages.queue.edit.delete_error" }),
       onSettled: () => {
         confirm.close();
         return queryClient.invalidateQueries({

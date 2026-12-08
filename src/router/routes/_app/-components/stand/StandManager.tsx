@@ -30,7 +30,6 @@ import { Button } from "@/components/shadcn/ui/button";
 import { DataTableSkeleton } from "@/components/tanstack/table/DataTableSkeleton";
 import { useTRPC } from "@/helper/trpc";
 import { useLastDefined } from "@/helper/useLastDefined";
-import { tKey } from "@/i18n/constants";
 import { useTranslation } from "@/i18n/hooks";
 import { useToasts } from "@/store/local/toast/useToasts";
 
@@ -77,8 +76,8 @@ export function StandManager(props: Props) {
       toasts.queue({
         text:
           removal?.kind === "staff"
-            ? tKey("pages.manage.staff.error")
-            : tKey("pages.manage.menu.error"),
+            ? "pages.manage.staff.error"
+            : "pages.manage.menu.error",
       });
     },
   };
@@ -90,7 +89,7 @@ export function StandManager(props: Props) {
   );
   const addSampleMenu = useMutation(
     trpc.stand.addSampleMenu.mutationOptions({
-      onError: () => toasts.queue({ text: tKey("pages.manage.menu.error") }),
+      onError: () => toasts.queue({ text: "pages.manage.menu.error" }),
     }),
   );
   const removing = removal?.kind === "staff" ? removeStaff : deleteItem;
@@ -149,8 +148,8 @@ export function StandManager(props: Props) {
         current={tab}
         label="pages.manage.tabs.label"
         labels={{
-          menu: tKey("pages.manage.tabs.menu"),
-          staff: tKey("pages.manage.tabs.staff"),
+          menu: "pages.manage.tabs.menu",
+          staff: "pages.manage.tabs.staff",
         }}
       />
       {tab === "menu" ? (
@@ -184,12 +183,12 @@ export function StandManager(props: Props) {
         }}
         title={
           shown === "details"
-            ? tKey("pages.manage.details.title")
+            ? "pages.manage.details.title"
             : isStaffSheet
-              ? tKey("pages.manage.staff.add")
+              ? "pages.manage.staff.add"
               : shown === "new"
-                ? tKey("pages.manage.menu.add")
-                : tKey("pages.manage.menu.edit")
+                ? "pages.manage.menu.add"
+                : "pages.manage.menu.edit"
         }
         error={
           typeof shown === "number" &&

@@ -16,7 +16,6 @@ import { Typography } from "@/components/custom/Typography";
 import { DataTableSkeleton } from "@/components/tanstack/table/DataTableSkeleton";
 import { useTRPC } from "@/helper/trpc";
 import { useRefreshViewer } from "@/helper/useRefreshViewer";
-import { tKey } from "@/i18n/constants";
 import { useToasts } from "@/store/local/toast/useToasts";
 
 /** Loose, so the table's own search params pass through */
@@ -50,7 +49,7 @@ function UsersPage() {
       },
       onError: () => {
         confirm.close();
-        toasts.queue({ text: tKey("pages.users.delete_error") });
+        toasts.queue({ text: "pages.users.delete_error" });
       },
     }),
   );

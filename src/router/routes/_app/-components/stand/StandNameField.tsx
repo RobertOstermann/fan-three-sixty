@@ -5,7 +5,6 @@ import { TextField } from "@/components/tanstack/form/fields/TextField";
 import { useFieldContext } from "@/helper/tanstack/tanstackFormContext";
 import { useTRPC } from "@/helper/trpc";
 import type { TranslationKey } from "@/i18n/constants";
-import { tKey } from "@/i18n/constants";
 import { useTranslation } from "@/i18n/hooks";
 import { NAME_TAKEN } from "@/server/stands/standSchema";
 
@@ -22,10 +21,8 @@ const isNewName = (name: string, stand: Stand) =>
 export const saveErrorText = (
   error: { message: string },
   otherwise: TranslationKey,
-) =>
-  error.message === NAME_TAKEN
-    ? tKey("pages.admin.form.name_taken")
-    : otherwise;
+): TranslationKey =>
+  error.message === NAME_TAKEN ? "pages.admin.form.name_taken" : otherwise;
 
 /** Field validators that look the name up once typing pauses */
 export function useStandNameValidators(stand: Stand) {
@@ -34,7 +31,11 @@ export function useStandNameValidators(stand: Stand) {
 
   return {
     onChangeAsyncDebounceMs: 400,
-    onChangeAsync: async ({ value }: { value: string }) => {
+    onChangeAsync: async ({
+      value,
+    }: {
+      value: string;
+    }): Promise<TranslationKey | undefined> => {
       if (!isNewName(value, stand)) return undefined;
 
       const isAvailable = await queryClient
@@ -47,7 +48,7 @@ export function useStandNameValidators(stand: Stand) {
         // Saving checks again, so a failed lookup doesn't block the form
         .catch(() => true);
 
-      return isAvailable ? undefined : tKey("pages.admin.form.name_taken");
+      return isAvailable ? undefined : "pages.admin.form.name_taken";
     },
   };
 }

@@ -13,7 +13,6 @@ import { useAppForm } from "@/helper/tanstack/tanstackFormHook";
 import { useTRPC } from "@/helper/trpc";
 import { useLastDefined } from "@/helper/useLastDefined";
 import { useRefreshViewer } from "@/helper/useRefreshViewer";
-import { tKey } from "@/i18n/constants";
 import type { AppRouter } from "@/server/trpc/router";
 import { STAND_ROLES, userRoleSchema } from "@/server/users/userSchema";
 import { useToasts } from "@/store/local/toast/useToasts";
@@ -98,7 +97,7 @@ function UserRoleForm(
         // This may change the admin's own "View as" options
         void refreshViewer();
       },
-      onError: () => toasts.queue({ text: tKey("pages.users.form.error") }),
+      onError: () => toasts.queue({ text: "pages.users.form.error" }),
     }),
   );
 
@@ -140,7 +139,7 @@ function UserRoleForm(
               placeholder="pages.users.form.stand_role_placeholder"
               items={STAND_ROLES.map((role) => ({
                 value: role,
-                text: tKey(`pages.users.form.roles.${role}`),
+                text: `pages.users.form.roles.${role}`,
               }))}
             />
           )}

@@ -11,7 +11,7 @@ import {
   TanstackTable,
   WIDE_ONLY_META,
 } from "@/helper/tanstack/tanstackTable";
-import { tKey } from "@/i18n/constants";
+import type { TranslationKey } from "@/i18n/constants";
 import { useTranslation } from "@/i18n/hooks";
 
 type Props = {
@@ -24,9 +24,9 @@ type Props = {
 const columnHelper = TanstackTable.createColumnHelper<StandRow>();
 
 const STATUS_OPTIONS = [
-  { value: "active", label: tKey("pages.admin.active") },
-  { value: "inactive", label: tKey("pages.admin.inactive") },
-];
+  { value: "active", label: "pages.admin.active" },
+  { value: "inactive", label: "pages.admin.inactive" },
+] satisfies { value: string; label: TranslationKey }[];
 
 export function StandsTable(props: Props) {
   const { stands, toolbar, onEdit, onDelete } = props;

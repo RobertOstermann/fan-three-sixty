@@ -6,7 +6,7 @@ import { Typography } from "@/components/custom/Typography";
 import { formatPrice } from "@/helper/formatPrice";
 import { useAppForm } from "@/helper/tanstack/tanstackFormHook";
 import { useTRPC } from "@/helper/trpc";
-import { tKey } from "@/i18n/constants";
+import type { TranslationKey } from "@/i18n/constants";
 import { useTranslation } from "@/i18n/hooks";
 import { totalCents } from "@/server/orders/orderTotal";
 import { useToasts } from "@/store/local/toast/useToasts";
@@ -19,10 +19,10 @@ export type CartLine = {
 };
 
 const ERRORS = {
-  PRECONDITION_FAILED: tKey("pages.order.checkout.closed"),
-  NOT_FOUND: tKey("pages.order.checkout.closed"),
-  CONFLICT: tKey("pages.order.checkout.item_gone"),
-};
+  PRECONDITION_FAILED: "pages.order.checkout.closed",
+  NOT_FOUND: "pages.order.checkout.closed",
+  CONFLICT: "pages.order.checkout.item_gone",
+} satisfies Record<string, TranslationKey>;
 
 /** The cart's summary, then places the order */
 export function CheckoutForm(
@@ -54,7 +54,7 @@ export function CheckoutForm(
           text:
             code && code in ERRORS
               ? ERRORS[code as keyof typeof ERRORS]
-              : tKey("pages.order.checkout.error"),
+              : "pages.order.checkout.error",
         });
         // The menu may have changed
         void queryClient.invalidateQueries({

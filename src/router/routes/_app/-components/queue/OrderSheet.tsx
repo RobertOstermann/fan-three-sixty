@@ -20,7 +20,6 @@ import { formatPrice } from "@/helper/formatPrice";
 import { useAppForm } from "@/helper/tanstack/tanstackFormHook";
 import { useTRPC } from "@/helper/trpc";
 import { useLastDefined } from "@/helper/useLastDefined";
-import { tKey } from "@/i18n/constants";
 import { MAX_QUANTITY } from "@/server/orders/orderSchema";
 import { totalCents } from "@/server/orders/orderTotal";
 import type { AppRouter } from "@/server/trpc/router";
@@ -60,7 +59,7 @@ export function OrderSheet(props: {
       onOpenChange={(isOpen) => {
         if (!isOpen) onClose();
       }}
-      title={tKey("pages.queue.edit.title")}
+      title="pages.queue.edit.title"
       titleOptions={{ id: orderId ?? shown?.id ?? 0 }}
       isLoading={!isError && !menu.isError && (!menu.data || !orders)}
       error={
@@ -117,8 +116,7 @@ function OrderForm(
   const update = useMutation(
     trpc.orders.update.mutationOptions({
       onSuccess: onSaved,
-      onError: () =>
-        toasts.queue({ text: tKey("pages.queue.edit.save_error") }),
+      onError: () => toasts.queue({ text: "pages.queue.edit.save_error" }),
     }),
   );
   const remove = useMutation(
@@ -129,7 +127,7 @@ function OrderForm(
       },
       onError: () => {
         setIsConfirmOpen(false);
-        toasts.queue({ text: tKey("pages.queue.edit.delete_error") });
+        toasts.queue({ text: "pages.queue.edit.delete_error" });
       },
     }),
   );

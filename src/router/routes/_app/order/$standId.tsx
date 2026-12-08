@@ -23,7 +23,6 @@ import { Skeleton } from "@/components/shadcn/ui/skeleton";
 import { formatPrice } from "@/helper/formatPrice";
 import { useTRPC } from "@/helper/trpc";
 import { useLastDefined } from "@/helper/useLastDefined";
-import { tKey } from "@/i18n/constants";
 import { useTranslation } from "@/i18n/hooks";
 import { idParamSchema } from "@/server/ids";
 import { MAX_QUANTITY, quantitySchema } from "@/server/orders/orderSchema";
@@ -166,7 +165,7 @@ function StandMenuPage() {
       <FormSheet
         open={checkout && lines.length > 0}
         onOpenChange={setCheckout}
-        title={tKey("pages.order.checkout.title")}
+        title="pages.order.checkout.title"
       >
         {(handlers) => (
           <CheckoutForm standId={standId} lines={shownLines} {...handlers} />

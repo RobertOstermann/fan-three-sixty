@@ -19,7 +19,6 @@ import { useAppForm } from "@/helper/tanstack/tanstackFormHook";
 import { useTRPC } from "@/helper/trpc";
 import { useLastDefined } from "@/helper/useLastDefined";
 import { useRefreshViewer } from "@/helper/useRefreshViewer";
-import { tKey } from "@/i18n/constants";
 import { standSchema } from "@/server/stands/standSchema";
 import type { AppRouter } from "@/server/trpc/router";
 import { useToasts } from "@/store/local/toast/useToasts";
@@ -60,8 +59,8 @@ export function StandFormSheet(props: Props) {
       }}
       title={
         shown === "new"
-          ? tKey("pages.admin.form.create_title")
-          : tKey("pages.admin.form.edit_title")
+          ? "pages.admin.form.create_title"
+          : "pages.admin.form.edit_title"
       }
       isLoading={!isFailed && (!stands || people.isPending)}
       error={
@@ -107,8 +106,8 @@ function StandForm(
         text: saveErrorText(
           error,
           error.data?.code === "CONFLICT"
-            ? tKey("pages.admin.form.save_conflict")
-            : tKey("pages.admin.form.save_error"),
+            ? "pages.admin.form.save_conflict"
+            : "pages.admin.form.save_error",
         ),
       }),
   };

@@ -21,7 +21,6 @@ import { Button } from "@/components/shadcn/ui/button";
 import { DataTableSkeleton } from "@/components/tanstack/table/DataTableSkeleton";
 import { useTRPC } from "@/helper/trpc";
 import { useRefreshViewer } from "@/helper/useRefreshViewer";
-import { tKey } from "@/i18n/constants";
 import { useToasts } from "@/store/local/toast/useToasts";
 
 /** Loose, so the table's own search params pass through */
@@ -69,8 +68,8 @@ function AdminPage() {
         toasts.queue({
           text:
             error.data?.code === "CONFLICT"
-              ? tKey("pages.admin.delete_conflict")
-              : tKey("pages.admin.delete_error"),
+              ? "pages.admin.delete_conflict"
+              : "pages.admin.delete_error",
         });
       },
     }),

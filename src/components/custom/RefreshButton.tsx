@@ -3,7 +3,6 @@ import { RefreshCw } from "lucide-react";
 
 import { Typography } from "@/components/custom/Typography";
 import { Button } from "@/components/shadcn/ui/button";
-import { tKey } from "@/i18n/constants";
 import { useToasts } from "@/store/local/toast/useToasts";
 
 type Props = {
@@ -23,7 +22,7 @@ export function RefreshButton(props: Props) {
 
   const refresh = async () => {
     const { isError } = await refetch();
-    if (isError) toasts.queue({ text: tKey("components.refresh_error") });
+    if (isError) toasts.queue({ text: "components.refresh_error" });
   };
 
   return (

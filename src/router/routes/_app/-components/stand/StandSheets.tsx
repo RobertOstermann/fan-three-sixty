@@ -14,7 +14,6 @@ import { useOnFormDirtyChange } from "@/components/tanstack/form/utilities/useOn
 import { useAppForm } from "@/helper/tanstack/tanstackFormHook";
 import { useTRPC } from "@/helper/trpc";
 import { useRefreshViewer } from "@/helper/useRefreshViewer";
-import { tKey } from "@/i18n/constants";
 import type { FoodImage } from "@/server/stands/foodImages";
 import {
   menuItemSchema,
@@ -42,7 +41,7 @@ export function StandDetailsForm(props: FormSheetHandlers & { stand: Stand }) {
       },
       onError: (error) =>
         toasts.queue({
-          text: saveErrorText(error, tKey("pages.manage.details.error")),
+          text: saveErrorText(error, "pages.manage.details.error"),
         }),
     }),
   );
@@ -97,7 +96,7 @@ export function MenuItemForm(
   const save = useMutation(
     trpc.stand.saveItem.mutationOptions({
       onSuccess: () => onSaved(),
-      onError: () => toasts.queue({ text: tKey("pages.manage.menu.error") }),
+      onError: () => toasts.queue({ text: "pages.manage.menu.error" }),
     }),
   );
 
@@ -163,10 +162,10 @@ export function AddStaffForm(props: FormSheetHandlers & { standId: number }) {
         toasts.queue({
           text:
             error.data?.code === "NOT_FOUND"
-              ? tKey("pages.manage.staff.not_found")
+              ? "pages.manage.staff.not_found"
               : error.data?.code === "CONFLICT"
-                ? tKey("pages.manage.staff.conflict")
-                : tKey("pages.manage.staff.error"),
+                ? "pages.manage.staff.conflict"
+                : "pages.manage.staff.error",
         }),
     }),
   );

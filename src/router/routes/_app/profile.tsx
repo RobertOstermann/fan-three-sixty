@@ -10,7 +10,6 @@ import { Card, CardContent } from "@/components/shadcn/ui/card";
 import { useAppForm } from "@/helper/tanstack/tanstackFormHook";
 import { useTRPC } from "@/helper/trpc";
 import { useRefreshViewer } from "@/helper/useRefreshViewer";
-import { tKey } from "@/i18n/constants";
 import { profileSchema } from "@/server/users/userSchema";
 import { useToasts } from "@/store/local/toast/useToasts";
 
@@ -30,7 +29,7 @@ function ProfilePage() {
     trpc.profile.update.mutationOptions({
       // The sidebar shows the name
       onSuccess: () => void refreshViewer(),
-      onError: () => toasts.queue({ text: tKey("pages.profile.error") }),
+      onError: () => toasts.queue({ text: "pages.profile.error" }),
     }),
   );
 
