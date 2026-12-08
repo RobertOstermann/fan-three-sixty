@@ -6,6 +6,7 @@ import { IconButton } from "@/components/custom/button/IconButton";
 import { Badge } from "@/components/shadcn/ui/badge";
 import { DataTable } from "@/components/tanstack/table/DataTable";
 import { TanstackTable } from "@/helper/tanstack/tanstackTable";
+import { tKey } from "@/i18n/constants";
 import { useTranslation } from "@/i18n/hooks";
 
 type Props = {
@@ -22,6 +23,11 @@ const WIDE_ONLY = {
   className: "hidden md:table-cell",
   columnClassName: "hidden md:table-cell",
 };
+
+const STATUS_OPTIONS = [
+  { value: "active", label: tKey("pages.admin.active") },
+  { value: "inactive", label: tKey("pages.admin.inactive") },
+];
 
 export function StandsTable(props: Props) {
   const { stands, toolbar, onEdit, onDelete } = props;
@@ -42,14 +48,10 @@ export function StandsTable(props: Props) {
             {row.original.name}
           </Link>
           <span className="text-xs text-muted-foreground md:hidden">
-            {row.original.location} · {row.original.ownerName || noOwner}
+            {row.original.ownerName || noOwner}
           </span>
         </div>
       ),
-    }),
-    columnHelper.accessor("location", {
-      header: t("pages.admin.columns.location"),
-      meta: WIDE_ONLY,
     }),
     columnHelper.accessor("ownerName", {
       header: t("pages.admin.columns.owner"),
@@ -57,19 +59,23 @@ export function StandsTable(props: Props) {
       cell: ({ getValue }) =>
         getValue() || <span className="text-muted-foreground">{noOwner}</span>,
     }),
-    columnHelper.accessor(
-      (stand) =>
-        stand.isActive ? t("pages.admin.active") : t("pages.admin.inactive"),
-      {
-        id: "status",
-        header: t("pages.admin.columns.status"),
-        cell: ({ row, getValue }) => (
-          <Badge variant={row.original.isActive ? "default" : "secondary"}>
-            {getValue()}
-          </Badge>
-        ),
+    columnHelper.accessor((stand) => (stand.isActive ? "active" : "inactive"), {
+      id: "status",
+      header: t("pages.admin.columns.status"),
+      filterFn: "equals",
+      meta: {
+        filter: {
+          variant: "select",
+          placeholder: "pages.admin.columns.status",
+          options: STATUS_OPTIONS,
+        },
       },
-    ),
+      cell: ({ getValue }) => (
+        <Badge variant={getValue() === "active" ? "default" : "secondary"}>
+          {t(`pages.admin.${getValue()}`)}
+        </Badge>
+      ),
+    }),
     columnHelper.display({
       id: "actions",
       // No start padding, so the table fits a phone

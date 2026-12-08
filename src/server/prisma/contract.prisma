@@ -31,7 +31,6 @@ model User {
 model Stand {
   id        Int           @id @default(autoincrement())
   name      String
-  location  String
   isActive  Boolean       @default(false)
   deletedAt DateTime?
   createdAt DateTime      @default(now())

@@ -101,7 +101,6 @@ function StandForm(
   // Read once, so a background refetch doesn't reset the open form
   const [defaultValues] = useState(() => ({
     name: stand?.name ?? "",
-    location: stand?.location ?? "",
     isActive: stand?.isActive ?? false,
     ownerId: stand?.ownerId ?? "",
   }));
@@ -137,11 +136,6 @@ function StandForm(
         <form.AppField name="name">
           {(field) => (
             <field.TextField label="pages.admin.form.name" required />
-          )}
-        </form.AppField>
-        <form.AppField name="location">
-          {(field) => (
-            <field.TextField label="pages.admin.form.location" required />
           )}
         </form.AppField>
         <form.AppField name="ownerId">

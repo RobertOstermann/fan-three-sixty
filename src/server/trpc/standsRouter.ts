@@ -55,13 +55,12 @@ export const standsRouter = router({
       db.orm.public.StandMember.where({ role: "owner" }).include("user").all(),
     ]);
 
-    return stands.map(({ id, name, location, isActive }) => {
+    return stands.map(({ id, name, isActive }) => {
       const owner = owners.find((member) => member.standId === id)?.user;
 
       return {
         id,
         name,
-        location,
         isActive,
         ownerId: owner?.id ?? "",
         ownerName: owner?.name ?? "",

@@ -5,7 +5,6 @@ import { tKey } from "@/i18n/constants";
 /** A stand as its create and edit form sends it, shared with the server. */
 export const standSchema = z.object({
   name: z.string().trim().min(1, tKey("form.error.required")).max(60),
-  location: z.string().trim().min(1, tKey("form.error.required")).max(60),
   isActive: z.boolean(),
   /** The owner's user id, or `""` for no owner */
   ownerId: z.string(),

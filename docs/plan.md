@@ -69,7 +69,7 @@ order's status until it is ready to pick up.
 | ------------- | -------------------------------------------------------------- |
 | `User`        | id (from Neon Auth), email, name, isAdmin, deletedAt           |
 | `StandMember` | standId, userId, role (`owner` or `staff`)                     |
-| `Stand`       | id, name, location, isActive, deletedAt                        |
+| `Stand`       | id, name, isActive, deletedAt                                  |
 | `MenuItem`    | id, standId, name, priceCents, deletedAt                       |
 | `Order`       | id, standId, userId, ticketCode, status, totalCents, createdAt |
 | `OrderItem`   | id, orderId, menuItemId, name, priceCents, quantity            |
@@ -138,6 +138,7 @@ and translations.
 
 ## Later
 
+- Stand locations (for now every stand is at the same venue and spot)
 - Tests
 - Additional languages
 - Real ticket verification

@@ -247,7 +247,6 @@
       "empty": "No stands yet. Create the first one.",
       "columns": {
         "name": "Stand",
-        "location": "Location",
         "owner": "Owner",
         "status": "Status",
         "actions": "Actions"
@@ -264,7 +263,6 @@
         "create_title": "New stand",
         "edit_title": "Edit stand",
         "name": "Name",
-        "location": "Location",
         "owner": "Owner",
         "owner_placeholder": "No owner",
         "owner_search": "Search by name or email",

@@ -46,7 +46,6 @@ export const standRouter = router({
     return {
       id: stand.id,
       name: stand.name,
-      location: stand.location,
       isActive: stand.isActive,
       items: items.map((item) => ({
         id: item.id,

@@ -1,0 +1,52 @@
+[
+  {
+    "id": "dropColumn.Stand.location",
+    "label": "Drop column \"location\" from \"Stand\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "location",
+        "table": "Stand"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"location\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Stand",
+          "location"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"location\" on \"Stand\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop column \"location\"",
+        "sql": "ALTER TABLE \"public\".\"Stand\" DROP COLUMN \"location\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"location\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Stand",
+          "location"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"location\" on \"Stand\""
+        }
+      }
+    ]
+  }
+]

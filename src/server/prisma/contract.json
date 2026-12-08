@@ -439,13 +439,6 @@
                   "kind": "scalar"
                 }
               },
-              "location": {
-                "nullable": false,
-                "type": {
-                  "codecId": "pg/text@1",
-                  "kind": "scalar"
-                }
-              },
               "name": {
                 "nullable": false,
                 "type": {
@@ -514,9 +507,6 @@
                 },
                 "isActive": {
                   "column": "isActive"
-                },
-                "location": {
-                  "column": "location"
                 },
                 "name": {
                   "column": "name"
@@ -1080,11 +1070,6 @@
                   },
                   "nullable": false
                 },
-                "location": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
-                  "nullable": false
-                },
                 "name": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
@@ -1287,7 +1272,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "0488a527c90045794b7d1815986672be9a108b15c59998d215015b1b435f3e0f"
+    "storageHash": "438a3ed361b93d3372dc781c0440d56962a7b14a322427acdc65edda1caeb041"
   },
   "requiredCapabilities": [
     "conn.interactiveTransactions",

@@ -105,7 +105,6 @@ export function StandManager(props: Props) {
       <PageHeader
         breadcrumb={breadcrumb}
         title={data.name}
-        subtitle={data.location}
         actions={
           <div className="flex items-center gap-4">
             <Badge variant={data.isActive ? "default" : "secondary"}>

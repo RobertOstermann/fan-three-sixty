@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'0488a527c90045794b7d1815986672be9a108b15c59998d215015b1b435f3e0f'>;
+  StorageHashBase<'438a3ed361b93d3372dc781c0440d56962a7b14a322427acdc65edda1caeb041'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'acce1918cc027c4643d54a338c3244818bcb05a68c5bf3bee655dc1ed12e8310'>;
@@ -368,7 +368,6 @@ export namespace Models {
     deletedAt: FieldOutputTypes['public']['Stand']['deletedAt'];
     id: FieldOutputTypes['public']['Stand']['id'];
     isActive: FieldOutputTypes['public']['Stand']['isActive'];
-    location: FieldOutputTypes['public']['Stand']['location'];
     name: FieldOutputTypes['public']['Stand']['name'];
     members: public_StandMember[];
     menuItems: public_MenuItem[];
@@ -713,12 +712,6 @@ type ContractBase = Omit<
                     readonly kind: 'literal';
                     readonly value: DefaultLiteralValue<'pg/bool@1', false>;
                   };
-                  readonly many: false;
-                };
-                readonly location: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
                   readonly many: false;
                 };
                 readonly name: {
@@ -1130,10 +1123,6 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
               };
-              readonly location: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
               readonly name: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
@@ -1182,7 +1171,6 @@ type ContractBase = Omit<
                 readonly deletedAt: { readonly column: 'deletedAt' };
                 readonly id: { readonly column: 'id' };
                 readonly isActive: { readonly column: 'isActive' };
-                readonly location: { readonly column: 'location' };
                 readonly name: { readonly column: 'name' };
               };
             };
