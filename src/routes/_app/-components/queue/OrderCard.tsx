@@ -3,10 +3,11 @@ import { cn } from "cn";
 import dayjs from "dayjs";
 import { Undo2 } from "lucide-react";
 
+import { IconButton } from "@/components/custom/button/IconButton";
 import { Typography } from "@/components/custom/Typography";
 import { Button } from "@/components/shadcn/ui/button";
 import { Card, CardContent } from "@/components/shadcn/ui/card";
-import { Utilities } from "@/helper/utilities";
+import { formatPrice } from "@/helper/formatPrice";
 import { useTranslation } from "@/i18n/hooks";
 import type { OrderStatus } from "@/server/orders/orderStatus";
 import { ORDER_STATUSES } from "@/server/orders/orderStatus";
@@ -70,24 +71,17 @@ export function OrderCard(props: {
               ticket: order.ticketCode,
             })}
           </span>
-          <span>
-            {Utilities.formatNumber(order.totalCents / 100, "en-US", {
-              style: "currency",
-              currency: "USD",
-            })}
-          </span>
+          <span>{formatPrice(order.totalCents)}</span>
         </div>
         <div className="relative flex gap-2 self-stretch">
           {previous && (
-            <Button
-              size="sm"
-              variant="ghost"
-              aria-label={t(`pages.queue.back.${previous}`)}
-              title={t(`pages.queue.back.${previous}`)}
+            <IconButton
+              icon={Undo2}
+              label={`pages.queue.back.${previous}`}
+              // As tall as the button beside it
+              className="size-8"
               onClick={() => onMove?.(previous)}
-            >
-              <Undo2 />
-            </Button>
+            />
           )}
           {next && (
             <Button

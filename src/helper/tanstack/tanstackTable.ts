@@ -42,6 +42,15 @@ import {
 import type { FieldItem } from "@/components/tanstack/form/utilities/fieldItems";
 import type { FilterOption } from "@/types/global/tanstack";
 
+/** For columns a phone has no room for */
+export const WIDE_ONLY_META = {
+  className: "hidden md:table-cell",
+  columnClassName: "hidden md:table-cell",
+};
+
+/** For a row's buttons: no start padding, so the table fits a phone */
+export const ACTIONS_META = { className: "ps-0", columnClassName: "ps-0" };
+
 const escapeRegExp = (text: string) =>
   text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 

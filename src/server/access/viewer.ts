@@ -1,4 +1,5 @@
 import { getSessionUser } from "@/server/auth";
+import { readCookies } from "@/server/cookies";
 import { db } from "@/server/prisma/db";
 import type { View } from "./roles";
 import { canViewAs, getOwnView, VIEW_COOKIE } from "./roles";
@@ -19,15 +20,6 @@ async function ensureUser({ id, email, name }: SessionUser) {
     update: { email: email.toLowerCase() },
   });
 }
-
-const readCookie = (request: Request, name: string) => {
-  const pair = request.headers
-    .get("cookie")
-    ?.split("; ")
-    .find((cookie) => cookie.startsWith(`${name}=`));
-
-  return pair && decodeURIComponent(pair.slice(name.length + 1));
-};
 
 /** A person's highest role, from their admin flag and stand membership */
 async function findView(user: { id: string; isAdmin: boolean }) {
@@ -59,7 +51,11 @@ export async function getViewer(request: Request, responseHeaders: Headers) {
   if (actor.deletedAt) return null;
   const actorView = await findView(actor);
   // A forged or stale cookie falls back to the person themselves
-  const target = await findTarget(actorView, readCookie(request, VIEW_COOKIE));
+  const viewCookie = readCookies(request).get(VIEW_COOKIE);
+  const target = await findTarget(
+    actorView,
+    viewCookie && decodeURIComponent(viewCookie),
+  );
   const { user, view } = target ?? { user: actor, view: actorView };
 
   return {

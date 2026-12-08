@@ -1,10 +1,10 @@
-import { useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { Plus } from "lucide-react";
 import { z } from "zod";
 
 import { ConfirmDialog } from "@/components/custom/dialog/ConfirmDialog";
+import { useConfirm } from "@/components/custom/dialog/useConfirm";
 import { LoadError } from "@/components/custom/LoadError";
 import { PageHeader } from "@/components/custom/PageHeader";
 import { Typography } from "@/components/custom/Typography";
@@ -53,17 +53,16 @@ function AdminPage() {
   const toasts = useToasts();
 
   const stands = useQuery(trpc.stands.list.queryOptions());
-  const [deleting, setDeleting] = useState<StandRow>();
-  const [isConfirmOpen, setIsConfirmOpen] = useState(false);
+  const confirm = useConfirm<StandRow>();
 
   const remove = useMutation(
     trpc.stands.delete.mutationOptions({
       onSuccess: () => {
-        setIsConfirmOpen(false);
+        confirm.close();
         void refreshViewer();
       },
       onError: (error) => {
-        setIsConfirmOpen(false);
+        confirm.close();
         toasts.queue({
           text:
             error.data?.code === "CONFLICT"
@@ -119,10 +118,7 @@ function AdminPage() {
           stands={stands.data}
           toolbar={addButton}
           onEdit={(stand) => openSheet(stand.id)}
-          onDelete={(stand) => {
-            setDeleting(stand);
-            setIsConfirmOpen(true);
-          }}
+          onDelete={confirm.ask}
         />
       )}
       {queueStand && (
@@ -151,15 +147,16 @@ function AdminPage() {
         onClose={() => openSheet(undefined)}
       />
       <ConfirmDialog
-        open={isConfirmOpen}
-        onOpenChange={setIsConfirmOpen}
+        {...confirm.dialogProps}
         title="pages.admin.delete"
         description="pages.admin.delete_description"
-        descriptionOptions={{ name: deleting?.name ?? "" }}
+        descriptionOptions={{ name: confirm.target?.name ?? "" }}
         confirmLabel="pages.admin.delete"
         status={remove.status}
         onStatusReset={() => remove.reset()}
-        onConfirm={() => deleting && remove.mutate({ id: deleting.id })}
+        onConfirm={() =>
+          confirm.target && remove.mutate({ id: confirm.target.id })
+        }
       />
     </div>
   );

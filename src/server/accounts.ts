@@ -9,22 +9,13 @@
 import { serializeSetCookie } from "@neon/auth/server";
 
 import { getSessionUser } from "@/server/auth";
+import { readCookies } from "@/server/cookies";
 
 const SESSION_COOKIE = "__Secure-neon-auth.session_token";
 const SESSION_DATA_COOKIE = "__Secure-neon-auth.local.session_data";
 const PREFIX = "__Secure-account.";
 const MAX_AGE = 60 * 60 * 24 * 7;
 const MAX_ACCOUNTS = 5;
-
-/** Cookie values exactly as sent, so they can be copied unchanged */
-const readCookies = (request: Request) =>
-  new Map(
-    (request.headers.get("cookie") ?? "").split("; ").map((pair) => {
-      const separator = pair.indexOf("=");
-
-      return [pair.slice(0, separator), pair.slice(separator + 1)];
-    }),
-  );
 
 const setCookie = (headers: Headers, name: string, value: string) =>
   headers.append(

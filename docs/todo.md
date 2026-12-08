@@ -29,73 +29,39 @@ came from the starter template and may be referenced by config.
 
 ### Server
 
-- [ ] The id schema `z.number().int().positive()` is redefined in
-      `standRouter`, `standsRouter`, `ordersRouter`, `customerRouter`, and
-      `orderSchema`. Share one `idSchema`. Likewise the route param parser
-      `z.coerce.number().int().positive().catch(0)` in `admin/$standId`,
-      `order/$standId`, and `order/status/$orderId`.
-- [ ] "A stand's menu items that are not deleted"
-      (`MenuItem.where({ standId }).where(deletedAt.isNull())`) appears in
-      `standRouter` (twice), `ordersRouter` (twice), `customerRouter` (twice),
-      and `scripts/seed-orders.ts`. Add an `activeMenu(tx, standId)` helper
-      next to `findStand`.
-- [ ] Order totals are summed the same way in `customerRouter.placeOrder`,
-      `ordersRouter.update`, `seed-orders.ts`, `CheckoutForm`,
-      `order/$standId.tsx`, and `OrderSheet`. Add a `totalCents(lines)` helper
-      in `server/orders`.
-- [ ] The order line schema (quantity `1..MAX_QUANTITY`, no repeated items) is
-      written twice: `placeOrderSchema` and `ordersRouter.update`. Share it.
-- [ ] Owner replacement is implemented twice: `setOwner` in `standsRouter`
-      and the `standRole === "owner"` branch of `usersRouter.setRole`.
-- [ ] "Users who are not deleted, with their stand membership" is loaded and
-      joined by hand in `usersRouter.list`, `standsRouter.people`, and
-      `viewAsRouter.people`. One shared query helper.
-- [ ] `item.image as FoodImage` casts in `standRouter.get`,
-      `customerRouter.menu`, and `customerRouter.order`. One mapper, or type
-      the column as an enum in the contract.
-- [ ] Cookie parsing is written twice: `readCookie` in `access/viewer.ts` and
-      `readCookies` in `server/accounts.ts`.
-- [ ] `scripts/seed-orders.ts` and `scripts/set-role.ts` repeat the
-      `main().then(exit).catch(print)` wrapper.
+- [x] One `idSchema` and `idParamSchema` (`src/server/ids.ts`)
+- [x] `menuItems(tx, standId)` and `toMenuItem` (`server/stands/menuItems.ts`)
+      for the menu query and the `FoodImage` cast. The cast in
+      `customerRouter.order` stays: it reads the image through the order line.
+- [x] `totalCents(lines)` (`server/orders/orderTotal.ts`), used on the server,
+      in the seed script, and in the checkout, cart, and order sheet
+- [x] One `orderLinesSchema`. Placing an order now sends `menuItemId` rather
+      than `itemId`, like editing one does.
+- [x] `makeOwner` (`server/stands/standOwner.ts`) for both owner changes
+- [x] `findPeople()` (`server/users/findPeople.ts`) for the three people lists
+- [x] One `readCookies` (`server/cookies.ts`)
+- [x] `run(main)` (`scripts/utilities/run.ts`) for the two scripts
 
 ### Client
 
-- [ ] Prices: `OrderCard`, `OrderSheet` (`formatCents`), and `StandTables`
-      call `Utilities.formatNumber(cents / 100, …)` instead of `formatPrice`.
-- [ ] Table column meta repeated per file: `WIDE_ONLY` (in `CompletedOrders`,
-      `StandsTable`, `view-as.tsx`) and the actions column's
-      `{ className: "ps-0", columnClassName: "ps-0" }` (in `CompletedOrders`,
-      `StandTables`, `StandsTable`, `UsersTable`). Export both from
-      `helper/tanstack/tanstackTable.ts`.
-- [ ] "Remembered, so the sheet keeps its content while it animates closed"
-      state is written by hand in `StandManager`, `StandFormSheet`,
-      `UserRoleSheet`, `OrderSheet`, and `order/$standId.tsx`. A
-      `useLastDefined(value)` hook would replace each.
-- [ ] Delete confirmations repeat the same `deleting` + `isConfirmOpen` +
-      close-on-settle wiring in `admin/+page.tsx`, `admin/users.tsx`,
-      `OrderQueue`, and `StandManager`. A small `useConfirm` hook or a wrapper
-      around `ConfirmDialog` would cover all four.
-- [ ] `OrderQueue` builds its own refresh button, duplicating
-      `order/-components/RefreshButton`. Move `RefreshButton` to
-      `components/custom` and use it in both places.
-- [ ] The field hint
-      `<Typography className="-mt-4 ps-2 text-sm text-muted-foreground" …>`
-      appears four times (`StandSheets`, `StandFormSheet`, `UserRoleSheet`,
-      `CheckoutForm`). Make it a `description` prop on the field components or
-      a `FieldHint` component.
-- [ ] Sheet "not found" messages repeat
-      `<Typography className="p-4 text-muted-foreground" …>` in four sheets.
-      Give `FormSheet` a `notFound` prop or a small component.
-- [ ] The stand name error toast (`NAME_TAKEN` → `name_taken`) is mapped twice,
-      in `StandDetailsForm` and `StandFormSheet`.
-- [ ] `OrderCard`'s back button rebuilds `IconButton` (icon, `aria-label`,
-      `title`). Use `IconButton`.
-- [ ] The customer pages use `pages.manage.breadcrumb` and
-      `pages.manage.back` for their breadcrumbs. Move these to a shared key
-      such as `components.breadcrumb.*`.
+- [x] `formatPrice` everywhere prices are shown
+- [x] `WIDE_ONLY_META` and `ACTIONS_META` in `helper/tanstack/tanstackTable.ts`
+- [x] `useLastDefined` (`helper/useLastDefined.ts`) for content kept while a
+      sheet closes
+- [x] `useConfirm` (`components/custom/dialog/useConfirm.ts`) for the four
+      delete confirmations
+- [x] `RefreshButton` moved to `components/custom` and used by the queue
+- [x] Field hints use the fields' `description` prop, which now shows under
+      the label rather than under the input
+- [x] `FormSheetMessage` for the sheets' "not found" and error text
+- [x] `saveErrorText` in `StandNameField.tsx` for the name taken toast
+- [x] `OrderCard`'s back button is an `IconButton`
+- [x] Breadcrumbs use `components.breadcrumb.*`, and the refresh button
+      `components.refresh`
 
 ## Small fixes
 
-- [ ] `.github/workflows/pull_request_checks.yml` uses `actions/checkout@v4`
-      in one job and `@v7` in the other.
-- [ ] The README's scripts table is missing `db:role` and `db:seed-orders`.
+- [x] `.github/workflows/pull_request_checks.yml` uses `actions/checkout@v7`
+      in both jobs
+- [x] The README's scripts table lists `db:role`; `db:seed-orders` was
+      removed

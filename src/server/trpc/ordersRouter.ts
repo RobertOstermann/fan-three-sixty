@@ -2,13 +2,14 @@ import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 
 import { requireStandAccess } from "@/server/access/stand";
-import { MAX_QUANTITY } from "@/server/orders/orderSchema";
+import { idSchema } from "@/server/ids";
+import { orderLinesSchema } from "@/server/orders/orderSchema";
 import { canMove, ORDER_STATUSES } from "@/server/orders/orderStatus";
+import { totalCents } from "@/server/orders/orderTotal";
 import { db } from "@/server/prisma/db";
 import type { Tx } from "@/server/stands/findStand";
+import { menuItems } from "@/server/stands/menuItems";
 import { protectedProcedure, router } from "./trpc";
-
-const id = z.number().int().positive();
 
 /** Once made, an order is a record, so only ones before that can be changed */
 const unfinished = (tx: Pick<Tx, "orm">, orderId: number, standId: number) =>
@@ -18,7 +19,7 @@ const unfinished = (tx: Pick<Tx, "orm">, orderId: number, standId: number) =>
 
 /** A procedure for the stand's staff and owner, or an admin. */
 const staffProcedure = protectedProcedure
-  .input(z.object({ standId: id }))
+  .input(z.object({ standId: idSchema }))
   .use(({ ctx, input, next }) => {
     requireStandAccess(ctx.view, input.standId, "staff");
 
@@ -61,10 +62,7 @@ export const ordersRouter = router({
 
   /** What can be added to an order */
   menu: staffProcedure.query(async ({ input: { standId } }) => {
-    const items = await db.orm.public.MenuItem.where({ standId })
-      .where((item) => item.deletedAt.isNull())
-      .orderBy((item) => item.name.asc())
-      .all();
+    const items = await menuItems(db, standId).all();
 
     return items.map(({ id, name, priceCents }) => ({
       menuItemId: id,
@@ -75,24 +73,7 @@ export const ordersRouter = router({
 
   /** Replaces an order's lines. The server sets the prices and total */
   update: staffProcedure
-    .input(
-      z.object({
-        orderId: id,
-        lines: z
-          .array(
-            z.object({
-              menuItemId: id,
-              quantity: z.number().int().min(1).max(MAX_QUANTITY),
-            }),
-          )
-          .min(1)
-          .refine(
-            (lines) =>
-              new Set(lines.map((line) => line.menuItemId)).size ===
-              lines.length,
-          ),
-      }),
-    )
+    .input(z.object({ orderId: idSchema, lines: orderLinesSchema }))
     .mutation(({ input: { standId, orderId, lines } }) =>
       db.transaction(async (tx) => {
         // Locks the order, so it cannot be completed or edited meanwhile
@@ -102,9 +83,7 @@ export const ordersRouter = router({
         if (!order) throw new TRPCError({ code: "CONFLICT" });
 
         const existing = await tx.orm.public.OrderItem.where({ orderId }).all();
-        const menu = await tx.orm.public.MenuItem.where({ standId })
-          .where((item) => item.deletedAt.isNull())
-          .all();
+        const menu = await menuItems(tx, standId).all();
 
         const next = lines.map(({ menuItemId, quantity }) => {
           // A line already ordered keeps its name and price
@@ -122,17 +101,14 @@ export const ordersRouter = router({
           await tx.orm.public.OrderItem.create(line);
         }
         await tx.orm.public.Order.where({ id: orderId }).update({
-          totalCents: next.reduce(
-            (total, line) => total + line.priceCents * line.quantity,
-            0,
-          ),
+          totalCents: totalCents(next),
         });
       }),
     ),
 
   /** Deletes an unfinished order and its lines */
   delete: staffProcedure
-    .input(z.object({ orderId: id }))
+    .input(z.object({ orderId: idSchema }))
     .mutation(async ({ input: { standId, orderId } }) => {
       const deleted = await unfinished(db, orderId, standId).delete();
       if (!deleted) throw new TRPCError({ code: "CONFLICT" });
@@ -143,7 +119,7 @@ export const ordersRouter = router({
     .input(
       z
         .object({
-          orderId: id,
+          orderId: idSchema,
           from: z.enum(ORDER_STATUSES),
           to: z.enum(ORDER_STATUSES),
         })

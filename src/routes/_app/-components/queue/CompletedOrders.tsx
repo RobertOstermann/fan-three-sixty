@@ -7,18 +7,16 @@ import { LoadError } from "@/components/custom/LoadError";
 import { DataTable } from "@/components/tanstack/table/DataTable";
 import { DataTableSkeleton } from "@/components/tanstack/table/DataTableSkeleton";
 import { formatPrice } from "@/helper/formatPrice";
-import { TanstackTable } from "@/helper/tanstack/tanstackTable";
+import {
+  ACTIONS_META,
+  TanstackTable,
+  WIDE_ONLY_META,
+} from "@/helper/tanstack/tanstackTable";
 import { useTRPC } from "@/helper/trpc";
 import { useTranslation } from "@/i18n/hooks";
 import type { Order } from "@/routes/_app/-components/queue/OrderCard";
 
 const columnHelper = TanstackTable.createColumnHelper<Order>();
-
-/** Columns a phone has no room for */
-const WIDE_ONLY = {
-  className: "hidden md:table-cell",
-  columnClassName: "hidden md:table-cell",
-};
 
 type Props = {
   standId: number;
@@ -63,12 +61,12 @@ export function CompletedOrders(props: Props) {
       {
         id: "items",
         header: t("pages.queue.completed.columns.items"),
-        meta: WIDE_ONLY,
+        meta: WIDE_ONLY_META,
       },
     ),
     columnHelper.accessor("totalCents", {
       header: t("pages.queue.completed.columns.total"),
-      meta: WIDE_ONLY,
+      meta: WIDE_ONLY_META,
       cell: ({ getValue }) => formatPrice(getValue()),
     }),
     columnHelper.accessor("createdAt", {
@@ -77,7 +75,7 @@ export function CompletedOrders(props: Props) {
     }),
     columnHelper.display({
       id: "actions",
-      meta: { className: "ps-0", columnClassName: "ps-0" },
+      meta: ACTIONS_META,
       header: () => (
         <span className="sr-only">
           {t("pages.queue.completed.columns.actions")}

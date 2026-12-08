@@ -5,8 +5,8 @@ import { FoodImage } from "@/components/custom/FoodImage";
 import { Typography } from "@/components/custom/Typography";
 import { Button } from "@/components/shadcn/ui/button";
 import { DataTable } from "@/components/tanstack/table/DataTable";
-import { TanstackTable } from "@/helper/tanstack/tanstackTable";
-import { Utilities } from "@/helper/utilities";
+import { formatPrice } from "@/helper/formatPrice";
+import { ACTIONS_META, TanstackTable } from "@/helper/tanstack/tanstackTable";
 import { useTranslation } from "@/i18n/hooks";
 import type {
   MenuItem,
@@ -17,9 +17,6 @@ type Staff = Stand["staff"][number];
 
 const itemColumns = TanstackTable.createColumnHelper<MenuItem>();
 const staffColumns = TanstackTable.createColumnHelper<Staff>();
-
-/** No start padding, so the tables fit a phone */
-const ACTIONS_META = { className: "ps-0", columnClassName: "ps-0" };
 
 export function MenuTable(props: {
   items: MenuItem[];
@@ -45,11 +42,7 @@ export function MenuTable(props: {
     }),
     itemColumns.accessor("priceCents", {
       header: t("pages.manage.menu.price"),
-      cell: ({ getValue }) =>
-        Utilities.formatNumber(getValue() / 100, "en-US", {
-          style: "currency",
-          currency: "USD",
-        }),
+      cell: ({ getValue }) => formatPrice(getValue()),
     }),
     itemColumns.display({
       id: "actions",

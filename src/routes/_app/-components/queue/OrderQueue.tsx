@@ -15,12 +15,13 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
-import { cn } from "cn";
-import { History, RefreshCw } from "lucide-react";
+import { History } from "lucide-react";
 
 import { ConfirmDialog } from "@/components/custom/dialog/ConfirmDialog";
+import { useConfirm } from "@/components/custom/dialog/useConfirm";
 import { LoadError } from "@/components/custom/LoadError";
 import { PageHeader } from "@/components/custom/PageHeader";
+import { RefreshButton } from "@/components/custom/RefreshButton";
 import { SearchTabs } from "@/components/custom/SearchTabs";
 import { Typography } from "@/components/custom/Typography";
 import { Button } from "@/components/shadcn/ui/button";
@@ -110,10 +111,11 @@ export function OrderQueue(props: {
     void queryClient.invalidateQueries({
       queryKey: listKey("completed"),
     });
-    // The orders already loaded stay on screen, so say they may be out of date
-    if (results.some((result) => result.isError && result.data)) {
-      toasts.queue({ text: tKey("components.refresh_error") });
-    }
+
+    // Without any orders loaded, the board shows the error instead
+    return {
+      isError: results.some((result) => result.isError && result.data),
+    };
   };
 
   const mutation = useMutation(
@@ -155,15 +157,13 @@ export function OrderQueue(props: {
   const move = (orderId: number, from: OrderStatus, to: OrderStatus) =>
     mutation.mutate({ standId, orderId, from, to });
 
-  // Kept after closing, so the dialog keeps its text while it animates out
-  const [deleting, setDeleting] = useState<Order>();
-  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+  const confirm = useConfirm<Order>();
   const remove = useMutation(
     trpc.orders.delete.mutationOptions({
       onError: () =>
         toasts.queue({ text: tKey("pages.queue.edit.delete_error") }),
       onSettled: () => {
-        setIsDeleteOpen(false);
+        confirm.close();
         return queryClient.invalidateQueries({
           queryKey: trpc.orders.list.queryKey(),
         });
@@ -209,14 +209,7 @@ export function OrderQueue(props: {
                 }
               />
             </Button>
-            <Button
-              variant="outline"
-              disabled={isRefreshing}
-              onClick={() => void refresh()}
-            >
-              <RefreshCw className={cn(isRefreshing && "animate-spin")} />
-              <Typography text="pages.queue.refresh" />
-            </Button>
+            <RefreshButton isFetching={isRefreshing} refetch={refresh} />
           </>
         }
       />
@@ -266,10 +259,7 @@ export function OrderQueue(props: {
                     canDrop={!!dragged && canMove(dragged.status, status)}
                     onMove={(orderId, to) => move(orderId, status, to)}
                     onOpen={setOpenOrder}
-                    onDelete={(order) => {
-                      setDeleting(order);
-                      setIsDeleteOpen(true);
-                    }}
+                    onDelete={confirm.ask}
                   />
                 ))}
               </div>
@@ -288,19 +278,20 @@ export function OrderQueue(props: {
         </>
       )}
       <ConfirmDialog
-        open={isDeleteOpen}
-        onOpenChange={setIsDeleteOpen}
+        {...confirm.dialogProps}
         title="pages.queue.edit.delete"
         description="pages.queue.edit.delete_description"
         descriptionOptions={{
-          id: deleting?.id,
-          name: deleting?.customerName,
+          id: confirm.target?.id,
+          name: confirm.target?.customerName,
         }}
         confirmLabel="pages.queue.edit.delete"
         status={remove.status}
         onStatusReset={() => remove.reset()}
         onConfirm={() => {
-          if (deleting) remove.mutate({ standId, orderId: deleting.id });
+          if (confirm.target) {
+            remove.mutate({ standId, orderId: confirm.target.id });
+          }
         }}
       />
       <OrderSheet

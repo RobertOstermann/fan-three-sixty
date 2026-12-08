@@ -129,7 +129,12 @@
       "retry": "Try again"
     },
     "loading": "Loading",
-    "refresh_error": "Could not refresh. This may be out of date."
+    "refresh_error": "Could not refresh. This may be out of date.",
+    "breadcrumb": {
+      "label": "Breadcrumb",
+      "stands": "Stands"
+    },
+    "refresh": "Refresh"
   },
   "form": {
     "error": {
@@ -263,8 +268,6 @@
       "queue_stand": "Stand"
     },
     "manage": {
-      "back": "Stands",
-      "breadcrumb": "Breadcrumb",
       "load_error": "The stand could not be loaded.",
       "active": "Open",
       "inactive": "Closed",
@@ -353,7 +356,6 @@
         "ready": "Move back to Ready for pickup",
         "completed": "Move back to Completed"
       },
-      "refresh": "Refresh",
       "edit": {
         "open": "Edit order #{{id}}",
         "title": "Order #{{id}}",

@@ -1,8 +1,22 @@
 import { z } from "zod";
 
 import { tKey } from "@/i18n/constants";
+import { idSchema } from "@/server/ids";
 
 export const MAX_QUANTITY = 20;
+
+/** How many of one item a line can have */
+export const quantitySchema = z.number().int().min(1).max(MAX_QUANTITY);
+
+/** The items of an order, each at most once. No prices: the server sets those */
+export const orderLinesSchema = z
+  .array(z.object({ menuItemId: idSchema, quantity: quantitySchema }))
+  .min(1)
+  .max(50)
+  .refine(
+    (lines) =>
+      new Set(lines.map((line) => line.menuItemId)).size === lines.length,
+  );
 
 /** What the checkout form asks for */
 export const checkoutSchema = z.object({
@@ -14,19 +28,8 @@ export const checkoutSchema = z.object({
     .max(20, tKey("form.error.pattern")),
 });
 
-/** An order as sent to the server. No prices: the server sets those. */
+/** An order as sent to the server */
 export const placeOrderSchema = checkoutSchema.extend({
-  standId: z.number().int().positive(),
-  items: z
-    .array(
-      z.object({
-        itemId: z.number().int().positive(),
-        quantity: z.number().int().min(1).max(MAX_QUANTITY),
-      }),
-    )
-    .min(1)
-    .max(50)
-    .refine(
-      (items) => new Set(items.map((i) => i.itemId)).size === items.length,
-    ),
+  standId: idSchema,
+  items: orderLinesSchema,
 });

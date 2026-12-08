@@ -2,9 +2,10 @@ import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 
 import { requireStandAccess } from "@/server/access/stand";
+import { idSchema } from "@/server/ids";
 import { db } from "@/server/prisma/db";
 import { findStand } from "@/server/stands/findStand";
-import type { FoodImage } from "@/server/stands/foodImages";
+import { menuItems, toMenuItem } from "@/server/stands/menuItems";
 import { SAMPLE_MENU } from "@/server/stands/sampleMenu";
 import { rejectTakenName } from "@/server/stands/standName";
 import {
@@ -14,11 +15,9 @@ import {
 } from "@/server/stands/standSchema";
 import { protectedProcedure, router } from "./trpc";
 
-const id = z.number().int().positive();
-
 /** A procedure only the stand's owner, or an admin, may call. */
 const ownerProcedure = protectedProcedure
-  .input(z.object({ standId: id }))
+  .input(z.object({ standId: idSchema }))
   .use(({ ctx, input, next }) => {
     requireStandAccess(ctx.view, input.standId, "owner");
 
@@ -38,10 +37,7 @@ export const standRouter = router({
     if (!stand || stand.deletedAt) throw new TRPCError({ code: "NOT_FOUND" });
 
     const [items, staff, owner] = await Promise.all([
-      db.orm.public.MenuItem.where({ standId })
-        .where((item) => item.deletedAt.isNull())
-        .orderBy((item) => item.name.asc())
-        .all(),
+      menuItems(db, standId).all(),
       db.orm.public.StandMember.where({ standId, role: "staff" })
         .include("user")
         .all(),
@@ -57,12 +53,7 @@ export const standRouter = router({
       owner: owner?.user
         ? { name: owner.user.name, email: owner.user.email }
         : null,
-      items: items.map((item) => ({
-        id: item.id,
-        name: item.name,
-        priceCents: item.priceCents,
-        image: item.image as FoodImage,
-      })),
+      items: items.map(toMenuItem),
       staff: staff.map(({ userId, user }) => ({
         userId,
         name: user?.name ?? "",
@@ -84,7 +75,7 @@ export const standRouter = router({
 
   /** Creates an item, or updates one when `itemId` is given */
   saveItem: ownerProcedure
-    .input(menuItemSchema.extend({ itemId: id.optional() }))
+    .input(menuItemSchema.extend({ itemId: idSchema.optional() }))
     .mutation(({ input: { standId, itemId, ...item } }) =>
       db.transaction(async (tx) => {
         await findStand(tx, standId);
@@ -111,9 +102,7 @@ export const standRouter = router({
       // The lock stops two requests from both finding the menu empty
       await findStand(tx, standId);
 
-      const existing = await tx.orm.public.MenuItem.where({ standId })
-        .where((item) => item.deletedAt.isNull())
-        .first();
+      const existing = await menuItems(tx, standId).first();
       if (existing) throw new TRPCError({ code: "CONFLICT" });
 
       for (const item of SAMPLE_MENU) {
@@ -124,7 +113,7 @@ export const standRouter = router({
 
   /** Archives the item, so past orders stay intact */
   deleteItem: ownerProcedure
-    .input(z.object({ itemId: id }))
+    .input(z.object({ itemId: idSchema }))
     .mutation(async ({ input: { standId, itemId } }) => {
       await db.orm.public.MenuItem.where({ id: itemId, standId }).update({
         deletedAt: new Date(),

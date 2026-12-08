@@ -126,13 +126,14 @@ Prisma 8 is a release candidate, so its packages are pinned to exact versions.
 
 ## Scripts
 
-| Command              | Description                                 |
-| -------------------- | ------------------------------------------- |
-| `npm start`          | Start the dev server                        |
-| `npm run build`      | Build for production                        |
-| `npm run preview`    | Run the production build                    |
-| `npm run checks`     | Type check, lint, and audit                 |
-| `npm run fix`        | Fix lint issues                             |
-| `npm run db:emit`    | Regenerate types after editing the contract |
-| `npm run db:plan`    | Create a migration from contract changes    |
-| `npm run db:migrate` | Apply pending migrations                    |
+| Command                             | Description                                  |
+| ----------------------------------- | -------------------------------------------- |
+| `npm start`                         | Start the dev server                         |
+| `npm run build`                     | Build for production                         |
+| `npm run preview`                   | Run the production build                     |
+| `npm run checks`                    | Type check, lint, and audit                  |
+| `npm run fix`                       | Fix lint issues                              |
+| `npm run db:emit`                   | Regenerate types after editing the contract  |
+| `npm run db:plan`                   | Create a migration from contract changes     |
+| `npm run db:migrate`                | Apply pending migrations                     |
+| `npm run db:role -- <email> <role>` | Set a person's role, such as the first admin |

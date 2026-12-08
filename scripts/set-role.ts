@@ -10,6 +10,7 @@
 import "dotenv/config";
 
 import { db } from "../src/server/prisma/db";
+import { run } from "./utilities/run";
 
 const [email, role] = process.argv.slice(2);
 
@@ -46,9 +47,4 @@ async function main() {
   console.log(`${email} is now ${role}`);
 }
 
-main()
-  .then(() => process.exit(0))
-  .catch((error: unknown) => {
-    console.error(error instanceof Error ? error.message : error);
-    process.exit(1);
-  });
+run(main);

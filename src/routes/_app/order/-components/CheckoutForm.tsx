@@ -10,6 +10,7 @@ import { useTRPC } from "@/helper/trpc";
 import { tKey } from "@/i18n/constants";
 import { useTranslation } from "@/i18n/hooks";
 import { checkoutSchema } from "@/server/orders/orderSchema";
+import { totalCents } from "@/server/orders/orderTotal";
 import { useToasts } from "@/store/local/toast/useToasts";
 
 export type CartLine = {
@@ -70,15 +71,13 @@ export function CheckoutForm(
       place.mutate({
         standId,
         ticketCode: value.ticketCode,
-        items: lines.map(({ itemId, quantity }) => ({ itemId, quantity })),
+        items: lines.map(({ itemId, quantity }) => ({
+          menuItemId: itemId,
+          quantity,
+        })),
       }),
   });
   useOnFormDirtyChange(form, onDirtyChange);
-
-  const total = lines.reduce(
-    (sum, line) => sum + line.priceCents * line.quantity,
-    0,
-  );
 
   return (
     <form.AppForm>
@@ -100,22 +99,19 @@ export function CheckoutForm(
           ))}
           <li className="flex justify-between gap-3 border-t pt-1 font-semibold">
             <Typography text="pages.order.total" />
-            <span>{formatPrice(total)}</span>
+            <span>{formatPrice(totalCents(lines))}</span>
           </li>
         </ul>
         <form.AppField name="ticketCode">
           {(field) => (
             <field.TextField
               label="pages.order.checkout.ticket"
+              description="pages.order.checkout.hint"
               inputProps={{ autoComplete: "off" }}
               required
             />
           )}
         </form.AppField>
-        <Typography
-          className="-mt-4 ps-2 text-sm text-muted-foreground"
-          text="pages.order.checkout.hint"
-        />
       </form.SheetForm>
     </form.AppForm>
   );

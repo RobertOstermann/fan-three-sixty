@@ -4,6 +4,8 @@ import { z } from "zod";
 import { db } from "@/server/prisma/db";
 import type { Tx } from "@/server/stands/findStand";
 import { findStand } from "@/server/stands/findStand";
+import { makeOwner } from "@/server/stands/standOwner";
+import { findPeople } from "@/server/users/findPeople";
 import { userRoleSchema } from "@/server/users/userSchema";
 import { adminProcedure, router } from "./trpc";
 
@@ -20,27 +22,18 @@ async function findUser(tx: Tx, id: string) {
 /** User administration */
 export const usersRouter = router({
   list: adminProcedure.query(async ({ ctx }) => {
-    const [users, members] = await Promise.all([
-      db.orm.public.User.where((u) => u.deletedAt.isNull())
-        .orderBy((u) => u.name.asc())
-        .all(),
-      db.orm.public.StandMember.include("stand").all(),
-    ]);
+    const people = await findPeople();
 
-    return users.map(({ id, name, email, isAdmin }) => {
-      const member = members.find((row) => row.userId === id);
-
-      return {
-        id,
-        name,
-        email,
-        isAdmin,
-        standRole: member?.role ?? ("none" as const),
-        standId: member?.standId ?? 0,
-        standName: member?.stand?.name ?? "",
-        isSelf: id === ctx.user.id,
-      };
-    });
+    return people.map(({ user: { id, name, email, isAdmin }, member }) => ({
+      id,
+      name,
+      email,
+      isAdmin,
+      standRole: member?.role ?? ("none" as const),
+      standId: member?.standId ?? 0,
+      standName: member?.stand?.name ?? "",
+      isSelf: id === ctx.user.id,
+    }));
   }),
 
   setRole: adminProcedure
@@ -58,12 +51,9 @@ export const usersRouter = router({
         if (standRole === "none") return;
 
         await findStand(tx, standId);
-        // A stand has one owner; the previous one becomes a customer
         if (standRole === "owner") {
-          await tx.orm.public.StandMember.where({
-            standId,
-            role: "owner",
-          }).deleteAll();
+          await makeOwner(tx, standId, id);
+          return;
         }
         await tx.orm.public.StandMember.create({
           userId: id,

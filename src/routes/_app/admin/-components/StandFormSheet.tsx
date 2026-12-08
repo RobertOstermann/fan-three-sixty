@@ -3,19 +3,23 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import type { inferRouterOutputs } from "@trpc/server";
 
 import type { FormSheetHandlers } from "@/components/custom/dialog/FormSheet";
-import { FormSheet } from "@/components/custom/dialog/FormSheet";
+import {
+  FormSheet,
+  FormSheetMessage,
+} from "@/components/custom/dialog/FormSheet";
 import { LoadError } from "@/components/custom/LoadError";
-import { Typography } from "@/components/custom/Typography";
 import { useOnFormDirtyChange } from "@/components/tanstack/form/utilities/useOnFormDirtyChange";
 import { useAppForm } from "@/helper/tanstack/tanstackFormHook";
 import { useTRPC } from "@/helper/trpc";
+import { useLastDefined } from "@/helper/useLastDefined";
 import { useRefreshViewer } from "@/helper/useRefreshViewer";
 import { tKey } from "@/i18n/constants";
 import {
+  saveErrorText,
   StandNameField,
   useStandNameValidators,
 } from "@/routes/_app/-components/stand/StandNameField";
-import { NAME_TAKEN, standSchema } from "@/server/stands/standSchema";
+import { standSchema } from "@/server/stands/standSchema";
 import type { AppRouter } from "@/server/trpc/router";
 import { useToasts } from "@/store/local/toast/useToasts";
 
@@ -41,9 +45,7 @@ export function StandFormSheet(props: Props) {
   const trpc = useTRPC();
   const people = useQuery(trpc.stands.people.queryOptions());
 
-  // Remembered, so the sheet keeps its content while it animates closed
-  const [shown, setShown] = useState(target);
-  if (target !== undefined && target !== shown) setShown(target);
+  const shown = useLastDefined(target);
 
   const stand = stands?.find((item) => item.id === shown);
   const isMissing = shown !== "new" && !stand;
@@ -70,12 +72,7 @@ export function StandFormSheet(props: Props) {
             }}
           />
         ) : (
-          isMissing && (
-            <Typography
-              className="p-4 text-muted-foreground"
-              text="pages.admin.form.not_found"
-            />
-          )
+          isMissing && <FormSheetMessage text="pages.admin.form.not_found" />
         )
       }
     >
@@ -106,12 +103,12 @@ function StandForm(
     },
     onError: (error: { message: string; data?: { code?: string } | null }) =>
       toasts.queue({
-        text:
-          error.message === NAME_TAKEN
-            ? tKey("pages.admin.form.name_taken")
-            : error.data?.code === "CONFLICT"
-              ? tKey("pages.admin.form.save_conflict")
-              : tKey("pages.admin.form.save_error"),
+        text: saveErrorText(
+          error,
+          error.data?.code === "CONFLICT"
+            ? tKey("pages.admin.form.save_conflict")
+            : tKey("pages.admin.form.save_error"),
+        ),
       }),
   };
   const create = useMutation(trpc.stands.create.mutationOptions(options));
@@ -161,6 +158,7 @@ function StandForm(
           {(field) => (
             <field.ComboboxField
               label="pages.admin.form.owner"
+              description="pages.admin.form.owner_hint"
               placeholder="pages.admin.form.owner_placeholder"
               searchPlaceholder="pages.admin.form.owner_search"
               items={ownerItems}
@@ -168,10 +166,6 @@ function StandForm(
             />
           )}
         </form.AppField>
-        <Typography
-          className="-mt-4 ps-2 text-sm text-muted-foreground"
-          text="pages.admin.form.owner_hint"
-        />
         <form.AppField name="isActive">
           {(field) => (
             <field.SwitchField

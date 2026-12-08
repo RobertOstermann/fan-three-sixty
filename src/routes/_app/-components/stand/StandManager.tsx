@@ -1,10 +1,13 @@
-import { useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { Pencil } from "lucide-react";
 
 import { ConfirmDialog } from "@/components/custom/dialog/ConfirmDialog";
-import { FormSheet } from "@/components/custom/dialog/FormSheet";
+import {
+  FormSheet,
+  FormSheetMessage,
+} from "@/components/custom/dialog/FormSheet";
+import { useConfirm } from "@/components/custom/dialog/useConfirm";
 import { LoadError } from "@/components/custom/LoadError";
 import { NotFound } from "@/components/custom/NotFound";
 import { PageHeader } from "@/components/custom/PageHeader";
@@ -14,6 +17,7 @@ import { Badge } from "@/components/shadcn/ui/badge";
 import { Button } from "@/components/shadcn/ui/button";
 import { DataTableSkeleton } from "@/components/tanstack/table/DataTableSkeleton";
 import { useTRPC } from "@/helper/trpc";
+import { useLastDefined } from "@/helper/useLastDefined";
 import { tKey } from "@/i18n/constants";
 import { useTranslation } from "@/i18n/hooks";
 import type { StandSearch } from "@/routes/_app/-components/stand/standSearch";
@@ -55,9 +59,7 @@ export function StandManager(props: Props) {
   const toasts = useToasts();
   const stand = useQuery(trpc.stand.get.queryOptions({ standId }));
 
-  // Remembered, so the sheet keeps its content while it animates closed
-  const [shown, setShown] = useState(open);
-  if (open !== undefined && open !== shown) setShown(open);
+  const shown = useLastDefined(open);
 
   const setOpen = (next: StandSearch["open"]) =>
     void navigate({
@@ -65,16 +67,12 @@ export function StandManager(props: Props) {
       search: (previous: object) => ({ ...previous, open: next }),
     });
 
-  const [removal, setRemoval] = useState<Removal>();
-  const [isConfirmOpen, setIsConfirmOpen] = useState(false);
-  const confirm = (next: Removal) => {
-    setRemoval(next);
-    setIsConfirmOpen(true);
-  };
+  const confirm = useConfirm<Removal>();
+  const removal = confirm.target;
   const removalOptions = {
-    onSuccess: () => setIsConfirmOpen(false),
+    onSuccess: confirm.close,
     onError: () => {
-      setIsConfirmOpen(false);
+      confirm.close();
       toasts.queue({
         text:
           removal?.kind === "staff"
@@ -162,7 +160,7 @@ export function StandManager(props: Props) {
           isAddingSample={addSampleMenu.isPending}
           onEdit={(row) => setOpen(row.id)}
           onRemove={(row) =>
-            confirm({ kind: "item", itemId: row.id, name: row.name })
+            confirm.ask({ kind: "item", itemId: row.id, name: row.name })
           }
         />
       ) : (
@@ -170,7 +168,7 @@ export function StandManager(props: Props) {
           staff={data.staff}
           onAdd={() => setOpen("new")}
           onRemove={(person) =>
-            confirm({
+            confirm.ask({
               kind: "staff",
               userId: person.userId,
               name: person.name,
@@ -194,12 +192,7 @@ export function StandManager(props: Props) {
         }
         error={
           typeof shown === "number" &&
-          !item && (
-            <Typography
-              className="p-4 text-muted-foreground"
-              text="pages.manage.menu.not_found"
-            />
-          )
+          !item && <FormSheetMessage text="pages.manage.menu.not_found" />
         }
       >
         {(handlers) =>
@@ -213,8 +206,7 @@ export function StandManager(props: Props) {
         }
       </FormSheet>
       <ConfirmDialog
-        open={isConfirmOpen}
-        onOpenChange={setIsConfirmOpen}
+        {...confirm.dialogProps}
         title={
           removal?.kind === "staff"
             ? "pages.manage.staff.remove"

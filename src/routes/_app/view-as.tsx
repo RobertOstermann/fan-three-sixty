@@ -8,7 +8,7 @@ import { Typography } from "@/components/custom/Typography";
 import { Button } from "@/components/shadcn/ui/button";
 import { DataTable } from "@/components/tanstack/table/DataTable";
 import { DataTableSkeleton } from "@/components/tanstack/table/DataTableSkeleton";
-import { TanstackTable } from "@/helper/tanstack/tanstackTable";
+import { TanstackTable, WIDE_ONLY_META } from "@/helper/tanstack/tanstackTable";
 import { useTRPC } from "@/helper/trpc";
 import { switchView } from "@/helper/view";
 import { useTranslation } from "@/i18n/hooks";
@@ -25,12 +25,6 @@ export const Route = createFileRoute("/_app/view-as")({
 type Person = inferRouterOutputs<AppRouter>["viewAs"]["people"][number];
 
 const columnHelper = TanstackTable.createColumnHelper<Person>();
-
-/** Columns a phone has no room for; the name cell shows them instead */
-const WIDE_ONLY = {
-  className: "hidden md:table-cell",
-  columnClassName: "hidden md:table-cell",
-};
 
 function ViewAsPage() {
   const { viewer } = Route.useRouteContext();
@@ -55,11 +49,11 @@ function ViewAsPage() {
     }),
     columnHelper.accessor(
       (person) => t(`components.view_as.roles.${person.role}`),
-      { id: "role", header: t("pages.view_as.role"), meta: WIDE_ONLY },
+      { id: "role", header: t("pages.view_as.role"), meta: WIDE_ONLY_META },
     ),
     columnHelper.accessor("standName", {
       header: t("pages.view_as.stand"),
-      meta: WIDE_ONLY,
+      meta: WIDE_ONLY_META,
     }),
     columnHelper.display({
       id: "actions",

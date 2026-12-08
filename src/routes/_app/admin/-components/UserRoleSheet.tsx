@@ -3,12 +3,15 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import type { inferRouterOutputs } from "@trpc/server";
 
 import type { FormSheetHandlers } from "@/components/custom/dialog/FormSheet";
-import { FormSheet } from "@/components/custom/dialog/FormSheet";
+import {
+  FormSheet,
+  FormSheetMessage,
+} from "@/components/custom/dialog/FormSheet";
 import { LoadError } from "@/components/custom/LoadError";
-import { Typography } from "@/components/custom/Typography";
 import { useOnFormDirtyChange } from "@/components/tanstack/form/utilities/useOnFormDirtyChange";
 import { useAppForm } from "@/helper/tanstack/tanstackFormHook";
 import { useTRPC } from "@/helper/trpc";
+import { useLastDefined } from "@/helper/useLastDefined";
 import { useRefreshViewer } from "@/helper/useRefreshViewer";
 import { tKey } from "@/i18n/constants";
 import type { AppRouter } from "@/server/trpc/router";
@@ -34,9 +37,7 @@ export function UserRoleSheet(props: Props) {
   const trpc = useTRPC();
   const stands = useQuery(trpc.stands.list.queryOptions());
 
-  // Remembered, so the sheet keeps its content while it animates closed
-  const [shown, setShown] = useState(userId);
-  if (userId !== undefined && userId !== shown) setShown(userId);
+  const shown = useLastDefined(userId);
 
   const found = users?.find((row) => row.id === shown);
   // Admins cannot change themselves, even from a typed URL
@@ -62,8 +63,7 @@ export function UserRoleSheet(props: Props) {
           />
         ) : (
           !user && (
-            <Typography
-              className="p-4 text-muted-foreground"
+            <FormSheetMessage
               text={
                 found?.isSelf
                   ? "pages.users.form.self"
@@ -148,27 +148,24 @@ function UserRoleForm(
         <form.Subscribe selector={(state) => state.values.standRole}>
           {(standRole) =>
             standRole !== "none" && (
-              <>
-                <form.AppField name="standId">
-                  {(field) => (
-                    <field.SelectField
-                      label="pages.users.form.stand"
-                      placeholder="pages.users.form.stand_placeholder"
-                      items={stands.map((stand) => ({
-                        value: stand.id,
-                        label: stand.name,
-                      }))}
-                      required
-                    />
-                  )}
-                </form.AppField>
-                {standRole === "owner" && (
-                  <Typography
-                    className="-mt-4 ps-2 text-sm text-muted-foreground"
-                    text="pages.users.form.owner_hint"
+              <form.AppField name="standId">
+                {(field) => (
+                  <field.SelectField
+                    label="pages.users.form.stand"
+                    description={
+                      standRole === "owner"
+                        ? "pages.users.form.owner_hint"
+                        : undefined
+                    }
+                    placeholder="pages.users.form.stand_placeholder"
+                    items={stands.map((stand) => ({
+                      value: stand.id,
+                      label: stand.name,
+                    }))}
+                    required
                   />
                 )}
-              </>
+              </form.AppField>
             )
           }
         </form.Subscribe>

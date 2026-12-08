@@ -2,14 +2,15 @@ import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 
 import { requireStandAccess } from "@/server/access/stand";
+import { idSchema } from "@/server/ids";
 import { db } from "@/server/prisma/db";
 import type { Tx } from "@/server/stands/findStand";
 import { findStand } from "@/server/stands/findStand";
 import { rejectTakenName } from "@/server/stands/standName";
+import { makeOwner } from "@/server/stands/standOwner";
 import { standSchema } from "@/server/stands/standSchema";
+import { findPeople } from "@/server/users/findPeople";
 import { adminProcedure, protectedProcedure, router } from "./trpc";
-
-const standId = z.number().int().positive();
 
 /** Replaces the stand's owner. A previous owner becomes a customer. */
 async function setOwner(tx: Tx, id: number, ownerId: string, selfId: string) {
@@ -21,10 +22,13 @@ async function setOwner(tx: Tx, id: number, ownerId: string, selfId: string) {
   // Admins don't give themselves roles; they already have full access
   if (ownerId === selfId) throw new TRPCError({ code: "BAD_REQUEST" });
 
-  if (current) {
-    await tx.orm.public.StandMember.where({ userId: current.userId }).delete();
+  if (!ownerId) {
+    await tx.orm.public.StandMember.where({
+      standId: id,
+      role: "owner",
+    }).deleteAll();
+    return;
   }
-  if (!ownerId) return;
 
   const user = await tx.orm.public.User.first({ id: ownerId });
   if (!user || user.deletedAt) {
@@ -36,15 +40,8 @@ async function setOwner(tx: Tx, id: number, ownerId: string, selfId: string) {
   if (membership && membership.standId !== id) {
     throw new TRPCError({ code: "CONFLICT" });
   }
-  if (membership) {
-    await tx.orm.public.StandMember.where({ userId: ownerId }).delete();
-  }
 
-  await tx.orm.public.StandMember.create({
-    userId: ownerId,
-    standId: id,
-    role: "owner",
-  });
+  await makeOwner(tx, id, ownerId);
 }
 
 /** Stand administration */
@@ -72,18 +69,13 @@ export const standsRouter = router({
 
   /** Everyone who has signed in, with the stand they already belong to */
   people: adminProcedure.query(async ({ ctx }) => {
-    const [users, members] = await Promise.all([
-      db.orm.public.User.where((u) => u.deletedAt.isNull())
-        .orderBy((u) => u.name.asc())
-        .all(),
-      db.orm.public.StandMember.all(),
-    ]);
+    const people = await findPeople();
 
-    return users.map(({ id, name, email }) => ({
+    return people.map(({ user: { id, name, email }, member }) => ({
       id,
       name,
       email,
-      standId: members.find((member) => member.userId === id)?.standId,
+      standId: member?.standId,
       isSelf: id === ctx.user.id,
     }));
   }),
@@ -91,7 +83,7 @@ export const standsRouter = router({
   /** For forms to check while typing; the database index is what enforces it */
   isNameAvailable: protectedProcedure
     .input(
-      standSchema.pick({ name: true }).extend({ standId: standId.optional() }),
+      standSchema.pick({ name: true }).extend({ standId: idSchema.optional() }),
     )
     .query(async ({ ctx, input }) => {
       // Owners can check for their own stand; new stands are for admins
@@ -126,7 +118,7 @@ export const standsRouter = router({
   }),
 
   update: adminProcedure
-    .input(standSchema.extend({ id: standId }))
+    .input(standSchema.extend({ id: idSchema }))
     .mutation(({ ctx, input }) => {
       const { id, ownerId, ...stand } = input;
 
@@ -143,7 +135,7 @@ export const standsRouter = router({
 
   /** Archives the stand, so past orders stay intact, and frees its people. */
   delete: adminProcedure
-    .input(z.object({ id: standId }))
+    .input(z.object({ id: idSchema }))
     .mutation(({ input: { id } }) =>
       db.transaction(async (tx) => {
         await findStand(tx, id);

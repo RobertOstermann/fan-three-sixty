@@ -2,7 +2,6 @@ import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { cn } from "cn";
 import dayjs from "dayjs";
-import { z } from "zod";
 
 import { FoodImage } from "@/components/custom/FoodImage";
 import { LoadError } from "@/components/custom/LoadError";
@@ -13,6 +12,7 @@ import {
   BreadcrumbPage,
   PageHeader,
 } from "@/components/custom/PageHeader";
+import { RefreshButton } from "@/components/custom/RefreshButton";
 import { Typography } from "@/components/custom/Typography";
 import { Skeleton } from "@/components/shadcn/ui/skeleton";
 import { formatPrice } from "@/helper/formatPrice";
@@ -21,12 +21,12 @@ import { useTRPC } from "@/helper/trpc";
 import { useTranslation } from "@/i18n/hooks";
 import { OrderProgress } from "@/routes/_app/order/-components/OrderProgress";
 import { STATUS_ICONS } from "@/routes/_app/order/-components/orderStatusStyle";
-import { RefreshButton } from "@/routes/_app/order/-components/RefreshButton";
+import { idParamSchema } from "@/server/ids";
 
 export const Route = createFileRoute("/_app/order/status/$orderId")({
   params: {
     parse: ({ orderId }) => ({
-      orderId: z.coerce.number().int().positive().catch(0).parse(orderId),
+      orderId: idParamSchema.parse(orderId),
     }),
   },
   beforeLoad: ({ context, params }) => {
@@ -58,9 +58,9 @@ function OrderStatusPage() {
     <div className="mx-auto flex w-full max-w-xl flex-col gap-4">
       <PageHeader
         breadcrumb={
-          <Breadcrumb label="pages.manage.breadcrumb">
+          <Breadcrumb label="components.breadcrumb.label">
             <BreadcrumbLink key="order" to="/order">
-              <Typography text="pages.manage.back" />
+              <Typography text="components.breadcrumb.stands" />
             </BreadcrumbLink>
             <BreadcrumbPage key="status">{title}</BreadcrumbPage>
           </Breadcrumb>

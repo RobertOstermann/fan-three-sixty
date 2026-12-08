@@ -5,6 +5,7 @@ import { ChevronRight, Store } from "lucide-react";
 
 import { LoadError } from "@/components/custom/LoadError";
 import { PageHeader } from "@/components/custom/PageHeader";
+import { RefreshButton } from "@/components/custom/RefreshButton";
 import { Typography } from "@/components/custom/Typography";
 import { Card, CardContent } from "@/components/shadcn/ui/card";
 import { Skeleton } from "@/components/shadcn/ui/skeleton";
@@ -13,7 +14,6 @@ import { requirePage } from "@/helper/requireRole";
 import { useTRPC } from "@/helper/trpc";
 import { useTranslation } from "@/i18n/hooks";
 import { CurrentOrderCard } from "@/routes/_app/order/-components/CurrentOrderCard";
-import { RefreshButton } from "@/routes/_app/order/-components/RefreshButton";
 
 export const Route = createFileRoute("/_app/order/")({
   beforeLoad: ({ context }) => requirePage(context.viewer, "/order"),

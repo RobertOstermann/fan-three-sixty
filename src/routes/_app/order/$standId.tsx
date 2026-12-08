@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { z } from "zod";
@@ -20,25 +19,25 @@ import { Skeleton } from "@/components/shadcn/ui/skeleton";
 import { formatPrice } from "@/helper/formatPrice";
 import { requirePage } from "@/helper/requireRole";
 import { useTRPC } from "@/helper/trpc";
+import { useLastDefined } from "@/helper/useLastDefined";
 import { tKey } from "@/i18n/constants";
 import { useTranslation } from "@/i18n/hooks";
 import { CheckoutForm } from "@/routes/_app/order/-components/CheckoutForm";
-import { MAX_QUANTITY } from "@/server/orders/orderSchema";
+import { idParamSchema } from "@/server/ids";
+import { MAX_QUANTITY, quantitySchema } from "@/server/orders/orderSchema";
+import { totalCents } from "@/server/orders/orderTotal";
 
 /** The cart lives in the URL, so it survives a reload */
 const searchSchema = z.object({
   /** Quantity by menu item id */
-  cart: z
-    .record(z.string(), z.number().int().min(1).max(MAX_QUANTITY))
-    .optional()
-    .catch(undefined),
+  cart: z.record(z.string(), quantitySchema).optional().catch(undefined),
   checkout: z.boolean().optional().catch(undefined),
 });
 
 export const Route = createFileRoute("/_app/order/$standId")({
   params: {
     parse: ({ standId }) => ({
-      standId: z.coerce.number().int().positive().catch(0).parse(standId),
+      standId: idParamSchema.parse(standId),
     }),
   },
   validateSearch: searchSchema,
@@ -94,11 +93,12 @@ function StandMenuPage() {
         : [];
     }) ?? [];
 
-  // Remembered, so the sheet keeps its content while it animates closed
-  const [shownLines, setShownLines] = useState(lines);
-  if (lines.length && JSON.stringify(lines) !== JSON.stringify(shownLines)) {
-    setShownLines(lines);
-  }
+  // Kept while the checkout animates closed after the cart empties
+  const shownLines =
+    useLastDefined(
+      lines.length ? lines : undefined,
+      (a, b) => JSON.stringify(a) === JSON.stringify(b),
+    ) ?? [];
 
   if (menu.isPending) return <Skeleton className="h-60 w-full" />;
   // Closed, deleted, or never existed
@@ -106,18 +106,15 @@ function StandMenuPage() {
   if (!menu.data) return <LoadError onRetry={() => void menu.refetch()} />;
 
   const count = lines.reduce((sum, line) => sum + line.quantity, 0);
-  const total = lines.reduce(
-    (sum, line) => sum + line.priceCents * line.quantity,
-    0,
-  );
+  const total = totalCents(lines);
 
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4">
       <PageHeader
         breadcrumb={
-          <Breadcrumb label="pages.manage.breadcrumb">
+          <Breadcrumb label="components.breadcrumb.label">
             <BreadcrumbLink key="order" to="/order">
-              <Typography text="pages.manage.back" />
+              <Typography text="components.breadcrumb.stands" />
             </BreadcrumbLink>
             <BreadcrumbPage key="stand">{menu.data.name}</BreadcrumbPage>
           </Breadcrumb>

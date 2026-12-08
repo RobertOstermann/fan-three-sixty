@@ -4,7 +4,11 @@ import { Pencil, Trash2 } from "lucide-react";
 import { IconButton } from "@/components/custom/button/IconButton";
 import { Badge } from "@/components/shadcn/ui/badge";
 import { DataTable } from "@/components/tanstack/table/DataTable";
-import { TanstackTable } from "@/helper/tanstack/tanstackTable";
+import {
+  ACTIONS_META,
+  TanstackTable,
+  WIDE_ONLY_META,
+} from "@/helper/tanstack/tanstackTable";
 import { tKey } from "@/i18n/constants";
 import { useTranslation } from "@/i18n/hooks";
 import type { StandRow } from "@/routes/_app/admin/-components/StandFormSheet";
@@ -17,12 +21,6 @@ type Props = {
 };
 
 const columnHelper = TanstackTable.createColumnHelper<StandRow>();
-
-/** Columns a phone has no room for; the name cell shows them instead */
-const WIDE_ONLY = {
-  className: "hidden md:table-cell",
-  columnClassName: "hidden md:table-cell",
-};
 
 const STATUS_OPTIONS = [
   { value: "active", label: tKey("pages.admin.active") },
@@ -55,7 +53,8 @@ export function StandsTable(props: Props) {
     }),
     columnHelper.accessor("ownerName", {
       header: t("pages.admin.columns.owner"),
-      meta: WIDE_ONLY,
+      // The name cell shows it on a phone
+      meta: WIDE_ONLY_META,
       cell: ({ getValue }) =>
         getValue() || <span className="text-muted-foreground">{noOwner}</span>,
     }),
@@ -78,8 +77,7 @@ export function StandsTable(props: Props) {
     }),
     columnHelper.display({
       id: "actions",
-      // No start padding, so the table fits a phone
-      meta: { className: "ps-0", columnClassName: "ps-0" },
+      meta: ACTIONS_META,
       header: () => (
         <span className="sr-only">{t("pages.admin.columns.actions")}</span>
       ),

@@ -5,28 +5,27 @@ import { Trash2 } from "lucide-react";
 
 import { ConfirmDialog } from "@/components/custom/dialog/ConfirmDialog";
 import type { FormSheetHandlers } from "@/components/custom/dialog/FormSheet";
-import { FormSheet } from "@/components/custom/dialog/FormSheet";
+import {
+  FormSheet,
+  FormSheetMessage,
+} from "@/components/custom/dialog/FormSheet";
 import { LoadError } from "@/components/custom/LoadError";
 import { QuantityStepper } from "@/components/custom/QuantityStepper";
 import { Typography } from "@/components/custom/Typography";
 import { Button } from "@/components/shadcn/ui/button";
 import { useOnFormDirtyChange } from "@/components/tanstack/form/utilities/useOnFormDirtyChange";
+import { formatPrice } from "@/helper/formatPrice";
 import { useAppForm } from "@/helper/tanstack/tanstackFormHook";
 import { useTRPC } from "@/helper/trpc";
-import { Utilities } from "@/helper/utilities";
+import { useLastDefined } from "@/helper/useLastDefined";
 import { tKey } from "@/i18n/constants";
 import type { Order } from "@/routes/_app/-components/queue/OrderCard";
 import { MAX_QUANTITY } from "@/server/orders/orderSchema";
+import { totalCents } from "@/server/orders/orderTotal";
 import type { AppRouter } from "@/server/trpc/router";
 import { useToasts } from "@/store/local/toast/useToasts";
 
 type Line = inferRouterOutputs<AppRouter>["orders"]["menu"][number];
-
-const formatCents = (cents: number) =>
-  Utilities.formatNumber(cents / 100, "en-US", {
-    style: "currency",
-    currency: "USD",
-  });
 
 /** Edits or deletes an unfinished order */
 export function OrderSheet(props: {
@@ -49,10 +48,9 @@ export function OrderSheet(props: {
     ),
   );
 
-  // Remembered, so the sheet keeps its content while it animates closed
-  const [shown, setShown] = useState<Order>();
   const found = orders?.find((order) => order.id === orderId);
-  if (found && found !== shown) setShown(found);
+  // Kept while the sheet animates closed, but not for another order
+  const shown = useLastDefined(found);
   const order = orderId === undefined || orderId === shown?.id ? shown : found;
 
   return (
@@ -66,22 +64,14 @@ export function OrderSheet(props: {
       isLoading={!isError && !menu.isError && (!menu.data || !orders)}
       error={
         isError && !orders ? (
-          <Typography
-            className="p-4 text-muted-foreground"
-            text="pages.queue.load_error"
-          />
+          <FormSheetMessage text="pages.queue.load_error" />
         ) : menu.isError && !menu.data ? (
           <LoadError
             text="pages.queue.edit.load_error"
             onRetry={() => void menu.refetch()}
           />
         ) : (
-          !order && (
-            <Typography
-              className="p-4 text-muted-foreground"
-              text="pages.queue.edit.not_found"
-            />
-          )
+          !order && <FormSheetMessage text="pages.queue.edit.not_found" />
         )
       }
     >
@@ -170,17 +160,18 @@ function OrderForm(
             <form.Subscribe selector={(state) => state.values.quantities}>
               {(values) => {
                 const isEmpty = toLines(values).length === 0;
-                const total = lines.reduce(
-                  (sum, line) =>
-                    sum + line.priceCents * (values[line.menuItemId] ?? 0),
-                  0,
+                const total = totalCents(
+                  lines.map((line) => ({
+                    priceCents: line.priceCents,
+                    quantity: values[line.menuItemId] ?? 0,
+                  })),
                 );
 
                 return (
                   <>
                     <div className="flex justify-between gap-2 border-t px-4 pt-4 font-medium">
                       <Typography text="pages.queue.edit.total" />
-                      <span>{formatCents(total)}</span>
+                      <span>{formatPrice(total)}</span>
                     </div>
                     {isEmpty && (
                       <Typography
@@ -233,7 +224,7 @@ function OrderForm(
                   {line.name}
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  {formatCents(line.priceCents)}
+                  {formatPrice(line.priceCents)}
                 </p>
               </div>
               <form.Field name="quantities">

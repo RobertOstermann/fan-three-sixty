@@ -1,9 +1,9 @@
-import { useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 
 import { ConfirmDialog } from "@/components/custom/dialog/ConfirmDialog";
+import { useConfirm } from "@/components/custom/dialog/useConfirm";
 import { LoadError } from "@/components/custom/LoadError";
 import { PageHeader } from "@/components/custom/PageHeader";
 import { Typography } from "@/components/custom/Typography";
@@ -37,17 +37,16 @@ function UsersPage() {
   const toasts = useToasts();
 
   const users = useQuery(trpc.users.list.queryOptions());
-  const [deleting, setDeleting] = useState<UserRow>();
-  const [isConfirmOpen, setIsConfirmOpen] = useState(false);
+  const confirm = useConfirm<UserRow>();
 
   const remove = useMutation(
     trpc.users.delete.mutationOptions({
       onSuccess: () => {
-        setIsConfirmOpen(false);
+        confirm.close();
         void refreshViewer();
       },
       onError: () => {
-        setIsConfirmOpen(false);
+        confirm.close();
         toasts.queue({ text: tKey("pages.users.delete_error") });
       },
     }),
@@ -73,10 +72,7 @@ function UsersPage() {
         <UsersTable
           users={users.data}
           onEdit={(user) => openSheet(user.id)}
-          onDelete={(user) => {
-            setDeleting(user);
-            setIsConfirmOpen(true);
-          }}
+          onDelete={confirm.ask}
         />
       )}
       <UserRoleSheet
@@ -87,15 +83,16 @@ function UsersPage() {
         onClose={() => openSheet(undefined)}
       />
       <ConfirmDialog
-        open={isConfirmOpen}
-        onOpenChange={setIsConfirmOpen}
+        {...confirm.dialogProps}
         title="pages.users.delete"
         description="pages.users.delete_description"
-        descriptionOptions={{ name: deleting?.name ?? "" }}
+        descriptionOptions={{ name: confirm.target?.name ?? "" }}
         confirmLabel="pages.users.delete"
         status={remove.status}
         onStatusReset={() => remove.reset()}
-        onConfirm={() => deleting && remove.mutate({ id: deleting.id })}
+        onConfirm={() =>
+          confirm.target && remove.mutate({ id: confirm.target.id })
+        }
       />
     </div>
   );

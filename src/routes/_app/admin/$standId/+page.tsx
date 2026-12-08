@@ -1,6 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { z } from "zod";
 
 import {
   Breadcrumb,
@@ -12,12 +11,13 @@ import { requirePage } from "@/helper/requireRole";
 import { useTRPC } from "@/helper/trpc";
 import { StandManager } from "@/routes/_app/-components/stand/StandManager";
 import { standSearchSchema } from "@/routes/_app/-components/stand/standSearch";
+import { idParamSchema } from "@/server/ids";
 
 /** An admin's way into any stand, including one without an owner. */
 export const Route = createFileRoute("/_app/admin/$standId/")({
   params: {
     parse: ({ standId }) => ({
-      standId: z.coerce.number().int().positive().catch(0).parse(standId),
+      standId: idParamSchema.parse(standId),
     }),
   },
   validateSearch: standSearchSchema,
@@ -41,9 +41,9 @@ function AdminStandPage() {
       search={search}
       showOwner
       breadcrumb={
-        <Breadcrumb label="pages.manage.breadcrumb">
+        <Breadcrumb label="components.breadcrumb.label">
           <BreadcrumbLink key="stands" to="/admin">
-            <Typography text="pages.manage.back" />
+            <Typography text="components.breadcrumb.stands" />
           </BreadcrumbLink>
           <BreadcrumbPage key="stand">
             {stand.data?.name ?? standId}

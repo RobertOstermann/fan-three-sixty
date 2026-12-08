@@ -3,7 +3,7 @@ import { Pencil, Trash2 } from "lucide-react";
 import { IconButton } from "@/components/custom/button/IconButton";
 import { Badge } from "@/components/shadcn/ui/badge";
 import { DataTable } from "@/components/tanstack/table/DataTable";
-import { TanstackTable } from "@/helper/tanstack/tanstackTable";
+import { ACTIONS_META, TanstackTable } from "@/helper/tanstack/tanstackTable";
 import { useTranslation } from "@/i18n/hooks";
 import type { UserRow } from "@/routes/_app/admin/-components/UserRoleSheet";
 
@@ -74,8 +74,7 @@ export function UsersTable(props: Props) {
     }),
     columnHelper.display({
       id: "actions",
-      // No start padding, so the table fits a phone
-      meta: { className: "ps-0", columnClassName: "ps-0" },
+      meta: ACTIONS_META,
       header: () => (
         <span className="sr-only">{t("pages.users.columns.actions")}</span>
       ),

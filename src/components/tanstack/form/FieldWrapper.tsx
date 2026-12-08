@@ -12,6 +12,8 @@ export type FieldWrapperProps = {
   className?: string;
   label: TranslationKey;
   labelClassName?: string;
+  /** Shown under the label, such as a hint about what to enter */
+  description?: TranslationKey;
   hasError?: boolean;
   /**
    * Already-translated error content that overrides the field's validation
@@ -48,6 +50,7 @@ export function getWrapperProps(props: FieldWrapperProps): FieldWrapperProps {
     className,
     label,
     labelClassName,
+    description,
     hasError,
     errorMessage,
     labelActivatesField,
@@ -59,6 +62,7 @@ export function getWrapperProps(props: FieldWrapperProps): FieldWrapperProps {
     className,
     label,
     labelClassName,
+    description,
     hasError,
     errorMessage,
     labelActivatesField,
@@ -76,8 +80,6 @@ type FieldWrapperLabel =
   | { labelText: string; label?: never };
 
 type FieldWrapperLayout = {
-  /** Shown under the label */
-  description?: TranslationKey;
   /**
    * Puts the control beside the label instead of under it, for small controls
    * such as a button that opens a picker.

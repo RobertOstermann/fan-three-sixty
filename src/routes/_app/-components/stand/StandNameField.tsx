@@ -4,14 +4,28 @@ import { CheckIcon, LoaderCircleIcon, XIcon } from "lucide-react";
 import { TextField } from "@/components/tanstack/form/fields/TextField";
 import { useFieldContext } from "@/helper/tanstack/tanstackFormContext";
 import { useTRPC } from "@/helper/trpc";
+import type { TranslationKey } from "@/i18n/constants";
 import { tKey } from "@/i18n/constants";
 import { useTranslation } from "@/i18n/hooks";
+import { NAME_TAKEN } from "@/server/stands/standSchema";
 
 type Stand = { id: number; name: string } | undefined;
 
 /** Whether there is a new name to look up. A change of case is not one. */
 const isNewName = (name: string, stand: Stand) =>
   name.trim() !== "" && name.trim().toLowerCase() !== stand?.name.toLowerCase();
+
+/**
+ * The toast for a failed save: the name is taken, which the server checks
+ * again, or `otherwise`.
+ */
+export const saveErrorText = (
+  error: { message: string },
+  otherwise: TranslationKey,
+) =>
+  error.message === NAME_TAKEN
+    ? tKey("pages.admin.form.name_taken")
+    : otherwise;
 
 /** Field validators that look the name up once typing pauses */
 export function useStandNameValidators(stand: Stand) {

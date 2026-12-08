@@ -1,14 +1,15 @@
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 
+import { idSchema } from "@/server/ids";
 import { placeOrderSchema } from "@/server/orders/orderSchema";
+import { totalCents } from "@/server/orders/orderTotal";
 import { isValidTicket } from "@/server/orders/tickets";
 import { db } from "@/server/prisma/db";
 import { findStand } from "@/server/stands/findStand";
 import type { FoodImage } from "@/server/stands/foodImages";
+import { menuItems, toMenuItem } from "@/server/stands/menuItems";
 import { protectedProcedure, router } from "./trpc";
-
-const id = z.number().int().positive();
 
 /** Ordering ahead, for any signed-in person */
 export const customerRouter = router({
@@ -23,27 +24,16 @@ export const customerRouter = router({
   }),
 
   menu: protectedProcedure
-    .input(z.object({ standId: id }))
+    .input(z.object({ standId: idSchema }))
     .query(async ({ input: { standId } }) => {
       const stand = await db.orm.public.Stand.first({ id: standId });
       if (!stand || stand.deletedAt || !stand.isActive) {
         throw new TRPCError({ code: "NOT_FOUND" });
       }
 
-      const items = await db.orm.public.MenuItem.where({ standId })
-        .where((item) => item.deletedAt.isNull())
-        .orderBy((item) => item.name.asc())
-        .all();
+      const items = await menuItems(db, standId).all();
 
-      return {
-        name: stand.name,
-        items: items.map((item) => ({
-          id: item.id,
-          name: item.name,
-          priceCents: item.priceCents,
-          image: item.image as FoodImage,
-        })),
-      };
+      return { name: stand.name, items: items.map(toMenuItem) };
     }),
 
   placeOrder: protectedProcedure
@@ -60,12 +50,10 @@ export const customerRouter = router({
           throw new TRPCError({ code: "PRECONDITION_FAILED" });
         }
 
-        const menu = await tx.orm.public.MenuItem.where({ standId })
-          .where((item) => item.deletedAt.isNull())
-          .all();
+        const menu = await menuItems(tx, standId).all();
         // Names and prices come from the menu, never from the browser
-        const lines = items.map(({ itemId, quantity }) => {
-          const item = menu.find((row) => row.id === itemId);
+        const lines = items.map(({ menuItemId, quantity }) => {
+          const item = menu.find((row) => row.id === menuItemId);
           if (!item) throw new TRPCError({ code: "CONFLICT" });
 
           return {
@@ -80,10 +68,7 @@ export const customerRouter = router({
           standId,
           userId: ctx.user.id,
           ticketCode,
-          totalCents: lines.reduce(
-            (total, line) => total + line.priceCents * line.quantity,
-            0,
-          ),
+          totalCents: totalCents(lines),
         });
         for (const line of lines) {
           await tx.orm.public.OrderItem.create({ orderId: order.id, ...line });
@@ -115,7 +100,7 @@ export const customerRouter = router({
   }),
 
   order: protectedProcedure
-    .input(z.object({ orderId: id }))
+    .input(z.object({ orderId: idSchema }))
     .query(async ({ ctx, input: { orderId } }) => {
       // Filtered by user, so nobody can read another person's order
       const order = await db.orm.public.Order.where({

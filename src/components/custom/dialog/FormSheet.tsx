@@ -208,6 +208,11 @@ function FormSheetBody<TStep extends string>(
   );
 }
 
+/** A message in place of the form, such as for a record that doesn't exist */
+export function FormSheetMessage(props: { text: TranslationKey }) {
+  return <Typography className="p-4 text-muted-foreground" text={props.text} />;
+}
+
 /** One bar per labelled step, filled up to the current one */
 function StepProgress<TStep extends string>(props: {
   steps: readonly FormSheetStep<TStep>[];

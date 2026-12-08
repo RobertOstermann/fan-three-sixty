@@ -3,7 +3,6 @@ import { useMutation } from "@tanstack/react-query";
 import type { inferRouterOutputs } from "@trpc/server";
 
 import type { FormSheetHandlers } from "@/components/custom/dialog/FormSheet";
-import { Typography } from "@/components/custom/Typography";
 import { useOnFormDirtyChange } from "@/components/tanstack/form/utilities/useOnFormDirtyChange";
 import { useAppForm } from "@/helper/tanstack/tanstackFormHook";
 import { useTRPC } from "@/helper/trpc";
@@ -11,13 +10,13 @@ import { useRefreshViewer } from "@/helper/useRefreshViewer";
 import { tKey } from "@/i18n/constants";
 import { FoodImagePicker } from "@/routes/_app/-components/stand/FoodImagePicker";
 import {
+  saveErrorText,
   StandNameField,
   useStandNameValidators,
 } from "@/routes/_app/-components/stand/StandNameField";
 import type { FoodImage } from "@/server/stands/foodImages";
 import {
   menuItemSchema,
-  NAME_TAKEN,
   staffSchema,
   standDetailsSchema,
 } from "@/server/stands/standSchema";
@@ -42,10 +41,7 @@ export function StandDetailsForm(props: FormSheetHandlers & { stand: Stand }) {
       },
       onError: (error) =>
         toasts.queue({
-          text:
-            error.message === NAME_TAKEN
-              ? tKey("pages.admin.form.name_taken")
-              : tKey("pages.manage.details.error"),
+          text: saveErrorText(error, tKey("pages.manage.details.error")),
         }),
     }),
   );
@@ -196,15 +192,12 @@ export function AddStaffForm(props: FormSheetHandlers & { standId: number }) {
           {(field) => (
             <field.TextField
               label="pages.manage.staff.email"
+              description="pages.manage.staff.hint"
               inputProps={{ type: "email", autoComplete: "off" }}
               required
             />
           )}
         </form.AppField>
-        <Typography
-          className="-mt-4 ps-2 text-sm text-muted-foreground"
-          text="pages.manage.staff.hint"
-        />
       </form.SheetForm>
     </form.AppForm>
   );
