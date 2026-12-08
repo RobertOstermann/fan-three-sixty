@@ -4,7 +4,7 @@ import { z } from "zod";
 import { idSchema } from "@/server/ids";
 import { placeOrderSchema } from "@/server/orders/orderSchema";
 import { totalCents } from "@/server/orders/orderTotal";
-import { isValidTicket } from "@/server/orders/tickets";
+import { createTicketCode } from "@/server/orders/tickets";
 import { db } from "@/server/prisma/db";
 import { findStand } from "@/server/stands/findStand";
 import type { FoodImage } from "@/server/stands/foodImages";
@@ -38,11 +38,7 @@ export const customerRouter = router({
 
   placeOrder: protectedProcedure
     .input(placeOrderSchema)
-    .mutation(({ ctx, input: { standId, ticketCode, items } }) => {
-      if (!isValidTicket(ticketCode)) {
-        throw new TRPCError({ code: "BAD_REQUEST" });
-      }
-
+    .mutation(({ ctx, input: { standId, items } }) => {
       return db.transaction(async (tx) => {
         // The lock holds off closing or deleting the stand until we are done
         const stand = await findStand(tx, standId);
@@ -67,7 +63,7 @@ export const customerRouter = router({
         const order = await tx.orm.public.Order.create({
           standId,
           userId: ctx.user.id,
-          ticketCode,
+          ticketCode: createTicketCode(),
           totalCents: totalCents(lines),
         });
         for (const line of lines) {

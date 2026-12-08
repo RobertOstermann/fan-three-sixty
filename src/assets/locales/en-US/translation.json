@@ -154,7 +154,7 @@
           "description": "Browse the concession stands that are open."
         },
         "order": {
-          "title": "Order with your ticket",
+          "title": "Order ahead",
           "description": "Pick your items and pay when you collect."
         },
         "pick_up": {
@@ -384,7 +384,7 @@
     },
     "order": {
       "title": "Order ahead",
-      "description": "Pick a stand, order with your ticket and follow your order.",
+      "description": "Pick a stand, place your order and follow your order.",
       "no_stands": "No stands are open right now.",
       "empty_menu": "This stand has nothing on its menu yet.",
       "summary": "Order #{{id}} · {{total}}",
@@ -399,10 +399,8 @@
       },
       "checkout": {
         "title": "Your order",
-        "ticket": "Ticket code",
-        "hint": "For this demo, use DEMO-1001 through DEMO-1010. You pay at pickup.",
+        "hint": "You pay at pickup.",
         "place": "Place order",
-        "bad_ticket": "That ticket code is not valid.",
         "closed": "This stand is no longer taking orders.",
         "item_gone": "Something in your order is no longer on the menu. Please review it.",
         "error": "Your order could not be placed."

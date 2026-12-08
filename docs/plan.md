@@ -8,12 +8,12 @@ needed for the demo goes under "Later".
 ## The app: concession pre-ordering
 
 Fans miss part of the event waiting in concession lines, and stands lose sales
-to people who give up. Ticket holders pre-order from a stand and watch the
+to people who give up. Fans pre-order from a stand and watch the
 order's status until it is ready to pick up.
 
 | Role     | Applies to | Can do                                                 |
 | -------- | ---------- | ------------------------------------------------------ |
-| Customer | Everyone   | Choose an active stand, order with a ticket, follow it |
+| Customer | Everyone   | Choose an active stand, order, follow it            |
 | Staff    | One stand  | See the stand's orders, move them along                |
 | Owner    | One stand  | Staff abilities, plus edit the stand, menu, and staff  |
 | Admin    | The app    | Manage stands and users, plus all of the above         |
@@ -48,8 +48,8 @@ order's status until it is ready to pick up.
   The server enforces it: the browser sends the chosen person's id with each
   request, and the server checks that the real user may view as them.
 
-- **Tickets:** there is no ticketing system, so a ticket code is checked against
-  a fixed demo list on the server (`DEMO-1001` to `DEMO-1010`) and saved on the order.
+- **Tickets:** customers don't enter one. The server generates a random
+  six-character ticket code for each order, shown to the customer and staff.
 - **Items:** each item belongs to one stand and shows one of the clipart
   pictures in `public/assets/images/food`. No uploads.
 - **Deleting:** stands and items are archived (`deletedAt`), so past orders stay
@@ -136,8 +136,8 @@ and translations.
 ## 5. Customer
 
 - [x] List active stands, then a stand's menu
-- [x] Cart with quantities, ticket code, and place order
-- [x] Server checks the ticket, the stand, and the items, and sets the prices
+- [x] Cart with quantities, and place order
+- [x] Server checks the stand and items, sets the prices and ticket code
 - [x] Order status page with a refresh button, limited to the customer's own orders
 - [x] Clearer order tracking: progress steps, current and past orders
 
@@ -155,7 +155,7 @@ and translations.
 - Stand locations (for now every stand is at the same venue and spot)
 - Tests
 - Additional languages
-- Real ticket verification
+- Verifying that customers hold an event ticket
 - Payments
 - Owning or working at more than one stand
 - Email invitations for people who have not signed in yet

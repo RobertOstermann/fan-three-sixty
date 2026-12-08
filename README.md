@@ -7,7 +7,7 @@ Concession pre-ordering for event venues.
 ## The problem
 
 Fans miss part of the event waiting in concession lines, and stands lose sales to
-people who give up. Here, ticket holders order from a stand ahead of time and
+people who give up. Here, fans order from a stand ahead of time and
 follow the order until it is ready to pick up. Stand staff work through a queue
 of incoming orders.
 
@@ -15,7 +15,7 @@ of incoming orders.
 
 1. Sign up with email and password, or with Google. New users are customers.
 2. Choose a stand and add items to your order.
-3. Check out with a demo ticket code, `DEMO-1001` to `DEMO-1010`.
+3. Check out. Your order gets a ticket code automatically.
 4. Follow the order on its status page. Payment happens at pickup.
 
 The other roles are granted by someone with access, so nobody can choose their
@@ -23,7 +23,7 @@ own:
 
 | Role     | Can do                                                |
 | -------- | ----------------------------------------------------- |
-| Customer | Order from an open stand with a ticket, and follow it |
+| Customer | Order from an open stand, and follow it               |
 | Staff    | Work their stand's order queue, and edit orders       |
 | Owner    | Also edit their stand, its menu, and its staff        |
 | Admin    | Manage all stands and users                           |
@@ -54,7 +54,7 @@ with all four roles, and cut these corners:
 
 | Decision                                | Tradeoff                                                |
 | --------------------------------------- | ------------------------------------------------------- |
-| Fixed list of demo ticket codes         | No real ticket verification                             |
+| No event ticket needed to order         | Anyone who signs up can order                           |
 | Pay at pickup                           | No-shows cost the stand                                 |
 | Refresh buttons instead of live updates | Simple, but staff and customers must ask for news       |
 | Clipart menu pictures                   | No file storage, but no real photos                     |
@@ -77,7 +77,7 @@ With more time, roughly in this order:
 
 1. More tests (only the role rules have any), starting with order changes.
 2. Live order updates and a "ready for pickup" notification.
-3. Payments and real ticket verification.
+3. Payments and event ticket verification.
 4. Sold-out items and pickup times.
 5. For scale: paginate and filter on the server, and rate limit ordering.
 6. Stand locations, photo uploads, email invitations, and more languages.

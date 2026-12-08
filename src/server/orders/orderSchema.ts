@@ -1,6 +1,5 @@
 import { z } from "zod";
 
-import { tKey } from "@/i18n/constants";
 import { idSchema } from "@/server/ids";
 
 export const MAX_QUANTITY = 20;
@@ -18,18 +17,8 @@ export const orderLinesSchema = z
       new Set(lines.map((line) => line.menuItemId)).size === lines.length,
   );
 
-/** What the checkout form asks for */
-export const checkoutSchema = z.object({
-  ticketCode: z
-    .string()
-    .trim()
-    .toUpperCase()
-    .min(1, tKey("form.error.required"))
-    .max(20, tKey("form.error.pattern")),
-});
-
 /** An order as sent to the server */
-export const placeOrderSchema = checkoutSchema.extend({
+export const placeOrderSchema = z.object({
   standId: idSchema,
   items: orderLinesSchema,
 });

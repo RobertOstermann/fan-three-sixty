@@ -3,13 +3,11 @@ import { useNavigate } from "@tanstack/react-router";
 
 import type { FormSheetHandlers } from "@/components/custom/dialog/FormSheet";
 import { Typography } from "@/components/custom/Typography";
-import { useOnFormDirtyChange } from "@/components/tanstack/form/utilities/useOnFormDirtyChange";
 import { formatPrice } from "@/helper/formatPrice";
 import { useAppForm } from "@/helper/tanstack/tanstackFormHook";
 import { useTRPC } from "@/helper/trpc";
 import { tKey } from "@/i18n/constants";
 import { useTranslation } from "@/i18n/hooks";
-import { checkoutSchema } from "@/server/orders/orderSchema";
 import { totalCents } from "@/server/orders/orderTotal";
 import { useToasts } from "@/store/local/toast/useToasts";
 
@@ -21,17 +19,19 @@ export type CartLine = {
 };
 
 const ERRORS = {
-  BAD_REQUEST: tKey("pages.order.checkout.bad_ticket"),
   PRECONDITION_FAILED: tKey("pages.order.checkout.closed"),
   NOT_FOUND: tKey("pages.order.checkout.closed"),
   CONFLICT: tKey("pages.order.checkout.item_gone"),
 };
 
-/** The cart's summary and the ticket code, then places the order */
+/** The cart's summary, then places the order */
 export function CheckoutForm(
-  props: FormSheetHandlers & { standId: number; lines: CartLine[] },
+  props: Pick<FormSheetHandlers, "onSaved"> & {
+    standId: number;
+    lines: CartLine[];
+  },
 ) {
-  const { standId, lines, onSaved, onDirtyChange } = props;
+  const { standId, lines, onSaved } = props;
 
   const trpc = useTRPC();
   const queryClient = useQueryClient();
@@ -65,19 +65,15 @@ export function CheckoutForm(
   );
 
   const form = useAppForm({
-    defaultValues: { ticketCode: "" },
-    validators: { onSubmit: checkoutSchema },
-    onSubmit: ({ value }) =>
+    onSubmit: () =>
       place.mutate({
         standId,
-        ticketCode: value.ticketCode,
         items: lines.map(({ itemId, quantity }) => ({
           menuItemId: itemId,
           quantity,
         })),
       }),
   });
-  useOnFormDirtyChange(form, onDirtyChange);
 
   return (
     <form.AppForm>
@@ -102,16 +98,10 @@ export function CheckoutForm(
             <span>{formatPrice(totalCents(lines))}</span>
           </li>
         </ul>
-        <form.AppField name="ticketCode">
-          {(field) => (
-            <field.TextField
-              label="pages.order.checkout.ticket"
-              description="pages.order.checkout.hint"
-              inputProps={{ autoComplete: "off" }}
-              required
-            />
-          )}
-        </form.AppField>
+        <Typography
+          className="text-sm text-muted-foreground"
+          text="pages.order.checkout.hint"
+        />
       </form.SheetForm>
     </form.AppForm>
   );
