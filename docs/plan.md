@@ -132,7 +132,6 @@ and translations.
 - [x] Mark orders picked up, and view all completed orders
 - [x] Click an unfinished order to edit its items or delete it
 - [x] Right-click (or long-press) an order to move or delete it
-- [x] Seed a few orders to build against, since customers come next
 
 ## 5. Customer
 
