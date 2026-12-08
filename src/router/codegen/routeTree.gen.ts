@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './../routes/__root'
 import { Route as Char43pageRouteImport } from './../routes/+page'
+import { Route as SplatRouteImport } from './../routes/$'
 import { Route as AppChar43layoutRouteImport } from './../routes/_app/+layout'
 import { Route as guestSignInRouteImport } from './../routes/(guest)/sign-in'
 import { Route as guestSignUpRouteImport } from './../routes/(guest)/sign-up'
@@ -32,6 +33,11 @@ import { Route as AppOrderStatusOrderIdRouteImport } from './../routes/_app/orde
 const Char43pageRoute = Char43pageRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SplatRoute = SplatRouteImport.update({
+  id: '/$',
+  path: '/$',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppChar43layoutRoute = AppChar43layoutRouteImport.update({
@@ -127,6 +133,7 @@ const AppOrderStatusOrderIdRoute = AppOrderStatusOrderIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof Char43pageRoute
+  '/$': typeof SplatRoute
   '/sign-in': typeof guestSignInRoute
   '/sign-up': typeof guestSignUpRoute
   '/privacy': typeof sharedPrivacyRoute
@@ -147,6 +154,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof Char43pageRoute
+  '/$': typeof SplatRoute
   '/sign-in': typeof guestSignInRoute
   '/sign-up': typeof guestSignUpRoute
   '/privacy': typeof sharedPrivacyRoute
@@ -169,6 +177,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof Char43pageRoute
   '/_app': typeof AppChar43layoutRouteWithChildren
+  '/$': typeof SplatRoute
   '/(guest)/sign-in': typeof guestSignInRoute
   '/(guest)/sign-up': typeof guestSignUpRoute
   '/(shared)/privacy': typeof sharedPrivacyRoute
@@ -191,6 +200,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/$'
     | '/sign-in'
     | '/sign-up'
     | '/privacy'
@@ -211,6 +221,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/$'
     | '/sign-in'
     | '/sign-up'
     | '/privacy'
@@ -232,6 +243,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/_app'
+    | '/$'
     | '/(guest)/sign-in'
     | '/(guest)/sign-up'
     | '/(shared)/privacy'
@@ -254,6 +266,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   Char43pageRoute: typeof Char43pageRoute
   AppChar43layoutRoute: typeof AppChar43layoutRouteWithChildren
+  SplatRoute: typeof SplatRoute
   guestSignInRoute: typeof guestSignInRoute
   guestSignUpRoute: typeof guestSignUpRoute
   sharedPrivacyRoute: typeof sharedPrivacyRoute
@@ -270,6 +283,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof Char43pageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$': {
+      id: '/$'
+      path: '/$'
+      fullPath: '/$'
+      preLoaderRoute: typeof SplatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_app': {
@@ -434,6 +454,7 @@ const AppChar43layoutRouteWithChildren = AppChar43layoutRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   Char43pageRoute: Char43pageRoute,
   AppChar43layoutRoute: AppChar43layoutRouteWithChildren,
+  SplatRoute: SplatRoute,
   guestSignInRoute: guestSignInRoute,
   guestSignUpRoute: guestSignUpRoute,
   sharedPrivacyRoute: sharedPrivacyRoute,

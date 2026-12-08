@@ -1,12 +1,9 @@
 import type { PropsWithChildren } from "react";
 import { useLocation } from "@tanstack/react-router";
 
-import { AppSidebar } from "@/router/routes/_app/-components/layout/AppSidebar";
-import {
-  getNavPage,
-  NAV_ITEMS,
-} from "@/router/routes/_app/-components/layout/nav";
 import type { Viewer } from "@/router/routes/_app/+layout";
+import { AppSidebar } from "@/router/routes/-components/layout/AppSidebar";
+import { getNavPage, NAV_ITEMS } from "@/router/routes/-components/layout/nav";
 
 import { Typography } from "@/components/custom/Typography";
 import {

@@ -6,11 +6,11 @@ import {
 } from "@tanstack/react-hotkeys";
 import { ChevronDown, Copy } from "lucide-react";
 
-import type { ShortcutRecorderButtonProps } from "@/router/routes/_app/-components/layout/shortcuts/ShortcutRecorderButton";
-import { ShortcutRecorderButton } from "@/router/routes/_app/-components/layout/shortcuts/ShortcutRecorderButton";
-import { useShortcutActions } from "@/router/routes/_app/-components/layout/shortcuts/useShortcutActions";
-import type { ShortcutTarget } from "@/router/routes/_app/-components/layout/shortcuts/useShortcutValidation";
-import { useShortcutValidation } from "@/router/routes/_app/-components/layout/shortcuts/useShortcutValidation";
+import type { ShortcutRecorderButtonProps } from "@/router/routes/-components/layout/shortcuts/ShortcutRecorderButton";
+import { ShortcutRecorderButton } from "@/router/routes/-components/layout/shortcuts/ShortcutRecorderButton";
+import { useShortcutActions } from "@/router/routes/-components/layout/shortcuts/useShortcutActions";
+import type { ShortcutTarget } from "@/router/routes/-components/layout/shortcuts/useShortcutValidation";
+import { useShortcutValidation } from "@/router/routes/-components/layout/shortcuts/useShortcutValidation";
 
 import { ConfirmDialog } from "@/components/custom/dialog/ConfirmDialog";
 import { Typography } from "@/components/custom/Typography";

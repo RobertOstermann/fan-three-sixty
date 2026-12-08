@@ -2,13 +2,13 @@ import type { PropsWithChildren } from "react";
 import { useHotkeys } from "@tanstack/react-hotkeys";
 import { useNavigate } from "@tanstack/react-router";
 
-import { NAV_ITEMS } from "@/router/routes/_app/-components/layout/nav";
+import type { Viewer } from "@/router/routes/_app/+layout";
+import { NAV_ITEMS } from "@/router/routes/-components/layout/nav";
 import type {
   ShortcutAction,
   ShortcutActionGroup,
-} from "@/router/routes/_app/-components/layout/shortcuts/useShortcutActions";
-import { ShortcutActionsContext } from "@/router/routes/_app/-components/layout/shortcuts/useShortcutActions";
-import type { Viewer } from "@/router/routes/_app/+layout";
+} from "@/router/routes/-components/layout/shortcuts/useShortcutActions";
+import { ShortcutActionsContext } from "@/router/routes/-components/layout/shortcuts/useShortcutActions";
 
 import { useSidebar } from "@/components/shadcn/ui/sidebar";
 import { authClient } from "@/helper/auth";

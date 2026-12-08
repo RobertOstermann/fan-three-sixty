@@ -9,7 +9,7 @@ import {
   useCustomHotkeys,
 } from "@tanstack/react-hotkeys";
 
-import { useShortcutActions } from "@/router/routes/_app/-components/layout/shortcuts/useShortcutActions";
+import { useShortcutActions } from "@/router/routes/-components/layout/shortcuts/useShortcutActions";
 
 import { useUserShortcuts } from "@/helper/shortcuts/useUserShortcuts";
 import { RESERVED_HOTKEYS } from "@/helper/tanstack/tanstackHotkeys";

@@ -3,14 +3,11 @@ import { useHotkey } from "@tanstack/react-hotkeys";
 import { Link, useLocation } from "@tanstack/react-router";
 import { Undo2 } from "lucide-react";
 
-import {
-  getNavPage,
-  NAV_ITEMS,
-} from "@/router/routes/_app/-components/layout/nav";
-import { KeyboardShortcutsItem } from "@/router/routes/_app/-components/layout/shortcuts/KeyboardShortcutsItem";
-import { ShortcutActionsProvider } from "@/router/routes/_app/-components/layout/shortcuts/ShortcutActions";
-import { SidebarUserMenu } from "@/router/routes/_app/-components/layout/SidebarUserMenu";
 import type { Viewer } from "@/router/routes/_app/+layout";
+import { getNavPage, NAV_ITEMS } from "@/router/routes/-components/layout/nav";
+import { KeyboardShortcutsItem } from "@/router/routes/-components/layout/shortcuts/KeyboardShortcutsItem";
+import { ShortcutActionsProvider } from "@/router/routes/-components/layout/shortcuts/ShortcutActions";
+import { SidebarUserMenu } from "@/router/routes/-components/layout/SidebarUserMenu";
 
 import { ThemeController } from "@/components/custom/ThemeController";
 import { Typography } from "@/components/custom/Typography";

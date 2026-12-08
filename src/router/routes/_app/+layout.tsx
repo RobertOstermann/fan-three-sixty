@@ -3,7 +3,7 @@ import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import type { inferRouterOutputs } from "@trpc/server";
 import { ms } from "convert";
 
-import { AppLayout } from "@/router/routes/_app/-components/layout/AppLayout";
+import { AppLayout } from "@/router/routes/-components/layout/AppLayout";
 
 import type { AppRouter } from "@/server/trpc/router";
 

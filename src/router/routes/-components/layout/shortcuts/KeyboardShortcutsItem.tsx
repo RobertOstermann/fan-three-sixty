@@ -1,7 +1,7 @@
 import { useHotkey } from "@tanstack/react-hotkeys";
 import { Keyboard } from "lucide-react";
 
-import { KeyboardShortcutsDialogContent } from "@/router/routes/_app/-components/layout/shortcuts/KeyboardShortcutsDialogContent";
+import { KeyboardShortcutsDialogContent } from "@/router/routes/-components/layout/shortcuts/KeyboardShortcutsDialogContent";
 
 import { ShortcutKeys } from "@/components/custom/ShortcutKeys";
 import { Typography } from "@/components/custom/Typography";
