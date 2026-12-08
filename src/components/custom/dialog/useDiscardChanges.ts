@@ -1,13 +1,10 @@
 import { useState } from "react";
 
 import type { DiscardChangesDialogProps } from "@/components/custom/dialog/DiscardChangesDialog";
-import type { TranslationKey } from "@/i18n/constants";
 
 type Options = {
   /** The guarded component's own `onOpenChange`, e.g. a sheet's or dialog's */
   onOpenChange: (open: boolean) => void;
-  /** Passed on to `DiscardChangesDialog` */
-  description?: TranslationKey;
 };
 
 /**
@@ -43,7 +40,7 @@ type Options = {
  *   - `dialogProps`: spread onto `DiscardChangesDialog`.
  */
 export function useDiscardChanges(options: Options) {
-  const { onOpenChange, description } = options;
+  const { onOpenChange } = options;
 
   const [isDirty, setIsDirty] = useState(false);
   const [isConfirming, setIsConfirming] = useState(false);
@@ -58,7 +55,6 @@ export function useDiscardChanges(options: Options) {
     open: isConfirming,
     onOpenChange: setIsConfirming,
     onDiscard: close,
-    description,
   };
 
   return {

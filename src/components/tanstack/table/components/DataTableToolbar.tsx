@@ -17,8 +17,6 @@ type Props<TData extends RowData> = {
   filter: TranslationKey | false;
   /** The row count to show, or `undefined` to hide it */
   rowCount: number | undefined;
-  /** Shown after the row count. Defaults to "Rows" */
-  rowCountLabel?: TranslationKey;
   /** Controls beside the search */
   children?: React.ReactNode;
 };
@@ -28,13 +26,7 @@ type Props<TData extends RowData> = {
  * count, and a row of column filters sorted by their `order`.
  */
 export function DataTableToolbar<TData extends RowData>(props: Props<TData>) {
-  const {
-    table,
-    filter,
-    rowCount,
-    rowCountLabel = "components.table.rows",
-    children,
-  } = props;
+  const { table, filter, rowCount, children } = props;
 
   const { t } = useTranslation();
 
@@ -72,7 +64,7 @@ export function DataTableToolbar<TData extends RowData>(props: Props<TData>) {
           <div className="flex items-center gap-2">
             {rowCount !== undefined && (
               <p className="text-xs text-nowrap">
-                {rowCount} {t(rowCountLabel)}
+                {rowCount} {t("components.table.rows")}
               </p>
             )}
           </div>

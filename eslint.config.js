@@ -23,18 +23,6 @@ const restrictedImports = {
       importNames: ["useForm"],
       message: "Please use 'useAppForm'",
     },
-    {
-      name: "usehooks-ts",
-      importNames: ["useDebounceCallback", "useDebounceValue"],
-      message: "Please use the import from 'use-debounce' instead",
-    },
-  ],
-  patterns: [
-    {
-      regex: "@radix-ui/*",
-      message:
-        "The @radix-ui imports should only be used in the src/components/shadcn folder",
-    },
   ],
 };
 

@@ -6,8 +6,6 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import type { TRPCOptionsProxy } from "@trpc/tanstack-react-query";
-import dayjs from "dayjs";
-import utc from "dayjs/plugin/utc";
 
 import { NotFound } from "@/components/custom/NotFound";
 import { ToastQueue } from "@/components/custom/toast/ToastQueue";
@@ -19,8 +17,6 @@ import { Toaster } from "@/components/shadcn/ui/sonner";
 import { TooltipProvider } from "@/components/shadcn/ui/tooltip";
 import type { AppRouter } from "@/server/trpc/router";
 import styles from "@/styles.css?url";
-
-dayjs.extend(utc);
 
 type RouterContext = {
   queryClient: QueryClient;

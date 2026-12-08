@@ -1,4 +1,3 @@
-import { byLabel } from "@/helper/compare";
 import type { TranslationFunction, TranslationKey } from "@/i18n/constants";
 
 /**
@@ -33,42 +32,4 @@ export function getLabeledFieldItems<T>(
     label: item.text === undefined ? item.label : t(item.text),
     disabled: item.disabled,
   }));
-}
-
-/**
- * Builds field items from data, sorted by label, such as stands or items for a
- * select.
- *
- * @example
- *   toSortedItems(clients, (client) => client.name);
- *   toSortedItems(
- *     vendors,
- *     (vendor) => vendor.name,
- *     (vendor) => vendor.id,
- *   );
- *
- * @param list The records to offer.
- * @param getLabel The display text of a record.
- * @param getValue The value of a record. Defaults to its `uid`.
- */
-export function toSortedItems<T extends { uid: string }>(
-  list: readonly T[],
-  getLabel: (item: T) => string,
-): LabeledFieldItem<string>[];
-export function toSortedItems<T, V>(
-  list: readonly T[],
-  getLabel: (item: T) => string,
-  getValue: (item: T) => V,
-): LabeledFieldItem<V>[];
-export function toSortedItems<T, V>(
-  list: readonly T[],
-  getLabel: (item: T) => string,
-  getValue?: (item: T) => V,
-): LabeledFieldItem<V | string>[] {
-  return list
-    .map((item) => ({
-      value: getValue ? getValue(item) : (item as { uid: string }).uid,
-      label: getLabel(item),
-    }))
-    .sort(byLabel);
 }

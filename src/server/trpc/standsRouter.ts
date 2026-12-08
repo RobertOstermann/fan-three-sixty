@@ -54,8 +54,12 @@ export const standsRouter = router({
       db.orm.public.StandMember.where({ role: "owner" }).include("user").all(),
     ]);
 
+    const ownerByStand = new Map(
+      owners.map((member) => [member.standId, member.user]),
+    );
+
     return stands.map(({ id, name, isActive }) => {
-      const owner = owners.find((member) => member.standId === id)?.user;
+      const owner = ownerByStand.get(id);
 
       return {
         id,
@@ -93,15 +97,13 @@ export const standsRouter = router({
         throw new TRPCError({ code: "FORBIDDEN" });
       }
 
-      const stands = await db.orm.public.Stand.where((s) =>
-        s.deletedAt.isNull(),
-      ).all();
+      // Like the index: any case, among stands that are not deleted. Escaped,
+      // so `%` and `_` in a name match only themselves
+      const taken = await db.orm.public.Stand.where((s) => s.deletedAt.isNull())
+        .where((s) => s.name.ilike(input.name.replace(/[\\%_]/g, "\\$&")))
+        .first();
 
-      return !stands.some(
-        (stand) =>
-          stand.id !== input.standId &&
-          stand.name.toLowerCase() === input.name.toLowerCase(),
-      );
+      return !taken || taken.id === input.standId;
     }),
 
   create: adminProcedure.input(standSchema).mutation(({ ctx, input }) => {

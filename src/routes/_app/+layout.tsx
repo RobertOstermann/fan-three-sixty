@@ -6,7 +6,7 @@ import { ms } from "convert";
 import { AppLayout } from "@/routes/_app/-components/layout/AppLayout";
 import type { AppRouter } from "@/server/trpc/router";
 
-export type Viewer = NonNullable<inferRouterOutputs<AppRouter>["me"]>;
+export type Viewer = NonNullable<inferRouterOutputs<AppRouter>["me"]["viewer"]>;
 
 /** Every signed-in page: requires a session and shows the sidebar. */
 export const Route = createFileRoute("/_app")({
@@ -20,7 +20,7 @@ export const Route = createFileRoute("/_app")({
         .query({ ...options, staleTime: ms("30s") })
         .catch(noop);
     }
-    const viewer =
+    const { viewer } =
       cached ?? (await context.queryClient.query({ ...options, staleTime: 0 }));
     if (!viewer) throw redirect({ to: "/sign-in" });
 

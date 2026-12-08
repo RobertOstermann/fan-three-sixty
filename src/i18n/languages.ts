@@ -1,18 +1,12 @@
-import i18next from "i18next";
 import type { Alphanumeric } from "type-fest";
 
-import type { TranslationFunction, TranslationKey } from "@/i18n/constants";
+import type { TranslationKey } from "@/i18n/constants";
 
 type LocaleMetaEntry = {
   /** ISO country code for the locale */
   country: string;
   /** 2-letter country code (ISO 3166-1 alpha-2) */
   countryCode: `${Uppercase<Alphanumeric>}${Uppercase<Alphanumeric>}`;
-  /**
-   * Overrides the parenthetical shown in `nameWithCountry` (e.g. "LATAM") for
-   * locales that don't map to a distinct ISO country code.
-   */
-  regionLabel?: string;
   /** Translation key for the language name */
   translationKey: TranslationKey;
 };
@@ -35,24 +29,6 @@ const LOCALE_META = {
 export type LocaleCode = keyof typeof LOCALE_META;
 export type LocaleCountry =
   (typeof LOCALE_META)[keyof typeof LOCALE_META]["country"];
-type LocaleCountryCode =
-  (typeof LOCALE_META)[keyof typeof LOCALE_META]["countryCode"];
-
-/** A language available in the app, with localized display data */
-type Language = {
-  /** Locale code (e.g., "en-US") */
-  key: LocaleCode;
-  /** Translation key for the language name */
-  translationKey: TranslationKey;
-  /** 2-letter country code (ISO 3166-1 alpha-2) */
-  countryCode: LocaleCountryCode;
-  /** 2-letter language code (ISO 639-1), e.g. "en" from "en-US" */
-  languageCode: string;
-  /** Translated language name */
-  name: string;
-  /** Translated language name with country code, e.g. "English (US)" */
-  nameWithCountry: string;
-};
 
 /** List of locale codes as an array */
 export const LOCALES = Object.keys(LOCALE_META) as LocaleCode[];
@@ -69,45 +45,6 @@ const countryByLocale = Object.fromEntries(
 export const localeCountries: Record<Locale, LocaleCountry> = {
   ...countryByLocale,
   "": LOCALE_META["en-US"].country,
-};
-
-/**
- * Fixed English `t`, used only to derive a stable sort order regardless of the
- * active locale
- */
-const tEnglish = i18next.getFixedT("en-US") as unknown as TranslationFunction;
-
-/** Returns all available languages with localized names */
-export const languages = (t: TranslationFunction): Language[] => {
-  const allLanguages = LOCALES.map((key) => {
-    const meta = LOCALE_META[key];
-    const name = t(meta.translationKey);
-    const regionLabel: string | undefined = (meta as LocaleMetaEntry)
-      .regionLabel;
-    return {
-      key,
-      translationKey: meta.translationKey,
-      countryCode: meta.countryCode,
-      languageCode: meta.country.slice(0, 2).toLowerCase(),
-      name,
-      nameWithCountry: `${name} (${regionLabel ?? meta.countryCode})`,
-    };
-  }).sort((a, b) => {
-    if (a.key === "en-US") return -1;
-    if (b.key === "en-US") return 1;
-
-    const metaA: LocaleMetaEntry = LOCALE_META[a.key];
-    const metaB: LocaleMetaEntry = LOCALE_META[b.key];
-    const regionLabelA = metaA.regionLabel;
-    const regionLabelB = metaB.regionLabel;
-
-    const englishNameWithCountryA = `${tEnglish(metaA.translationKey)} (${regionLabelA ?? metaA.countryCode})`;
-    const englishNameWithCountryB = `${tEnglish(metaB.translationKey)} (${regionLabelB ?? metaB.countryCode})`;
-
-    return englishNameWithCountryA.localeCompare(englishNameWithCountryB);
-  });
-
-  return allLanguages;
 };
 
 /**

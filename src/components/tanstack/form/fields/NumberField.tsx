@@ -2,7 +2,6 @@ import type { NumericFormatProps } from "react-number-format";
 import { NumericFormat } from "react-number-format";
 
 import { Input } from "@/components/shadcn/ui/input";
-import { Label } from "@/components/shadcn/ui/label";
 import type { FieldWrapperProps } from "@/components/tanstack/form/FieldWrapper";
 import {
   FieldWrapper,
@@ -66,42 +65,5 @@ export function NumberField(props: Props) {
         {...inputProps}
       />
     </FieldWrapper>
-  );
-}
-
-export function RawNumberField(props: Props & { id: string }) {
-  const {
-    id,
-    label,
-    inputProps,
-    allowNegative = true,
-    decimalScale,
-    fixedDecimalScale = false,
-    thousandSeparator = false,
-    placeholder,
-    prefix,
-    suffix,
-  } = props;
-
-  const { t } = useTranslation();
-
-  return (
-    <div className="flex w-full flex-col gap-1">
-      <Label htmlFor={id}>{t(label)}</Label>
-      <NumericFormat
-        id={id}
-        customInput={Input}
-        allowNegative={allowNegative}
-        decimalScale={decimalScale}
-        fixedDecimalScale={fixedDecimalScale}
-        thousandSeparator={thousandSeparator}
-        prefix={prefix}
-        suffix={suffix ? t(suffix) : undefined}
-        placeholder={placeholder ? t(placeholder) : undefined}
-        className="w-full"
-        {...inputProps}
-      />
-      <div className="pb-4" />
-    </div>
   );
 }

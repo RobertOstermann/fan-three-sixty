@@ -1,19 +1,14 @@
-import type React from "react";
 import { useEffect } from "react";
 import { useNavigate, useRouter, useSearch } from "@tanstack/react-router";
-import type { RowData, TableMeta, Updater } from "@tanstack/react-table";
+import type { RowData, Updater } from "@tanstack/react-table";
 import { functionalUpdate, useTable } from "@tanstack/react-table";
 import { useTableSearchParams } from "tanstack-table-search-params";
 
-import type {
-  DataTableColumnDef,
-  DataTableFeatures,
-  DataTablePaginationOptions,
-  DataTableRow,
-} from "@/helper/tanstack/tanstackTable";
+import type { DataTableColumnDef } from "@/helper/tanstack/tanstackTable";
 import {
   dataTableFeatures,
-  resolveDataTablePagination,
+  DEFAULT_PAGE_SIZE,
+  PAGE_SIZE_OPTIONS,
   TanstackTable,
 } from "@/helper/tanstack/tanstackTable";
 import type { TranslationKey } from "@/i18n/constants";
@@ -23,71 +18,26 @@ type SearchParamsState = Required<
   ReturnType<typeof useTableSearchParams>["state"]
 >;
 
-type ManualOptions = {
-  /** The number of rows across every page, as the server reports it */
-  rowCount: number;
-  /**
-   * Shown after the count instead of "Rows", for a server that counts something
-   * else, e.g. customers with a row per order
-   */
-  rowCountLabel?: TranslationKey;
-};
-
-/** `manual` keeps the server's state in the URL, so it needs search params. */
-type ManualFeatures =
-  | {
-      manual?: undefined;
-      /**
-       * Determines if the table state should be included in the URL search
-       * params. Defaults to `true`
-       */
-      tableSearchParams?: boolean;
-    }
-  | {
-      /**
-       * The server searches, filters, and pages the rows: `data` is the current
-       * page only, and the table only keeps its state in the URL. Read that
-       * state with `TanstackTable.decodeSearchParams` to fetch the page.
-       * Defaults to off
-       */
-      manual: ManualOptions;
-      tableSearchParams?: true;
-    };
-
 /** The optional parts of a `DataTable`, as its `features` prop takes them */
-export type DataTableFeatureOptions<TData extends RowData> = ManualFeatures & {
-  /**
-   * The expanded row component. Defaults to row expansion disabled.
-   *
-   * @param row The data for the given row of the table
-   */
-  expandedRow?: (row: DataTableRow<TData>) => React.ReactElement;
+export type DataTableFeatureOptions = {
   /** The placeholder for the search filter, or `false` to disable filtering */
   filter?: TranslationKey | false;
-  /**
-   * Splits the rows into pages. Pass an object to change the page sizes, or
-   * `false` to render every row. Defaults to `true`
-   */
-  pagination?: boolean | DataTablePaginationOptions;
+  /** Splits the rows into pages. Defaults to `true` */
+  pagination?: boolean;
   /** Determines if the row count is shown. Defaults to `true` */
   rowCount?: boolean;
+  /**
+   * Determines if the table state should be included in the URL search params.
+   * Defaults to `true`
+   */
+  tableSearchParams?: boolean;
 };
 
 type Options<TData extends RowData> = {
   columns: DataTableColumnDef<TData>[];
   data: TData[];
-  features: DataTableFeatureOptions<TData> | false;
-  meta?: TableMeta<DataTableFeatures, TData>;
+  features: DataTableFeatureOptions;
 };
-
-const NO_FEATURES = {
-  expandedRow: undefined,
-  filter: false,
-  pagination: false,
-  manual: undefined,
-  rowCount: false,
-  tableSearchParams: false,
-} as const;
 
 /**
  * The state behind a `DataTable`: resolves the `features` defaults, syncs
@@ -98,23 +48,19 @@ const NO_FEATURES = {
  * `useTable` returns a new `table` on every state change, so components that
  * take it as a prop re-render with it under the React Compiler.
  *
- * @returns The table, the resolved features, and the pagination settings
+ * @returns The table, the resolved features, and whether it is paginated
  */
 export function useDataTableState<TData extends RowData>(
   options: Options<TData>,
 ) {
-  const { columns, data, features, meta } = options;
+  const { columns, data, features } = options;
 
   const {
-    expandedRow,
     filter = "components.table.filter",
     pagination = true,
-    manual,
     rowCount = true,
     tableSearchParams = true,
-  }: DataTableFeatureOptions<TData> = features === false
-    ? NO_FEATURES
-    : features;
+  } = features;
 
   const navigate = useNavigate();
   const query = useSearch({ strict: false });
@@ -129,12 +75,7 @@ export function useDataTableState<TData extends RowData>(
   });
   const hiddenColumnIds = TanstackTable.getHiddenColumnIds(columns);
 
-  const paginationOptions = pagination === true ? {} : pagination;
-  const isPaginated = paginationOptions !== false;
-  const { pageSizeOptions, defaultPageSize } = resolveDataTablePagination(
-    paginationOptions || undefined,
-  );
-  const defaultPagination = { pageIndex: 0, pageSize: defaultPageSize };
+  const defaultPagination = { pageIndex: 0, pageSize: DEFAULT_PAGE_SIZE };
 
   // Table search params, invisible to TanStack Router: https://github.com/taro-28/tanstack-table-search-params
   const stateAndOnChanges = useTableSearchParams(
@@ -155,7 +96,7 @@ export function useDataTableState<TData extends RowData>(
       },
       // Keeps `page`/`page_size` out of the URL for tables without pagination
       enabled: {
-        pagination: isPaginated,
+        pagination,
       },
       // Otherwise a missing visibility param decodes to `{}` and shows `meta.hide` columns.
       defaultValues: {
@@ -169,9 +110,9 @@ export function useDataTableState<TData extends RowData>(
   const urlPagination = stateAndOnChanges.state.pagination;
   const searchParamsPagination = urlPagination && {
     pageIndex: urlPagination.pageIndex,
-    pageSize: pageSizeOptions.includes(urlPagination.pageSize)
+    pageSize: PAGE_SIZE_OPTIONS.includes(urlPagination.pageSize)
       ? urlPagination.pageSize
-      : defaultPageSize,
+      : DEFAULT_PAGE_SIZE,
   };
 
   // The built-in reset also fires on every refetch; reset only on filter or sort changes.
@@ -183,7 +124,7 @@ export function useDataTableState<TData extends RowData>(
         [key]: functionalUpdate(updater, old[key]),
         pagination: { ...old.pagination, pageIndex: 0 },
       }));
-  const searchParamsOnChanges = isPaginated
+  const searchParamsOnChanges = pagination
     ? {
         onGlobalFilterChange: withPageReset("globalFilter"),
         onColumnFiltersChange: withPageReset("columnFilters"),
@@ -198,15 +139,11 @@ export function useDataTableState<TData extends RowData>(
     features: dataTableFeatures,
     data,
     columns: processedColumns,
-    getRowCanExpand: () => (expandedRow ? true : false),
     // Only `meta.hide` columns are hidden, and they cannot be shown
     enableHiding: false,
     enableGlobalFilter: filter !== false,
     globalFilterFn: "fuzzy",
-    manualPagination: !isPaginated || manual !== undefined,
-    manualFiltering: manual !== undefined,
-    manualSorting: manual !== undefined,
-    rowCount: manual?.rowCount,
+    manualPagination: !pagination,
     // Without search params the table owns its state, so keep the built-in reset
     autoResetPageIndex: !tableSearchParams,
     state: tableSearchParams
@@ -226,7 +163,6 @@ export function useDataTableState<TData extends RowData>(
       columnVisibility: hiddenColumnIds,
       pagination: defaultPagination,
     },
-    meta,
   });
 
   // Move back to the last page when it no longer exists, e.g. after deleting
@@ -234,14 +170,9 @@ export function useDataTableState<TData extends RowData>(
   const { pageIndex } = table.state.pagination;
   const pageCount = table.getPageCount();
   useEffect(() => {
-    if (!isPaginated || pageCount === 0) return;
+    if (!pagination || pageCount === 0) return;
     if (pageIndex >= pageCount) table.setPageIndex(pageCount - 1);
-  }, [isPaginated, pageIndex, pageCount, table]);
+  }, [pagination, pageIndex, pageCount, table]);
 
-  return {
-    table,
-    features: { expandedRow, filter, manual, rowCount },
-    isPaginated,
-    pageSizeOptions,
-  };
+  return { table, features: { filter, rowCount }, isPaginated: pagination };
 }

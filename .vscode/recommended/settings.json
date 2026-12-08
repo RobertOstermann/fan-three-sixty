@@ -133,7 +133,6 @@
   "js/ts.format.semicolons": "insert",
   // - Exclude from import suggestions. These imports should only be used in specific components
   "js/ts.preferences.autoImportSpecifierExcludeRegexes": [
-    "@radix-ui/*",
     "cmdk",
     "ramda",
     "zod/mini",

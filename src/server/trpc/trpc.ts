@@ -19,7 +19,7 @@ export const publicProcedure = t.procedure;
  * the request acts as; `ctx.actor` is who signed in, for "View as" only.
  */
 export const protectedProcedure = t.procedure.use(async ({ ctx, next }) => {
-  const viewer = await getViewer(ctx.request, ctx.responseHeaders);
+  const { viewer } = await getViewer(ctx.request, ctx.responseHeaders);
   if (!viewer) throw new TRPCError({ code: "UNAUTHORIZED" });
 
   const { user, view, actor } = viewer;

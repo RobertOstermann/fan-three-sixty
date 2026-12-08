@@ -11,13 +11,14 @@ type SessionUser = { id: string; email: string; name: string };
  * name is only copied then, so one changed on the profile page is kept.
  */
 async function ensureUser({ id, email, name }: SessionUser) {
+  const lowerEmail = email.toLowerCase();
   const existing = await db.orm.public.User.first({ id });
-  if (existing?.email === email.toLowerCase()) return existing;
+  if (existing?.email === lowerEmail) return existing;
 
   // An upsert, since a first page load can send several requests at once
   return db.orm.public.User.upsert({
-    create: { id, email: email.toLowerCase(), name },
-    update: { email: email.toLowerCase() },
+    create: { id, email: lowerEmail, name },
+    update: { email: lowerEmail },
   });
 }
 
@@ -41,14 +42,15 @@ async function findTarget(actorView: View, id: string | undefined) {
 
 /**
  * The signed-in person, and who the request acts as: themselves, or the person
- * they are viewing as. `null` when not signed in.
+ * they are viewing as. `viewer` is `null` when not signed in, or when an admin
+ * deleted the person, which `isRemoved` tells apart.
  */
-export async function getViewer(request: Request, responseHeaders: Headers) {
+async function findViewer(request: Request, responseHeaders: Headers) {
   const sessionUser = await getSessionUser(request, responseHeaders);
-  if (!sessionUser) return null;
+  if (!sessionUser) return { viewer: null, isRemoved: false };
 
   const actor = await ensureUser(sessionUser);
-  if (actor.deletedAt) return null;
+  if (actor.deletedAt) return { viewer: null, isRemoved: true };
   const actorView = await findView(actor);
   // A forged or stale cookie falls back to the person themselves
   const viewCookie = readCookies(request).get(VIEW_COOKIE);
@@ -59,23 +61,32 @@ export async function getViewer(request: Request, responseHeaders: Headers) {
   const { user, view } = target ?? { user: actor, view: actorView };
 
   return {
-    /** Whose data the request reads and writes */
-    user: { id: user.id, email: user.email, name: user.name },
-    /** What the request is allowed to do */
-    view,
-    /** Who actually signed in */
-    actor: { id: actor.id, view: actorView },
-    isViewingAs: Boolean(target),
-    canViewAs: actorView.role === "admin" || actorView.role === "owner",
+    viewer: {
+      /** Whose data the request reads and writes */
+      user: { id: user.id, email: user.email, name: user.name },
+      /** What the request is allowed to do */
+      view,
+      /** Who actually signed in */
+      actor: { id: actor.id, view: actorView },
+      isViewingAs: Boolean(target),
+      canViewAs: actorView.role === "admin" || actorView.role === "owner",
+    },
+    isRemoved: false,
   };
 }
 
-/** Whether the signed-in person was deleted by an admin. */
-export async function isRemoved(request: Request, responseHeaders: Headers) {
-  const sessionUser = await getSessionUser(request, responseHeaders);
-  if (!sessionUser) return false;
+const viewers = new WeakMap<Request, ReturnType<typeof findViewer>>();
 
-  const user = await db.orm.public.User.first({ id: sessionUser.id });
+/**
+ * `findViewer`, once per request: a batch of tRPC calls, or a page rendered on
+ * the server, would otherwise check the session for each call.
+ */
+export function getViewer(request: Request, responseHeaders: Headers) {
+  let viewer = viewers.get(request);
+  if (!viewer) {
+    viewer = findViewer(request, responseHeaders);
+    viewers.set(request, viewer);
+  }
 
-  return Boolean(user?.deletedAt);
+  return viewer;
 }

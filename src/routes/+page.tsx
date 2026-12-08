@@ -12,15 +12,12 @@ import { useTranslation } from "@/i18n/hooks";
 export const Route = createFileRoute("/")({
   // Signed-in people go straight to their role's first page
   beforeLoad: async ({ context }) => {
-    const viewer = await context.queryClient.query(
+    const { viewer, isRemoved } = await context.queryClient.query(
       context.trpc.me.queryOptions(undefined, { staleTime: 0 }),
     );
     if (viewer) throw redirect({ to: ROLE_PAGES[viewer.view.role][0] });
 
     // Signing in lands here, so say why a deleted account goes nowhere
-    const isRemoved = await context.queryClient.query(
-      context.trpc.isRemoved.queryOptions(undefined, { staleTime: 0 }),
-    );
     if (isRemoved) {
       throw redirect({ to: "/sign-in", search: { error: "removed" } });
     }

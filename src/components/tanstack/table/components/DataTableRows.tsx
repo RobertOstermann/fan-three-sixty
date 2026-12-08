@@ -1,4 +1,3 @@
-import React from "react";
 import type {
   RowData,
   Table as TanstackTableInstance,
@@ -16,10 +15,7 @@ import {
   TableRow,
 } from "@/components/shadcn/ui/table";
 import { ColumnHeader } from "@/components/tanstack/table/components/ColumnHeader";
-import type {
-  DataTableFeatures,
-  DataTableRow,
-} from "@/helper/tanstack/tanstackTable";
+import type { DataTableFeatures } from "@/helper/tanstack/tanstackTable";
 import type { TranslationKey } from "@/i18n/constants";
 import { useTranslation } from "@/i18n/hooks";
 
@@ -31,20 +27,14 @@ type Props<TData extends RowData> = {
   table: TanstackTableInstance<DataTableFeatures, TData>;
   /** Replaces "No results", for a table with no data at all */
   emptyText?: TranslationKey;
-  /** Renders an expanded row's content */
-  expandedRow?: (row: DataTableRow<TData>) => React.ReactElement;
-  /** Called with the row the pointer or focus enters, and `undefined` on leave */
-  onRowHover?: (row: TData | undefined) => void;
-  /** Returns whether a row is highlighted */
-  isRowHighlighted?: (row: TData) => boolean;
 };
 
 /**
- * The `<table>` of a `DataTable`: the sticky column headers, the rows with
- * their expanded content, and the empty state.
+ * The `<table>` of a `DataTable`: the sticky column headers, the rows, and the
+ * empty state.
  */
 export function DataTableRows<TData extends RowData>(props: Props<TData>) {
-  const { table, emptyText, expandedRow, onRowHover, isRowHighlighted } = props;
+  const { table, emptyText } = props;
 
   const { t } = useTranslation();
 
@@ -84,37 +74,19 @@ export function DataTableRows<TData extends RowData>(props: Props<TData>) {
       <TableBody>
         {rows.length ? (
           rows.map((row) => (
-            <React.Fragment key={row.id}>
-              <TableRow
-                className={cn(isRowHighlighted?.(row.original) && "bg-muted")}
-                onMouseEnter={onRowHover && (() => onRowHover(row.original))}
-                onMouseLeave={onRowHover && (() => onRowHover(undefined))}
-                onFocus={onRowHover && (() => onRowHover(row.original))}
-                onBlur={onRowHover && (() => onRowHover(undefined))}
-              >
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell
-                    key={cell.id}
-                    className={cn(
-                      "whitespace-normal",
-                      cell.column.columnDef.meta?.columnClassName,
-                    )}
-                  >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </TableCell>
-                ))}
-              </TableRow>
-              {row.getIsExpanded() && expandedRow && (
-                <TableRow>
-                  <TableCell
-                    colSpan={row.getVisibleCells().length}
-                    className="bg-accent"
-                  >
-                    {expandedRow(row)}
-                  </TableCell>
-                </TableRow>
-              )}
-            </React.Fragment>
+            <TableRow key={row.id}>
+              {row.getVisibleCells().map((cell) => (
+                <TableCell
+                  key={cell.id}
+                  className={cn(
+                    "whitespace-normal",
+                    cell.column.columnDef.meta?.columnClassName,
+                  )}
+                >
+                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                </TableCell>
+              ))}
+            </TableRow>
           ))
         ) : (
           <TableRow>

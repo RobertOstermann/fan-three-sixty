@@ -1,18 +1,14 @@
 import { rankItem } from "@tanstack/match-sorter-utils";
 import type {
   ColumnDef,
-  ColumnFiltersState,
   ColumnVisibilityState,
   FilterFn,
-  Row,
   RowData,
 } from "@tanstack/react-table";
 import {
   columnFilteringFeature,
   columnVisibilityFeature,
-  constructSortFn,
   createColumnHelper,
-  createExpandedRowModel,
   createFilteredRowModel,
   createPaginatedRowModel,
   createSortedRowModel,
@@ -23,7 +19,6 @@ import {
   filterFn_inNumberRange,
   filterFn_weakEquals,
   globalFilteringFeature,
-  rowExpandingFeature,
   rowPaginationFeature,
   rowSortingFeature,
   sortFn_alphanumeric,
@@ -32,15 +27,6 @@ import {
   sortFn_text,
   tableFeatures,
 } from "@tanstack/react-table";
-import dayjs from "dayjs";
-import {
-  decodeColumnFilters,
-  decodeGlobalFilter,
-  decodePagination,
-} from "tanstack-table-search-params/encoder-decoder";
-
-import type { FieldItem } from "@/components/tanstack/form/utilities/fieldItems";
-import type { FilterOption } from "@/types/global/tanstack";
 
 /** For columns a phone has no room for */
 export const WIDE_ONLY_META = {
@@ -83,18 +69,6 @@ const fuzzyFilter: FilterFn<any, any> = (row, columnId, value, addMeta) => {
 };
 
 /**
- * Sorts date strings (ISO dates or timestamps) by time. The built-in `datetime`
- * only handles `Date` objects. Empty values sort first in ascending order.
- */
-const sortFnDateString = constructSortFn({
-  resolveDataValue: (value: unknown) =>
-    typeof value === "string" && value
-      ? dayjs(value).valueOf()
-      : Number.NEGATIVE_INFINITY,
-  sort: (a: number, b: number) => (a > b ? 1 : a < b ? -1 : 0),
-});
-
-/**
  * The TanStack Table features registered for every `DataTable`.
  *
  * Table v9 only exposes the APIs of registered features. The `filterFns` and
@@ -110,11 +84,9 @@ export const dataTableFeatures = tableFeatures({
   globalFilteringFeature,
   columnVisibilityFeature,
   rowSortingFeature,
-  rowExpandingFeature,
   rowPaginationFeature,
   filteredRowModel: createFilteredRowModel(),
   sortedRowModel: createSortedRowModel(),
-  expandedRowModel: createExpandedRowModel(),
   paginatedRowModel: createPaginatedRowModel(),
   filterFns: {
     arrIncludes: filterFn_arrIncludes,
@@ -128,7 +100,6 @@ export const dataTableFeatures = tableFeatures({
   sortFns: {
     alphanumeric: sortFn_alphanumeric,
     basic: sortFn_basic,
-    dateString: sortFnDateString,
     datetime: sortFn_datetime,
     text: sortFn_text,
   },
@@ -137,9 +108,6 @@ export const dataTableFeatures = tableFeatures({
 /** The feature set of every `DataTable`. */
 export type DataTableFeatures = typeof dataTableFeatures;
 
-/** A row of a `DataTable`. Use it to type custom `filterFn`s. */
-export type DataTableRow<TData extends RowData> = Row<DataTableFeatures, TData>;
-
 /** A column definition for a `DataTable`. */
 export type DataTableColumnDef<TData extends RowData> = ColumnDef<
   DataTableFeatures,
@@ -147,107 +115,13 @@ export type DataTableColumnDef<TData extends RowData> = ColumnDef<
   any
 >;
 
-const DEFAULT_PAGE_SIZE = 25;
-const DEFAULT_PAGE_SIZE_OPTIONS = [10, 25, 50, 100];
+/** The page sizes a `DataTable` offers */
+export const PAGE_SIZE_OPTIONS = [10, 25, 50, 100];
 
-/** The page sizes of a paginated `DataTable` */
-export type DataTablePaginationOptions = {
-  /**
-   * The rows per page. Defaults to 25, or the first of `pageSizeOptions` when
-   * it doesn't include 25
-   */
-  pageSize?: number;
-  /** The page sizes the user can pick from. Defaults to `[10, 25, 50, 100]` */
-  pageSizeOptions?: number[];
-};
-
-/**
- * Fills in the defaults of a `DataTable`'s pagination options.
- *
- * @param options - The table's pagination options.
- *
- * @returns The page sizes offered and the one a table starts with.
- */
-export function resolveDataTablePagination(
-  options: DataTablePaginationOptions = {},
-) {
-  const pageSizeOptions = options.pageSizeOptions?.length
-    ? options.pageSizeOptions
-    : DEFAULT_PAGE_SIZE_OPTIONS;
-  const defaultPageSize =
-    options.pageSize ||
-    (pageSizeOptions.includes(DEFAULT_PAGE_SIZE)
-      ? DEFAULT_PAGE_SIZE
-      : pageSizeOptions[0]) ||
-    DEFAULT_PAGE_SIZE;
-
-  return { pageSizeOptions, defaultPageSize };
-}
-
-/** A search param as `tanstack-table-search-params` decodes it */
-const toQueryValue = (value: unknown) =>
-  typeof value === "number" || typeof value === "boolean"
-    ? String(value)
-    : typeof value === "string" ||
-        (Array.isArray(value) &&
-          value.every((item) => typeof item === "string"))
-      ? value
-      : undefined;
+/** The page size a `DataTable` starts with */
+export const DEFAULT_PAGE_SIZE = 25;
 
 export class TanstackTable {
-  /**
-   * Reads a `DataTable`'s search, filters, and page from the URL search params,
-   * as the table itself decodes them. A table with `features.manual` uses this
-   * to fetch the rows the server should return.
-   *
-   * @param search - The route's search params.
-   * @param pagination - The same pagination options the table is given.
-   *
-   * @returns The global filter, the column filters, and the page.
-   */
-  static decodeSearchParams(
-    search: Record<string, unknown>,
-    pagination?: DataTablePaginationOptions,
-  ) {
-    const { pageSizeOptions, defaultPageSize } =
-      resolveDataTablePagination(pagination);
-    const page = decodePagination(
-      {
-        pageIndex: toQueryValue(search.page),
-        pageSize: toQueryValue(search.page_size),
-      },
-      { defaultValue: { pageIndex: 0, pageSize: defaultPageSize } },
-    );
-
-    return {
-      globalFilter: String(
-        decodeGlobalFilter(toQueryValue(search.filter)) ?? "",
-      ),
-      columnFilters: decodeColumnFilters(
-        toQueryValue(search.column_filter),
-      ) as ColumnFiltersState,
-      pageIndex: page.pageIndex,
-      pageSize: pageSizeOptions.includes(page.pageSize)
-        ? page.pageSize
-        : defaultPageSize,
-    };
-  }
-
-  /**
-   * Turns form field items into column filter options, so one list can back
-   * both a form field and a table filter.
-   *
-   * @param items - The field items. `text` items are translated by the filter,
-   *   and `label` items are shown as they are.
-   */
-  static toFilterOptions(items: readonly FieldItem<string>[]): FilterOption[] {
-    return items.map((item) =>
-      item.text === undefined
-        ? { value: item.value, label: undefined, preText: item.label }
-        : { value: item.value, label: item.text },
-    );
-  }
-
   /**
    * Creates a column helper for a `DataTable`.
    *
@@ -284,6 +158,4 @@ export class TanstackTable {
         return visibleColumns;
       }, {});
   }
-
-  static fuzzyFilter = fuzzyFilter;
 }
