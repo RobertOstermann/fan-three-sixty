@@ -46,7 +46,7 @@ interactively on warnings or failures, so run the commands individually.
 | Path                       | Contents                                    |
 | -------------------------- | ------------------------------------------- |
 | `src/router/routes`        | File-based pages and API routes             |
-| `src/router/components`    | Error, pending, and 404                     |
+| `src/router/components`    | App layout, error, pending, and 404         |
 | `src/router/utils`         | Route guards, page titles and link preview  |
 | `src/server/trpc`          | `router.ts` (procedures), `trpc.ts` (base)  |
 | `src/server/prisma`        | `contract.prisma` (schema), `db.ts`         |

@@ -1,7 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 
+import { AppLayout } from "@/router/components/layout/AppLayout";
 import { NotFoundComponent } from "@/router/components/NotFoundComponent";
-import { AppLayout } from "@/router/routes/-components/layout/AppLayout";
 
 /**
  * Every address with no page of its own. A route, rather than only the root's

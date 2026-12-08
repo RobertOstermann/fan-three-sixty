@@ -1,6 +1,6 @@
 import { redirect } from "@tanstack/react-router";
 
-import type { Viewer } from "@/router/routes/_app/+layout";
+import type { Viewer } from "@/router/routes/_user/+layout";
 
 import { ROLE_PAGES } from "@/helper/view";
 

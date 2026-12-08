@@ -11,24 +11,24 @@
 import { Route as rootRouteImport } from './../routes/__root'
 import { Route as Char43pageRouteImport } from './../routes/+page'
 import { Route as SplatRouteImport } from './../routes/$'
-import { Route as AppChar43layoutRouteImport } from './../routes/_app/+layout'
+import { Route as UserChar43layoutRouteImport } from './../routes/_user/+layout'
 import { Route as guestSignInRouteImport } from './../routes/(guest)/sign-in'
 import { Route as guestSignUpRouteImport } from './../routes/(guest)/sign-up'
 import { Route as sharedPrivacyRouteImport } from './../routes/(shared)/privacy'
 import { Route as sharedTermsRouteImport } from './../routes/(shared)/terms'
-import { Route as AppImpersonateRouteImport } from './../routes/_app/impersonate'
-import { Route as AppManageRouteImport } from './../routes/_app/manage'
-import { Route as AppProfileRouteImport } from './../routes/_app/profile'
-import { Route as AppQueueRouteImport } from './../routes/_app/queue'
+import { Route as UserImpersonateRouteImport } from './../routes/_user/impersonate'
+import { Route as UserManageRouteImport } from './../routes/_user/manage'
+import { Route as UserProfileRouteImport } from './../routes/_user/profile'
+import { Route as UserQueueRouteImport } from './../routes/_user/queue'
 import { Route as AuthCallbackRouteImport } from './../routes/auth/callback'
-import { Route as AppAdminChar43pageRouteImport } from './../routes/_app/admin/+page'
-import { Route as AppAdminUsersRouteImport } from './../routes/_app/admin/users'
-import { Route as AppOrderChar43pageRouteImport } from './../routes/_app/order/+page'
-import { Route as AppOrderStandIdRouteImport } from './../routes/_app/order/$standId'
+import { Route as UserAdminChar43pageRouteImport } from './../routes/_user/admin/+page'
+import { Route as UserAdminUsersRouteImport } from './../routes/_user/admin/users'
+import { Route as UserOrderChar43pageRouteImport } from './../routes/_user/order/+page'
+import { Route as UserOrderStandIdRouteImport } from './../routes/_user/order/$standId'
 import { Route as ApiAuthSplatRouteImport } from './../routes/api/auth/$'
 import { Route as ApiTrpcSplatRouteImport } from './../routes/api/trpc/$'
-import { Route as AppAdminStandIdChar43pageRouteImport } from './../routes/_app/admin/$standId/+page'
-import { Route as AppOrderStatusOrderIdRouteImport } from './../routes/_app/order/status/$orderId'
+import { Route as UserAdminStandIdChar43pageRouteImport } from './../routes/_user/admin/$standId/+page'
+import { Route as UserOrderStatusOrderIdRouteImport } from './../routes/_user/order/status/$orderId'
 
 const Char43pageRoute = Char43pageRouteImport.update({
   id: '/',
@@ -40,8 +40,8 @@ const SplatRoute = SplatRouteImport.update({
   path: '/$',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AppChar43layoutRoute = AppChar43layoutRouteImport.update({
-  id: '/_app',
+const UserChar43layoutRoute = UserChar43layoutRouteImport.update({
+  id: '/_user',
   getParentRoute: () => rootRouteImport,
 } as any)
 const guestSignInRoute = guestSignInRouteImport.update({
@@ -64,50 +64,50 @@ const sharedTermsRoute = sharedTermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AppImpersonateRoute = AppImpersonateRouteImport.update({
+const UserImpersonateRoute = UserImpersonateRouteImport.update({
   id: '/impersonate',
   path: '/impersonate',
-  getParentRoute: () => AppChar43layoutRoute,
+  getParentRoute: () => UserChar43layoutRoute,
 } as any)
-const AppManageRoute = AppManageRouteImport.update({
+const UserManageRoute = UserManageRouteImport.update({
   id: '/manage',
   path: '/manage',
-  getParentRoute: () => AppChar43layoutRoute,
+  getParentRoute: () => UserChar43layoutRoute,
 } as any)
-const AppProfileRoute = AppProfileRouteImport.update({
+const UserProfileRoute = UserProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
-  getParentRoute: () => AppChar43layoutRoute,
+  getParentRoute: () => UserChar43layoutRoute,
 } as any)
-const AppQueueRoute = AppQueueRouteImport.update({
+const UserQueueRoute = UserQueueRouteImport.update({
   id: '/queue',
   path: '/queue',
-  getParentRoute: () => AppChar43layoutRoute,
+  getParentRoute: () => UserChar43layoutRoute,
 } as any)
 const AuthCallbackRoute = AuthCallbackRouteImport.update({
   id: '/auth/callback',
   path: '/auth/callback',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AppAdminChar43pageRoute = AppAdminChar43pageRouteImport.update({
+const UserAdminChar43pageRoute = UserAdminChar43pageRouteImport.update({
   id: '/admin/',
   path: '/admin/',
-  getParentRoute: () => AppChar43layoutRoute,
+  getParentRoute: () => UserChar43layoutRoute,
 } as any)
-const AppAdminUsersRoute = AppAdminUsersRouteImport.update({
+const UserAdminUsersRoute = UserAdminUsersRouteImport.update({
   id: '/admin/users',
   path: '/admin/users',
-  getParentRoute: () => AppChar43layoutRoute,
+  getParentRoute: () => UserChar43layoutRoute,
 } as any)
-const AppOrderChar43pageRoute = AppOrderChar43pageRouteImport.update({
+const UserOrderChar43pageRoute = UserOrderChar43pageRouteImport.update({
   id: '/order/',
   path: '/order/',
-  getParentRoute: () => AppChar43layoutRoute,
+  getParentRoute: () => UserChar43layoutRoute,
 } as any)
-const AppOrderStandIdRoute = AppOrderStandIdRouteImport.update({
+const UserOrderStandIdRoute = UserOrderStandIdRouteImport.update({
   id: '/order/$standId',
   path: '/order/$standId',
-  getParentRoute: () => AppChar43layoutRoute,
+  getParentRoute: () => UserChar43layoutRoute,
 } as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
@@ -119,16 +119,16 @@ const ApiTrpcSplatRoute = ApiTrpcSplatRouteImport.update({
   path: '/api/trpc/$',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AppAdminStandIdChar43pageRoute =
-  AppAdminStandIdChar43pageRouteImport.update({
+const UserAdminStandIdChar43pageRoute =
+  UserAdminStandIdChar43pageRouteImport.update({
     id: '/admin/$standId/',
     path: '/admin/$standId/',
-    getParentRoute: () => AppChar43layoutRoute,
+    getParentRoute: () => UserChar43layoutRoute,
   } as any)
-const AppOrderStatusOrderIdRoute = AppOrderStatusOrderIdRouteImport.update({
+const UserOrderStatusOrderIdRoute = UserOrderStatusOrderIdRouteImport.update({
   id: '/order/status/$orderId',
   path: '/order/status/$orderId',
-  getParentRoute: () => AppChar43layoutRoute,
+  getParentRoute: () => UserChar43layoutRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -138,19 +138,19 @@ export interface FileRoutesByFullPath {
   '/sign-up': typeof guestSignUpRoute
   '/privacy': typeof sharedPrivacyRoute
   '/terms': typeof sharedTermsRoute
-  '/impersonate': typeof AppImpersonateRoute
-  '/manage': typeof AppManageRoute
-  '/profile': typeof AppProfileRoute
-  '/queue': typeof AppQueueRoute
+  '/impersonate': typeof UserImpersonateRoute
+  '/manage': typeof UserManageRoute
+  '/profile': typeof UserProfileRoute
+  '/queue': typeof UserQueueRoute
   '/auth/callback': typeof AuthCallbackRoute
-  '/admin/users': typeof AppAdminUsersRoute
-  '/order/$standId': typeof AppOrderStandIdRoute
+  '/admin/users': typeof UserAdminUsersRoute
+  '/order/$standId': typeof UserOrderStandIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/trpc/$': typeof ApiTrpcSplatRoute
-  '/admin/': typeof AppAdminChar43pageRoute
-  '/order/': typeof AppOrderChar43pageRoute
-  '/order/status/$orderId': typeof AppOrderStatusOrderIdRoute
-  '/admin/$standId/': typeof AppAdminStandIdChar43pageRoute
+  '/admin/': typeof UserAdminChar43pageRoute
+  '/order/': typeof UserOrderChar43pageRoute
+  '/order/status/$orderId': typeof UserOrderStatusOrderIdRoute
+  '/admin/$standId/': typeof UserAdminStandIdChar43pageRoute
 }
 export interface FileRoutesByTo {
   '/': typeof Char43pageRoute
@@ -159,42 +159,42 @@ export interface FileRoutesByTo {
   '/sign-up': typeof guestSignUpRoute
   '/privacy': typeof sharedPrivacyRoute
   '/terms': typeof sharedTermsRoute
-  '/impersonate': typeof AppImpersonateRoute
-  '/manage': typeof AppManageRoute
-  '/profile': typeof AppProfileRoute
-  '/queue': typeof AppQueueRoute
+  '/impersonate': typeof UserImpersonateRoute
+  '/manage': typeof UserManageRoute
+  '/profile': typeof UserProfileRoute
+  '/queue': typeof UserQueueRoute
   '/auth/callback': typeof AuthCallbackRoute
-  '/admin/users': typeof AppAdminUsersRoute
-  '/order/$standId': typeof AppOrderStandIdRoute
+  '/admin/users': typeof UserAdminUsersRoute
+  '/order/$standId': typeof UserOrderStandIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/trpc/$': typeof ApiTrpcSplatRoute
-  '/admin': typeof AppAdminChar43pageRoute
-  '/order': typeof AppOrderChar43pageRoute
-  '/order/status/$orderId': typeof AppOrderStatusOrderIdRoute
-  '/admin/$standId': typeof AppAdminStandIdChar43pageRoute
+  '/admin': typeof UserAdminChar43pageRoute
+  '/order': typeof UserOrderChar43pageRoute
+  '/order/status/$orderId': typeof UserOrderStatusOrderIdRoute
+  '/admin/$standId': typeof UserAdminStandIdChar43pageRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof Char43pageRoute
-  '/_app': typeof AppChar43layoutRouteWithChildren
+  '/_user': typeof UserChar43layoutRouteWithChildren
   '/$': typeof SplatRoute
   '/(guest)/sign-in': typeof guestSignInRoute
   '/(guest)/sign-up': typeof guestSignUpRoute
   '/(shared)/privacy': typeof sharedPrivacyRoute
   '/(shared)/terms': typeof sharedTermsRoute
-  '/_app/impersonate': typeof AppImpersonateRoute
-  '/_app/manage': typeof AppManageRoute
-  '/_app/profile': typeof AppProfileRoute
-  '/_app/queue': typeof AppQueueRoute
+  '/_user/impersonate': typeof UserImpersonateRoute
+  '/_user/manage': typeof UserManageRoute
+  '/_user/profile': typeof UserProfileRoute
+  '/_user/queue': typeof UserQueueRoute
   '/auth/callback': typeof AuthCallbackRoute
-  '/_app/admin/users': typeof AppAdminUsersRoute
-  '/_app/order/$standId': typeof AppOrderStandIdRoute
+  '/_user/admin/users': typeof UserAdminUsersRoute
+  '/_user/order/$standId': typeof UserOrderStandIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/trpc/$': typeof ApiTrpcSplatRoute
-  '/_app/admin/': typeof AppAdminChar43pageRoute
-  '/_app/order/': typeof AppOrderChar43pageRoute
-  '/_app/order/status/$orderId': typeof AppOrderStatusOrderIdRoute
-  '/_app/admin/$standId/': typeof AppAdminStandIdChar43pageRoute
+  '/_user/admin/': typeof UserAdminChar43pageRoute
+  '/_user/order/': typeof UserOrderChar43pageRoute
+  '/_user/order/status/$orderId': typeof UserOrderStatusOrderIdRoute
+  '/_user/admin/$standId/': typeof UserAdminStandIdChar43pageRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -242,30 +242,30 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
-    | '/_app'
+    | '/_user'
     | '/$'
     | '/(guest)/sign-in'
     | '/(guest)/sign-up'
     | '/(shared)/privacy'
     | '/(shared)/terms'
-    | '/_app/impersonate'
-    | '/_app/manage'
-    | '/_app/profile'
-    | '/_app/queue'
+    | '/_user/impersonate'
+    | '/_user/manage'
+    | '/_user/profile'
+    | '/_user/queue'
     | '/auth/callback'
-    | '/_app/admin/users'
-    | '/_app/order/$standId'
+    | '/_user/admin/users'
+    | '/_user/order/$standId'
     | '/api/auth/$'
     | '/api/trpc/$'
-    | '/_app/admin/'
-    | '/_app/order/'
-    | '/_app/order/status/$orderId'
-    | '/_app/admin/$standId/'
+    | '/_user/admin/'
+    | '/_user/order/'
+    | '/_user/order/status/$orderId'
+    | '/_user/admin/$standId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   Char43pageRoute: typeof Char43pageRoute
-  AppChar43layoutRoute: typeof AppChar43layoutRouteWithChildren
+  UserChar43layoutRoute: typeof UserChar43layoutRouteWithChildren
   SplatRoute: typeof SplatRoute
   guestSignInRoute: typeof guestSignInRoute
   guestSignUpRoute: typeof guestSignUpRoute
@@ -292,11 +292,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SplatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_app': {
-      id: '/_app'
+    '/_user': {
+      id: '/_user'
       path: ''
       fullPath: '/'
-      preLoaderRoute: typeof AppChar43layoutRouteImport
+      preLoaderRoute: typeof UserChar43layoutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/(guest)/sign-in': {
@@ -327,33 +327,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof sharedTermsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_app/impersonate': {
-      id: '/_app/impersonate'
+    '/_user/impersonate': {
+      id: '/_user/impersonate'
       path: '/impersonate'
       fullPath: '/impersonate'
-      preLoaderRoute: typeof AppImpersonateRouteImport
-      parentRoute: typeof AppChar43layoutRoute
+      preLoaderRoute: typeof UserImpersonateRouteImport
+      parentRoute: typeof UserChar43layoutRoute
     }
-    '/_app/manage': {
-      id: '/_app/manage'
+    '/_user/manage': {
+      id: '/_user/manage'
       path: '/manage'
       fullPath: '/manage'
-      preLoaderRoute: typeof AppManageRouteImport
-      parentRoute: typeof AppChar43layoutRoute
+      preLoaderRoute: typeof UserManageRouteImport
+      parentRoute: typeof UserChar43layoutRoute
     }
-    '/_app/profile': {
-      id: '/_app/profile'
+    '/_user/profile': {
+      id: '/_user/profile'
       path: '/profile'
       fullPath: '/profile'
-      preLoaderRoute: typeof AppProfileRouteImport
-      parentRoute: typeof AppChar43layoutRoute
+      preLoaderRoute: typeof UserProfileRouteImport
+      parentRoute: typeof UserChar43layoutRoute
     }
-    '/_app/queue': {
-      id: '/_app/queue'
+    '/_user/queue': {
+      id: '/_user/queue'
       path: '/queue'
       fullPath: '/queue'
-      preLoaderRoute: typeof AppQueueRouteImport
-      parentRoute: typeof AppChar43layoutRoute
+      preLoaderRoute: typeof UserQueueRouteImport
+      parentRoute: typeof UserChar43layoutRoute
     }
     '/auth/callback': {
       id: '/auth/callback'
@@ -362,33 +362,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthCallbackRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_app/admin/': {
-      id: '/_app/admin/'
+    '/_user/admin/': {
+      id: '/_user/admin/'
       path: '/admin'
       fullPath: '/admin/'
-      preLoaderRoute: typeof AppAdminChar43pageRouteImport
-      parentRoute: typeof AppChar43layoutRoute
+      preLoaderRoute: typeof UserAdminChar43pageRouteImport
+      parentRoute: typeof UserChar43layoutRoute
     }
-    '/_app/admin/users': {
-      id: '/_app/admin/users'
+    '/_user/admin/users': {
+      id: '/_user/admin/users'
       path: '/admin/users'
       fullPath: '/admin/users'
-      preLoaderRoute: typeof AppAdminUsersRouteImport
-      parentRoute: typeof AppChar43layoutRoute
+      preLoaderRoute: typeof UserAdminUsersRouteImport
+      parentRoute: typeof UserChar43layoutRoute
     }
-    '/_app/order/': {
-      id: '/_app/order/'
+    '/_user/order/': {
+      id: '/_user/order/'
       path: '/order'
       fullPath: '/order/'
-      preLoaderRoute: typeof AppOrderChar43pageRouteImport
-      parentRoute: typeof AppChar43layoutRoute
+      preLoaderRoute: typeof UserOrderChar43pageRouteImport
+      parentRoute: typeof UserChar43layoutRoute
     }
-    '/_app/order/$standId': {
-      id: '/_app/order/$standId'
+    '/_user/order/$standId': {
+      id: '/_user/order/$standId'
       path: '/order/$standId'
       fullPath: '/order/$standId'
-      preLoaderRoute: typeof AppOrderStandIdRouteImport
-      parentRoute: typeof AppChar43layoutRoute
+      preLoaderRoute: typeof UserOrderStandIdRouteImport
+      parentRoute: typeof UserChar43layoutRoute
     }
     '/api/auth/$': {
       id: '/api/auth/$'
@@ -404,56 +404,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiTrpcSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_app/admin/$standId/': {
-      id: '/_app/admin/$standId/'
+    '/_user/admin/$standId/': {
+      id: '/_user/admin/$standId/'
       path: '/admin/$standId'
       fullPath: '/admin/$standId/'
-      preLoaderRoute: typeof AppAdminStandIdChar43pageRouteImport
-      parentRoute: typeof AppChar43layoutRoute
+      preLoaderRoute: typeof UserAdminStandIdChar43pageRouteImport
+      parentRoute: typeof UserChar43layoutRoute
     }
-    '/_app/order/status/$orderId': {
-      id: '/_app/order/status/$orderId'
+    '/_user/order/status/$orderId': {
+      id: '/_user/order/status/$orderId'
       path: '/order/status/$orderId'
       fullPath: '/order/status/$orderId'
-      preLoaderRoute: typeof AppOrderStatusOrderIdRouteImport
-      parentRoute: typeof AppChar43layoutRoute
+      preLoaderRoute: typeof UserOrderStatusOrderIdRouteImport
+      parentRoute: typeof UserChar43layoutRoute
     }
   }
 }
 
-interface AppChar43layoutRouteChildren {
-  AppImpersonateRoute: typeof AppImpersonateRoute
-  AppManageRoute: typeof AppManageRoute
-  AppProfileRoute: typeof AppProfileRoute
-  AppQueueRoute: typeof AppQueueRoute
-  AppAdminUsersRoute: typeof AppAdminUsersRoute
-  AppOrderStandIdRoute: typeof AppOrderStandIdRoute
-  AppAdminChar43pageRoute: typeof AppAdminChar43pageRoute
-  AppOrderChar43pageRoute: typeof AppOrderChar43pageRoute
-  AppOrderStatusOrderIdRoute: typeof AppOrderStatusOrderIdRoute
-  AppAdminStandIdChar43pageRoute: typeof AppAdminStandIdChar43pageRoute
+interface UserChar43layoutRouteChildren {
+  UserImpersonateRoute: typeof UserImpersonateRoute
+  UserManageRoute: typeof UserManageRoute
+  UserProfileRoute: typeof UserProfileRoute
+  UserQueueRoute: typeof UserQueueRoute
+  UserAdminUsersRoute: typeof UserAdminUsersRoute
+  UserOrderStandIdRoute: typeof UserOrderStandIdRoute
+  UserAdminChar43pageRoute: typeof UserAdminChar43pageRoute
+  UserOrderChar43pageRoute: typeof UserOrderChar43pageRoute
+  UserOrderStatusOrderIdRoute: typeof UserOrderStatusOrderIdRoute
+  UserAdminStandIdChar43pageRoute: typeof UserAdminStandIdChar43pageRoute
 }
 
-const AppChar43layoutRouteChildren: AppChar43layoutRouteChildren = {
-  AppImpersonateRoute: AppImpersonateRoute,
-  AppManageRoute: AppManageRoute,
-  AppProfileRoute: AppProfileRoute,
-  AppQueueRoute: AppQueueRoute,
-  AppAdminUsersRoute: AppAdminUsersRoute,
-  AppOrderStandIdRoute: AppOrderStandIdRoute,
-  AppAdminChar43pageRoute: AppAdminChar43pageRoute,
-  AppOrderChar43pageRoute: AppOrderChar43pageRoute,
-  AppOrderStatusOrderIdRoute: AppOrderStatusOrderIdRoute,
-  AppAdminStandIdChar43pageRoute: AppAdminStandIdChar43pageRoute,
+const UserChar43layoutRouteChildren: UserChar43layoutRouteChildren = {
+  UserImpersonateRoute: UserImpersonateRoute,
+  UserManageRoute: UserManageRoute,
+  UserProfileRoute: UserProfileRoute,
+  UserQueueRoute: UserQueueRoute,
+  UserAdminUsersRoute: UserAdminUsersRoute,
+  UserOrderStandIdRoute: UserOrderStandIdRoute,
+  UserAdminChar43pageRoute: UserAdminChar43pageRoute,
+  UserOrderChar43pageRoute: UserOrderChar43pageRoute,
+  UserOrderStatusOrderIdRoute: UserOrderStatusOrderIdRoute,
+  UserAdminStandIdChar43pageRoute: UserAdminStandIdChar43pageRoute,
 }
 
-const AppChar43layoutRouteWithChildren = AppChar43layoutRoute._addFileChildren(
-  AppChar43layoutRouteChildren,
-)
+const UserChar43layoutRouteWithChildren =
+  UserChar43layoutRoute._addFileChildren(UserChar43layoutRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   Char43pageRoute: Char43pageRoute,
-  AppChar43layoutRoute: AppChar43layoutRouteWithChildren,
+  UserChar43layoutRoute: UserChar43layoutRouteWithChildren,
   SplatRoute: SplatRoute,
   guestSignInRoute: guestSignInRoute,
   guestSignUpRoute: guestSignUpRoute,
