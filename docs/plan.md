@@ -52,7 +52,8 @@ order's status until it is ready to pick up.
 
 - **Tickets:** there is no ticketing system, so a ticket code is checked against
   a fixed demo list on the server and saved on the order.
-- **Items:** each item belongs to one stand.
+- **Items:** each item belongs to one stand and shows one of the clipart
+  pictures in `public/assets/images/food`. No uploads.
 - **Deleting:** stands and items are archived (`deletedAt`), so past orders stay
   intact. A stand with unfinished orders cannot be deleted.
 - **Active stands:** customers only see stands that are active and not deleted.
@@ -70,7 +71,7 @@ order's status until it is ready to pick up.
 | `User`        | id (from Neon Auth), email, name, isAdmin, deletedAt           |
 | `StandMember` | standId, userId, role (`owner` or `staff`)                     |
 | `Stand`       | id, name, isActive, deletedAt                                  |
-| `MenuItem`    | id, standId, name, priceCents, deletedAt                       |
+| `MenuItem`    | id, standId, name, priceCents, image, deletedAt                |
 | `Order`       | id, standId, userId, ticketCode, status, totalCents, createdAt |
 | `OrderItem`   | id, orderId, menuItemId, name, priceCents, quantity            |
 
@@ -105,6 +106,8 @@ and translations.
 - [x] Admin: stands page with `DataTable` and `SheetForm`, including the owner
 - [x] Owner: edit their stand and activate it
 - [x] Owner: add, edit, and remove menu items
+- [x] Menu items show a clipart picture
+- [x] Owner: fill an empty menu with sample items
 - [x] Owner: add and remove staff by email
 - [x] Admin: users page listing everyone and their roles
 - [x] Admin: change a user's admin access and stand role
@@ -131,13 +134,14 @@ and translations.
 
 - [ ] Loading, empty, and error states on every page
 - [x] Update the logos and favicon
-- [ ] Deploy to Vercel and set the `.env.example` variables
-- [ ] Add the production URL as a trusted domain
+- [x] Deploy to Vercel and set the `.env.example` variables
+- [x] Add the production URL as a trusted domain
 - [ ] Demo accounts for each role, with a stand and menu already set up
 - [ ] README: live URL, the problem, tradeoffs, and improvements
 
 ## Later
 
+- Uploading menu item pictures
 - Stand locations (for now every stand is at the same venue and spot)
 - Tests
 - Additional languages

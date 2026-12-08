@@ -295,6 +295,7 @@
       },
       "menu": {
         "add": "New item",
+        "add_sample": "Add sample menu",
         "edit": "Edit item",
         "remove": "Remove item",
         "name": "Item",
@@ -302,7 +303,22 @@
         "actions": "Actions",
         "remove_description": "{{name}} will no longer be offered. Past orders are kept.",
         "error": "The menu could not be saved.",
-        "not_found": "This item no longer exists."
+        "not_found": "This item no longer exists.",
+        "picture": "Picture",
+        "pictures": {
+          "popcorn": "Popcorn",
+          "hot-dog": "Hot dog",
+          "burger": "Burger",
+          "pizza": "Pizza",
+          "nachos": "Nachos",
+          "pretzel": "Pretzel",
+          "fries": "Fries",
+          "soda": "Soda",
+          "water": "Water",
+          "lemonade": "Lemonade",
+          "ice-cream": "Ice cream",
+          "cotton-candy": "Cotton candy"
+        }
       },
       "staff": {
         "add": "Add staff",

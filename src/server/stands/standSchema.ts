@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { tKey } from "@/i18n/constants";
+import { FOOD_IMAGES } from "./foodImages";
 
 /** A stand as its create and edit form sends it, shared with the server. */
 export const standSchema = z.object({
@@ -14,6 +15,7 @@ export const standSchema = z.object({
 export const standDetailsSchema = standSchema.omit({ ownerId: true });
 
 export const menuItemSchema = z.object({
+  image: z.enum(FOOD_IMAGES),
   name: z.string().trim().min(1, tKey("form.error.required")).max(60),
   /** In dollars; stored as cents */
   price: z

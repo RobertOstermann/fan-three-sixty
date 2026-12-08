@@ -79,6 +79,11 @@ export function StandManager(props: Props) {
   const removeStaff = useMutation(
     trpc.stand.removeStaff.mutationOptions(removalOptions),
   );
+  const addSampleMenu = useMutation(
+    trpc.stand.addSampleMenu.mutationOptions({
+      onError: () => toasts.queue({ text: tKey("pages.manage.menu.error") }),
+    }),
+  );
   const removing = removal?.kind === "staff" ? removeStaff : deleteItem;
 
   if (stand.isPending) return <DataTableSkeleton />;
@@ -136,6 +141,8 @@ export function StandManager(props: Props) {
         <MenuTable
           items={data.items}
           onAdd={() => setOpen("new")}
+          onAddSample={() => addSampleMenu.mutate({ standId })}
+          isAddingSample={addSampleMenu.isPending}
           onEdit={(row) => setOpen(row.id)}
           onRemove={(row) =>
             confirm({ kind: "item", itemId: row.id, name: row.name })

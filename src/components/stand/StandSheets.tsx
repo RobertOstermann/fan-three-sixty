@@ -1,14 +1,16 @@
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
-import { useRouter } from "@tanstack/react-router";
 import type { inferRouterOutputs } from "@trpc/server";
 
 import type { FormSheetHandlers } from "@/components/custom/dialog/FormSheet";
 import { Typography } from "@/components/custom/Typography";
+import { FoodImagePicker } from "@/components/stand/FoodImagePicker";
 import { useOnFormDirtyChange } from "@/components/tanstack/form/utilities/useOnFormDirtyChange";
 import { useAppForm } from "@/helper/tanstack/tanstackFormHook";
 import { useTRPC } from "@/helper/trpc";
+import { useRefreshViewer } from "@/helper/useRefreshViewer";
 import { tKey } from "@/i18n/constants";
+import type { FoodImage } from "@/server/stands/foodImages";
 import {
   menuItemSchema,
   staffSchema,
@@ -24,14 +26,14 @@ export function StandDetailsForm(props: FormSheetHandlers & { stand: Stand }) {
   const { stand, onSaved, onDirtyChange } = props;
 
   const trpc = useTRPC();
-  const router = useRouter();
+  const refreshViewer = useRefreshViewer();
   const toasts = useToasts();
   const update = useMutation(
     trpc.stand.update.mutationOptions({
       onSuccess: () => {
         onSaved();
         // The sidebar's "View as" shows stand names
-        void router.invalidate();
+        void refreshViewer();
       },
       onError: () => toasts.queue({ text: tKey("pages.manage.details.error") }),
     }),
@@ -93,6 +95,7 @@ export function MenuItemForm(
 
   const [defaultValues] = useState(() => ({
     name: item?.name ?? "",
+    image: item?.image ?? ("popcorn" as FoodImage),
     // `""` while empty, which the schema rejects as missing
     price: (item ? item.priceCents / 100 : "") as number,
   }));
@@ -125,10 +128,15 @@ export function MenuItemForm(
               label="pages.manage.menu.price"
               prefix="$"
               decimalScale={2}
+              fixedDecimalScale
+              thousandSeparator
               inputProps={{ inputMode: "decimal" }}
               required
             />
           )}
+        </form.AppField>
+        <form.AppField name="image">
+          {(field) => <FoodImagePicker key={field.name} />}
         </form.AppField>
       </form.SheetForm>
     </form.AppForm>

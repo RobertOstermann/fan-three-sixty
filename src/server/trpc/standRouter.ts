@@ -4,6 +4,8 @@ import { z } from "zod";
 import { requireStandAccess } from "@/server/access/stand";
 import { db } from "@/server/prisma/db";
 import { findStand } from "@/server/stands/findStand";
+import type { FoodImage } from "@/server/stands/foodImages";
+import { SAMPLE_MENU } from "@/server/stands/sampleMenu";
 import {
   menuItemSchema,
   staffSchema,
@@ -22,8 +24,9 @@ const ownerProcedure = protectedProcedure
     return next();
   });
 
-const toItem = ({ name, price }: z.infer<typeof menuItemSchema>) => ({
+const toItem = ({ name, price, image }: z.infer<typeof menuItemSchema>) => ({
   name,
+  image,
   priceCents: Math.round(price * 100),
 });
 
@@ -51,6 +54,7 @@ export const standRouter = router({
         id: item.id,
         name: item.name,
         priceCents: item.priceCents,
+        image: item.image as FoodImage,
       })),
       staff: staff.map(({ userId, user }) => ({
         userId,
@@ -91,6 +95,23 @@ export const standRouter = router({
         if (!updated) throw new TRPCError({ code: "NOT_FOUND" });
       }),
     ),
+
+  /** Fills an empty menu with the sample items */
+  addSampleMenu: ownerProcedure.mutation(({ input: { standId } }) =>
+    db.transaction(async (tx) => {
+      // The lock stops two requests from both finding the menu empty
+      await findStand(tx, standId);
+
+      const existing = await tx.orm.public.MenuItem.where({ standId })
+        .where((item) => item.deletedAt.isNull())
+        .first();
+      if (existing) throw new TRPCError({ code: "CONFLICT" });
+
+      for (const item of SAMPLE_MENU) {
+        await tx.orm.public.MenuItem.create({ standId, ...item });
+      }
+    }),
+  ),
 
   /** Archives the item, so past orders stay intact */
   deleteItem: ownerProcedure

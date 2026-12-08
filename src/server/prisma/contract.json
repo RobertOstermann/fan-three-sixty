@@ -84,6 +84,13 @@
                   "kind": "scalar"
                 }
               },
+              "image": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "name": {
                 "nullable": false,
                 "type": {
@@ -146,6 +153,9 @@
                 },
                 "id": {
                   "column": "id"
+                },
+                "image": {
+                  "column": "image"
                 },
                 "name": {
                   "column": "name"
@@ -733,6 +743,15 @@
                   },
                   "nullable": false
                 },
+                "image": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "default": {
+                    "kind": "literal",
+                    "value": "popcorn"
+                  },
+                  "nullable": false
+                },
                 "name": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
@@ -1272,7 +1291,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "438a3ed361b93d3372dc781c0440d56962a7b14a322427acdc65edda1caeb041"
+    "storageHash": "cd68efa564f10ae9941e3e834d78eb72ba2c8e6c61a3fe30bd7f8677bec7be63"
   },
   "requiredCapabilities": [
     "conn.interactiveTransactions",

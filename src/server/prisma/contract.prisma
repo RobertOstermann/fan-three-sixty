@@ -57,6 +57,8 @@ model MenuItem {
   standId    Int
   name       String
   priceCents Int
+  /// A clipart name from `FOOD_IMAGES`
+  image      String      @default("popcorn")
   deletedAt  DateTime?
   stand      Stand       @relation(fields: [standId], references: [id])
   orderItems OrderItem[]

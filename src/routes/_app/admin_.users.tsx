@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { createFileRoute, useRouter } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 
 import type { UserRow } from "@/components/admin/UserRoleSheet";
@@ -13,6 +13,7 @@ import { Button } from "@/components/shadcn/ui/button";
 import { DataTableSkeleton } from "@/components/tanstack/table/DataTableSkeleton";
 import { requirePage } from "@/helper/requireRole";
 import { useTRPC } from "@/helper/trpc";
+import { useRefreshViewer } from "@/helper/useRefreshViewer";
 import { tKey } from "@/i18n/constants";
 import { useToasts } from "@/store/local/toast/useToasts";
 
@@ -31,7 +32,7 @@ export const Route = createFileRoute("/_app/admin_/users")({
 function UsersPage() {
   const { user: userId } = Route.useSearch();
   const navigate = Route.useNavigate();
-  const router = useRouter();
+  const refreshViewer = useRefreshViewer();
   const trpc = useTRPC();
   const toasts = useToasts();
 
@@ -43,7 +44,7 @@ function UsersPage() {
     trpc.users.delete.mutationOptions({
       onSuccess: () => {
         setIsConfirmOpen(false);
-        void router.invalidate();
+        void refreshViewer();
       },
       onError: () => {
         setIsConfirmOpen(false);

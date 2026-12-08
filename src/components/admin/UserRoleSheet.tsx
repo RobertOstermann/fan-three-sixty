@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { useRouter } from "@tanstack/react-router";
 import type { inferRouterOutputs } from "@trpc/server";
 
 import type { FormSheetHandlers } from "@/components/custom/dialog/FormSheet";
@@ -9,6 +8,7 @@ import { Typography } from "@/components/custom/Typography";
 import { useOnFormDirtyChange } from "@/components/tanstack/form/utilities/useOnFormDirtyChange";
 import { useAppForm } from "@/helper/tanstack/tanstackFormHook";
 import { useTRPC } from "@/helper/trpc";
+import { useRefreshViewer } from "@/helper/useRefreshViewer";
 import { tKey } from "@/i18n/constants";
 import type { AppRouter } from "@/server/trpc/router";
 import { STAND_ROLES, userRoleSchema } from "@/server/users/userSchema";
@@ -75,14 +75,14 @@ function UserRoleForm(
   const { user, stands, onSaved, onDirtyChange } = props;
 
   const trpc = useTRPC();
-  const router = useRouter();
+  const refreshViewer = useRefreshViewer();
   const toasts = useToasts();
   const save = useMutation(
     trpc.users.setRole.mutationOptions({
       onSuccess: () => {
         onSaved();
         // This may change the admin's own "View as" options
-        void router.invalidate();
+        void refreshViewer();
       },
       onError: () => toasts.queue({ text: tKey("pages.users.form.error") }),
     }),

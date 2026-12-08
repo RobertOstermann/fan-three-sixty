@@ -1,6 +1,7 @@
-import { Pencil, Plus, Trash2 } from "lucide-react";
+import { ListPlus, Pencil, Plus, Trash2 } from "lucide-react";
 
 import { IconButton } from "@/components/custom/button/IconButton";
+import { FoodImage } from "@/components/custom/FoodImage";
 import { Typography } from "@/components/custom/Typography";
 import { Button } from "@/components/shadcn/ui/button";
 import type { MenuItem, Stand } from "@/components/stand/StandSheets";
@@ -22,13 +23,23 @@ export function MenuTable(props: {
   onAdd: () => void;
   onEdit: (item: MenuItem) => void;
   onRemove: (item: MenuItem) => void;
+  onAddSample: () => void;
+  isAddingSample: boolean;
 }) {
-  const { items, onAdd, onEdit, onRemove } = props;
+  const { items, onAdd, onEdit, onRemove, onAddSample, isAddingSample } = props;
 
   const { t } = useTranslation();
 
   const columns = [
-    itemColumns.accessor("name", { header: t("pages.manage.menu.name") }),
+    itemColumns.accessor("name", {
+      header: t("pages.manage.menu.name"),
+      cell: ({ row }) => (
+        <div className="flex items-center gap-3">
+          <FoodImage image={row.original.image} />
+          <span className="font-medium">{row.original.name}</span>
+        </div>
+      ),
+    }),
     itemColumns.accessor("priceCents", {
       header: t("pages.manage.menu.price"),
       cell: ({ getValue }) =>
@@ -65,10 +76,22 @@ export function MenuTable(props: {
       columns={columns}
       data={items}
       toolbar={
-        <Button onClick={onAdd}>
-          <Plus />
-          <Typography text="pages.manage.menu.add" />
-        </Button>
+        <>
+          {items.length === 0 && (
+            <Button
+              variant="outline"
+              disabled={isAddingSample}
+              onClick={onAddSample}
+            >
+              <ListPlus />
+              <Typography text="pages.manage.menu.add_sample" />
+            </Button>
+          )}
+          <Button onClick={onAdd}>
+            <Plus />
+            <Typography text="pages.manage.menu.add" />
+          </Button>
+        </>
       }
       features={{ download: false, visibility: false }}
     />
