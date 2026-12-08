@@ -2,7 +2,8 @@ export type ImagePath =
   | "/assets/images/profile.png"
   | "/favicon-192x192.png"
   | "/favicon-512x512.png"
-  | "/favicon.ico";
+  | "/favicon.ico"
+  | "/favicon.svg";
 
 export type ImageFile = {
   title: string;
@@ -24,12 +25,17 @@ const ImageFiles: Record<ImagePath, ImageFile> = {
   "/favicon-512x512.png": {
     title: "favicon-512x512.png",
     path: "/favicon-512x512.png",
-    aspectRatio: "512/511",
+    aspectRatio: "512/512",
   },
   "/favicon.ico": {
     title: "favicon.ico",
     path: "/favicon.ico",
     aspectRatio: "256/256",
+  },
+  "/favicon.svg": {
+    title: "favicon.svg",
+    path: "/favicon.svg",
+    aspectRatio: "512/512",
   },
 };
 

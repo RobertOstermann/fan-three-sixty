@@ -29,7 +29,7 @@ const E164_PATTERN = /^\+\d+$/;
 type Props = {
   /**
    * The country picked while the field has no number, until the user picks one.
-   * Follows changes, such as a trial site picked later in the form.
+   * Follows changes, such as a country picked later in the form.
    *
    * @default "US"
    */

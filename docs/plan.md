@@ -5,11 +5,73 @@ This checklist tracks the items left to complete for the take home project.
 See [requirements.md](./requirements.md) for the project overview. The target is
 about two hours, so anything not needed for the demo goes under "Later".
 
+## The app: concession pre-ordering
+
+Fans miss part of the event waiting in concession lines, and stands lose sales
+to people who give up. Ticket holders pre-order from a stand and watch the
+order's status until it is ready to pick up.
+
+| Role     | Applies to | Can do                                                   |
+| -------- | ---------- | -------------------------------------------------------- |
+| Customer | Everyone   | Choose an active stand, order with a ticket, follow it   |
+| Staff    | One stand  | See the stand's orders, move them along                  |
+| Owner    | One stand  | Staff abilities, plus edit the stand, menu, and staff    |
+| Admin    | The app    | Create and delete stands, assign owners, do all of above |
+
+### Decisions
+
+- **New users:** everyone who signs in starts as a customer. Nobody chooses
+  their own role.
+- **Granting roles:** the first admin is set directly in the database. Admins
+  create stands and assign their owners; owners add their staff. People are added
+  by email and must have signed in once.
+- **Where roles live:** `User.isAdmin` is app-wide. Owner and staff are rows in
+  `StandMember`.
+- **One stand each:** a person is owner or staff of at most one stand
+  (`StandMember.userId` is unique), and a stand has one owner. Deleting a stand
+  removes its memberships. Anyone can still order as a customer.
+- **View as:** a dropdown lets people see and act as a lower role, and switch
+  back to their own:
+
+  | Highest role | Can view as                                          |
+  | ------------ | ---------------------------------------------------- |
+  | Admin        | A chosen owner, that stand's staff view, or customer |
+  | Owner        | Staff of their stand, or customer                    |
+  | Staff        | Customer                                             |
+
+  The server enforces it: the browser sends the chosen view with each request,
+  the server checks that the real user may use it, and permissions then follow
+  the viewed role. Orders placed in customer view belong to the real user.
+
+- **Tickets:** there is no ticketing system, so a ticket code is checked against
+  a fixed demo list on the server and saved on the order.
+- **Items:** each item belongs to one stand.
+- **Deleting:** stands and items are archived (`deletedAt`), so past orders stay
+  intact. A stand with unfinished orders cannot be deleted.
+- **Active stands:** customers only see stands that are active and not deleted.
+- **Order lines:** the item name and price are copied onto the order, and the
+  server calculates the total. Money is stored in cents.
+- **Order status:** `pending` → `in_progress` → `completed`, forward only.
+- **Order visibility:** staff and owners see only their own stands' orders.
+- **Updates:** the staff queue and customer status poll every 5 seconds.
+- **Payment:** none; customers pay at pickup.
+
+### Data model
+
+| Model         | Fields                                                         |
+| ------------- | -------------------------------------------------------------- |
+| `User`        | id (from Neon Auth), email, name, isAdmin                      |
+| `StandMember` | standId, userId, role (`owner` or `staff`)                     |
+| `Stand`       | id, name, location, isActive, deletedAt                        |
+| `MenuItem`    | id, standId, name, priceCents, deletedAt                       |
+| `Order`       | id, standId, userId, ticketCode, status, totalCents, createdAt |
+| `OrderItem`   | id, orderId, menuItemId, name, priceCents, quantity            |
+
 ## Done: skeleton
 
 TanStack Start, tRPC with TanStack Query, Prisma 8 (release candidate), the Neon
 Auth proxy with `protectedProcedure`, a sign-in page, bundled English
-translations.
+and translations.
 
 ## 1. Check the skeleton
 
@@ -18,28 +80,56 @@ translations.
       reload, and sign out
 - [ ] Resolve the `npm run audit` findings
 
-## 2. Choose the app
+## 2. Foundation
 
-- [ ] Pick the problem. Suggested: **help desk requests**.
+- [x] Replace the placeholder `Item` model with the models above
+- [x] `npm run db:emit`, `npm run db:plan`, `npm run db:migrate`
+- [x] Create the `User` row on first sign-in
+- [x] `adminProcedure`, plus stand-level checks for staff and owners
+- [x] Server resolves the real user and the viewed role on each request
+- [x] Role-aware navigation and route guards
+- [x] "View as" dropdown, clearing cached queries on each switch
+- [ ] Set the first admin: `npm run db:role -- <email> admin`
+- [ ] Check the header, "View as", and work-in-progress pages while signed in
 
-## 3. Build the feature
+## 3. Admin and owner
 
-- [ ] Replace the placeholder `Item` model in `contract.prisma`
-- [ ] `npm run db:emit`, `npm run db:plan`, `npm run db:migrate` (no tables have
-      been created yet)
-- [ ] tRPC router with Zod inputs
-- [ ] List with `DataTable`, create and edit with `SheetForm`
-- [ ] Loading, empty, and error states
+- [ ] Stands router: list, create, edit, activate, delete
+- [ ] Admin: stands page with `DataTable` and `SheetForm`, including the owner
+- [ ] Owner: edit their stand and activate it
+- [ ] Owner: add, edit, and remove menu items
+- [ ] Owner: add and remove staff by email
 
-## 4. Deploy and finish
+## 4. Staff
 
+- [ ] Orders router: list by stand and status, advance status
+- [ ] Order queue for the user's stands, with polling
+- [ ] Seed a few orders to build against, since customers come next
+
+## 5. Customer
+
+- [ ] List active stands, then a stand's menu
+- [ ] Cart with quantities, ticket code, and place order
+- [ ] Server checks the ticket, the stand, and the items, and sets the prices
+- [ ] Order status page with polling, limited to the customer's own orders
+
+## 6. Deploy and finish
+
+- [ ] Loading, empty, and error states on every page
+- [x] Update the logos and favicon
 - [ ] Deploy to Vercel and set the `.env.example` variables
 - [ ] Add the production URL as a trusted domain
+- [ ] Demo accounts for each role, with a stand and menu already set up
 - [ ] README: live URL, the problem, tradeoffs, and improvements
 
 ## Later
 
 - Tests
 - Additional languages
-- Roles and permissions
+- Real ticket verification
+- Payments
+- Owning or working at more than one stand
+- Email invitations for people who have not signed in yet
+- Pickup times, notifications, and push updates instead of polling
+- Inventory and sold-out items
 - Server-side pagination and filtering

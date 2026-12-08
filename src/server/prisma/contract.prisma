@@ -1,8 +1,93 @@
 // use prisma-8
 
-// Placeholder so the client can be generated. Replace with the app's models.
-model Item {
-  id        Int      @id @default(autoincrement())
+enum StandRole {
+  @@type("pg/text@1")
+  owner = "owner"
+  staff = "staff"
+}
+
+enum OrderStatus {
+  @@type("pg/text@1")
+  pending    = "pending"
+  inProgress = "in_progress"
+  completed  = "completed"
+}
+
+/// A person who has signed in. The id comes from Neon Auth.
+model User {
+  id         String       @id
+  email      String
+  name       String
+  isAdmin    Boolean      @default(false)
+  createdAt  DateTime     @default(now())
+  membership StandMember?
+  orders     Order[]
+
+  @@index([email])
+}
+
+model Stand {
+  id        Int           @id @default(autoincrement())
   name      String
-  createdAt DateTime @default(now())
+  location  String
+  isActive  Boolean       @default(false)
+  deletedAt DateTime?
+  createdAt DateTime      @default(now())
+  members   StandMember[]
+  menuItems MenuItem[]
+  orders    Order[]
+}
+
+/// A person's role at a stand. `userId` is the key: one stand per person.
+model StandMember {
+  userId  String    @id
+  standId Int
+  role    StandRole
+  user    User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  stand   Stand     @relation(fields: [standId], references: [id], onDelete: Cascade)
+
+  @@index([standId])
+  // One owner per stand
+  @@index([standId], unique: true, where: sql`role = 'owner'`, name: "stand_member_one_owner")
+}
+
+model MenuItem {
+  id         Int         @id @default(autoincrement())
+  standId    Int
+  name       String
+  priceCents Int
+  deletedAt  DateTime?
+  stand      Stand       @relation(fields: [standId], references: [id])
+  orderItems OrderItem[]
+
+  @@index([standId])
+}
+
+model Order {
+  id         Int         @id @default(autoincrement())
+  standId    Int
+  userId     String
+  ticketCode String
+  status     OrderStatus @default(pending)
+  totalCents Int
+  createdAt  DateTime    @default(now())
+  stand      Stand       @relation(fields: [standId], references: [id])
+  user       User        @relation(fields: [userId], references: [id])
+  items      OrderItem[]
+
+  @@index([standId, status])
+  @@index([userId])
+}
+
+model OrderItem {
+  id         Int      @id @default(autoincrement())
+  orderId    Int
+  menuItemId Int
+  name       String
+  priceCents Int
+  quantity   Int
+  order      Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  menuItem   MenuItem @relation(fields: [menuItemId], references: [id])
+
+  @@index([orderId])
 }

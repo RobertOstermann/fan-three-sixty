@@ -32,40 +32,64 @@ code {
 
 /* Custom Animations */
 @theme {
-  --font-sans: "Inclusive Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
 }
 
 /* #region Palette */
 /*
- * Light color palette.
+ * Brand and status colors.
  */
 @theme static {
   --color-white: #fff;
 
-  --color-orchid-50: #f8f1fa;
-  --color-orchid-100: #f1e3f4;
-  --color-orchid-200: #e9d3ee;
-  --color-orchid-300: #e0c2e7;
-  --color-orchid-400: #c58bd2;
-  --color-orchid-brand: #c58bd2;
-  --color-orchid-500: #ac61bd;
-  --color-orchid-600: #844b92;
-  --color-orchid-700: #5f3568;
-  --color-orchid-800: #351e3b;
-  --color-orchid-900: #231427;
-  --color-orchid-950: #160c18;
+  /* The logo: navy, popcorn yellow (300) and bucket red (500) */
+  --color-navy-50: #f0f3fa;
+  --color-navy-100: #dfe5f3;
+  --color-navy-200: #c3cde6;
+  --color-navy-300: #9aabd2;
+  --color-navy-400: #6b81b3;
+  --color-navy-500: #4a6094;
+  --color-navy-600: #364a77;
+  --color-navy-700: #28385d;
+  --color-navy-800: #1d2b4d;
+  --color-navy-900: #14213d;
+  --color-navy-950: #0b1224;
 
-  --color-warm-50: #f5f3f5;
-  --color-warm-100: #eae6ea;
-  --color-warm-200: #dcd9dc;
-  --color-warm-300: #cecace;
-  --color-warm-400: #a39ea3;
-  --color-warm-500: #837c83;
-  --color-warm-600: #675f66;
-  --color-warm-700: #4c424b;
-  --color-warm-800: #2b252a;
-  --color-warm-900: #1c181c;
-  --color-warm-950: #110f11;
+  --color-popcorn-50: #fff9e8;
+  --color-popcorn-100: #fff0c7;
+  --color-popcorn-200: #ffe49a;
+  --color-popcorn-300: #ffd166;
+  --color-popcorn-400: #f5bb34;
+  --color-popcorn-500: #dc9d12;
+  --color-popcorn-600: #b4790b;
+  --color-popcorn-700: #8a590d;
+  --color-popcorn-800: #724910;
+  --color-popcorn-900: #603d12;
+  --color-popcorn-950: #381f06;
+
+  --color-cherry-50: #fff1f2;
+  --color-cherry-100: #ffe0e2;
+  --color-cherry-200: #ffc6ca;
+  --color-cherry-300: #ff9da4;
+  --color-cherry-400: #f66670;
+  --color-cherry-500: #e63946;
+  --color-cherry-600: #cf1f30;
+  --color-cherry-700: #ae1626;
+  --color-cherry-800: #901723;
+  --color-cherry-900: #781a24;
+  --color-cherry-950: #42080e;
+
+  --color-neutral-50: #f6f7f9;
+  --color-neutral-100: #eceef2;
+  --color-neutral-200: #dbdfe7;
+  --color-neutral-300: #c6ccd8;
+  --color-neutral-400: #98a0b2;
+  --color-neutral-500: #737c91;
+  --color-neutral-600: #596277;
+  --color-neutral-700: #424a5e;
+  --color-neutral-800: #262d3f;
+  --color-neutral-900: #181e2d;
+  --color-neutral-950: #0d111c;
 
   --color-error-50: #fcf1f3;
   --color-error-100: #f8e2e6;
@@ -103,19 +127,6 @@ code {
   --color-warning-900: #211902;
   --color-warning-950: #140f01;
 
-  --color-violet-50: #f3f3f9;
-  --color-violet-100: #e7e6f3;
-  --color-violet-200: #d9d8ec;
-  --color-violet-300: #cbc9e5;
-  --color-violet-400: #9e9acf;
-  --color-violet-brand: #9e9acf;
-  --color-violet-500: #7c76be;
-  --color-violet-600: #5c56ae;
-  --color-violet-700: #3d359f;
-  --color-violet-800: #211c60;
-  --color-violet-900: #161340;
-  --color-violet-950: #0e0c28;
-
   --color-aster-50: #ecf5f8;
   --color-aster-100: #d7ebf0;
   --color-aster-200: #c0dfe8;
@@ -127,62 +138,49 @@ code {
   --color-aster-800: #052b35;
   --color-aster-900: #031d24;
   --color-aster-950: #021216;
-
-  --color-rose-50: #fff0f0;
-  --color-rose-100: #ffe0e0;
-  --color-rose-200: #ffcece;
-  --color-rose-300: #ffbab9;
-  --color-rose-400: #f37d7b;
-  --color-rose-brand: #f37d7b;
-  --color-rose-500: #c06361;
-  --color-rose-600: #944c4b;
-  --color-rose-700: #6a3636;
-  --color-rose-800: #3c1f1e;
-  --color-rose-900: #271414;
-  --color-rose-950: #180c0c;
 }
 
 /* #endregion */
 
 /* #region shadcn */
 /*
- * Dark color palette.
+ * Light color palette.
  */
 :root,
 [data-palette="dark"] {
   --radius: 0.65rem;
   --background: var(--color-white);
-  --foreground: var(--color-warm-700);
+  --foreground: var(--color-neutral-700);
   --card: var(--color-white);
-  --card-foreground: var(--color-warm-700);
+  --card-foreground: var(--color-neutral-700);
   --popover: var(--color-white);
-  --popover-foreground: var(--color-warm-700);
-  --primary: var(--color-orchid-700);
-  --primary-foreground: var(--color-orchid-50);
-  --secondary: var(--color-warm-100);
-  --secondary-foreground: var(--color-warm-700);
-  --muted: var(--color-warm-50);
-  --muted-foreground: var(--color-warm-600);
-  --accent: var(--color-orchid-50);
-  --accent-foreground: var(--color-orchid-700);
+  --popover-foreground: var(--color-neutral-700);
+  --primary: var(--color-navy-900);
+  --primary-foreground: var(--color-white);
+  --secondary: var(--color-neutral-100);
+  --secondary-foreground: var(--color-neutral-700);
+  --muted: var(--color-neutral-50);
+  --muted-foreground: var(--color-neutral-600);
+  --accent: var(--color-navy-100);
+  --accent-foreground: var(--color-navy-900);
   --destructive: var(--color-error-600);
-  --border: var(--color-warm-200);
-  --input: var(--color-warm-400);
+  --border: var(--color-neutral-200);
+  --input: var(--color-neutral-400);
   --input-background: color-mix(in oklab, var(--input) 15%, transparent);
-  --ring: var(--color-orchid-400);
-  --chart-1: var(--color-orchid-500);
-  --chart-2: var(--color-aster-500);
-  --chart-3: var(--color-violet-500);
-  --chart-4: var(--color-rose-400);
-  --chart-5: var(--color-warning-400);
-  --sidebar: var(--color-warm-100);
-  --sidebar-foreground: var(--color-warm-700);
-  --sidebar-primary: var(--color-orchid-700);
-  --sidebar-primary-foreground: var(--color-orchid-50);
+  --ring: var(--color-navy-400);
+  --chart-1: var(--color-navy-600);
+  --chart-2: var(--color-cherry-500);
+  --chart-3: var(--color-aster-500);
+  --chart-4: var(--color-success-400);
+  --chart-5: var(--color-popcorn-500);
+  --sidebar: var(--color-neutral-100);
+  --sidebar-foreground: var(--color-neutral-700);
+  --sidebar-primary: var(--color-navy-900);
+  --sidebar-primary-foreground: var(--color-white);
   --sidebar-accent: var(--accent);
   --sidebar-accent-foreground: var(--accent-foreground);
-  --sidebar-border: var(--color-warm-300);
-  --sidebar-ring: var(--color-orchid-400);
+  --sidebar-border: var(--color-neutral-300);
+  --sidebar-ring: var(--color-navy-400);
 
   /* Custom colors */
   --success: var(--color-success-500);
@@ -190,43 +188,40 @@ code {
   color-scheme: light;
 }
 
-/*
- * Dark color palette.
- */
 .dark,
 .dark [data-palette="dark"] {
-  --background: var(--color-warm-950);
-  --foreground: var(--color-warm-50);
-  --card: var(--color-warm-900);
-  --card-foreground: var(--color-warm-50);
-  --popover: var(--color-warm-900);
-  --popover-foreground: var(--color-warm-50);
-  --primary: var(--color-orchid-400);
-  --primary-foreground: var(--color-orchid-950);
-  --secondary: var(--color-warm-800);
-  --secondary-foreground: var(--color-warm-50);
-  --muted: var(--color-warm-800);
-  --muted-foreground: var(--color-warm-300);
-  --accent: var(--color-orchid-800);
-  --accent-foreground: var(--color-orchid-50);
+  --background: var(--color-neutral-950);
+  --foreground: var(--color-neutral-50);
+  --card: var(--color-neutral-900);
+  --card-foreground: var(--color-neutral-50);
+  --popover: var(--color-neutral-900);
+  --popover-foreground: var(--color-neutral-50);
+  --primary: var(--color-popcorn-300);
+  --primary-foreground: var(--color-navy-900);
+  --secondary: var(--color-neutral-800);
+  --secondary-foreground: var(--color-neutral-50);
+  --muted: var(--color-neutral-800);
+  --muted-foreground: var(--color-neutral-300);
+  --accent: var(--color-navy-800);
+  --accent-foreground: var(--color-popcorn-100);
   --destructive: var(--color-error-400);
   --border: oklch(1 0 0 / 15%);
   --input: oklch(1 0 0 / 25%);
   --input-background: color-mix(in oklab, var(--input) 50%, transparent);
-  --ring: var(--color-orchid-400);
-  --chart-1: var(--color-orchid-400);
-  --chart-2: var(--color-aster-400);
-  --chart-3: var(--color-violet-400);
-  --chart-4: var(--color-rose-400);
-  --chart-5: var(--color-warning-400);
-  --sidebar: var(--color-warm-900);
-  --sidebar-foreground: var(--color-warm-50);
-  --sidebar-primary: var(--color-orchid-400);
-  --sidebar-primary-foreground: var(--color-orchid-950);
-  --sidebar-accent: var(--color-orchid-700);
+  --ring: var(--color-popcorn-300);
+  --chart-1: var(--color-navy-400);
+  --chart-2: var(--color-cherry-400);
+  --chart-3: var(--color-aster-400);
+  --chart-4: var(--color-success-400);
+  --chart-5: var(--color-popcorn-300);
+  --sidebar: var(--color-neutral-900);
+  --sidebar-foreground: var(--color-neutral-50);
+  --sidebar-primary: var(--color-popcorn-300);
+  --sidebar-primary-foreground: var(--color-navy-900);
+  --sidebar-accent: var(--color-navy-700);
   --sidebar-accent-foreground: var(--color-white);
   --sidebar-border: oklch(1 0 0 / 15%);
-  --sidebar-ring: var(--color-orchid-400);
+  --sidebar-ring: var(--color-popcorn-300);
 
   /* Custom colors */
   --success: var(--color-success-400);

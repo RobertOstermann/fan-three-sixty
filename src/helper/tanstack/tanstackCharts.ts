@@ -12,10 +12,9 @@ import {
 
 import { isRecord } from "@/types/utilities";
 /**
- * The categorical colors, in order. This order (orchid, warning, aster, rose,
- * violet) passed the adjacent-pair color-vision checks in light and dark mode,
- * so it differs from the `--chart-*` token order. Five series at most: fold
- * extras into "Other" or split the chart rather than repeating a color.
+ * The categorical colors, in order. They have not been checked for color-vision
+ * differences since the brand colors changed. Five series at most: fold extras
+ * into "Other" or split the chart rather than repeating a color.
  */
 const SITE_PALETTE = [
   "var(--chart-1)",

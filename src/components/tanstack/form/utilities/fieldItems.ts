@@ -52,8 +52,8 @@ export function getLabeledFieldItems<T>(
 }
 
 /**
- * Builds field items from data, sorted by label, such as clients or trials for
- * a select.
+ * Builds field items from data, sorted by label, such as stands or items for a
+ * select.
  *
  * @example
  *   toSortedItems(clients, (client) => client.name);

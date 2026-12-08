@@ -9,11 +9,6 @@ import type { TranslationKey } from "@/i18n/constants";
  * users' saved bindings, so renaming one drops its customizations.
  */
 export const appHotkeys = defineAppHotkeys({
-  openSearch: {
-    hotkey: "Shift+Meta+P",
-    meta: { label: "components.keyboard_shortcuts.open_search" },
-    options: { requireReset: true },
-  },
   toggleSidebar: {
     hotkey: "Meta+B",
     meta: { label: "components.keyboard_shortcuts.toggle_sidebar" },

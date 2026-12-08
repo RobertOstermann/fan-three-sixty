@@ -1,63 +1,84 @@
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
+import { BellRing, ShoppingBag, Store } from "lucide-react";
 
-import { ApiCall } from "@/components/custom/ApiCall";
 import { LegalLinks } from "@/components/custom/LegalLinks";
 import { ThemeController } from "@/components/custom/ThemeController";
+import { Logo } from "@/components/images/Logo";
 import { Button } from "@/components/shadcn/ui/button";
-import { authClient } from "@/helper/auth";
-import { useTRPC } from "@/helper/trpc";
+import { Card, CardContent } from "@/components/shadcn/ui/card";
+import { ROLE_PAGES } from "@/helper/view";
 import { useTranslation } from "@/i18n/hooks";
 
-export const Route = createFileRoute("/")({ component: HomePage });
+export const Route = createFileRoute("/")({
+  // Signed-in people go straight to their role's first page
+  beforeLoad: async ({ context }) => {
+    const viewer = await context.queryClient.query(
+      context.trpc.me.queryOptions(undefined, { staleTime: 0 }),
+    );
+    if (viewer) throw redirect({ to: ROLE_PAGES[viewer.view.role][0] });
+  },
+  component: HomePage,
+});
+
+const STEPS = [
+  { key: "choose", Icon: Store },
+  { key: "order", Icon: ShoppingBag },
+  { key: "pick_up", Icon: BellRing },
+] as const;
 
 function HomePage() {
   const { t } = useTranslation();
-  const trpc = useTRPC();
-  const queryClient = useQueryClient();
-  // Disabled, so each one only runs when its button is clicked
-  const health = useQuery(
-    trpc.health.queryOptions(undefined, { enabled: false }),
-  );
-  const greeting = useQuery(
-    trpc.greeting.queryOptions({ name: "FanThreeSixty" }, { enabled: false }),
-  );
-  const me = useQuery(
-    trpc.me.queryOptions(undefined, { enabled: false, gcTime: 0 }),
-  );
-  const session = authClient.useSession();
 
   return (
-    <main className="mx-auto flex max-w-md flex-col items-start gap-4 p-8">
-      <h1 className="text-2xl font-semibold">{t("pages.home.title")}</h1>
-      <p>{t("pages.home.description")}</p>
+    <div className="flex min-h-svh flex-col bg-linear-to-b from-navy-100 via-transparent to-transparent dark:from-popcorn-300/20">
+      <header className="flex items-center justify-between gap-2 px-4 py-3 sm:px-8">
+        <div className="flex items-center gap-2 font-semibold">
+          <Logo className="size-8" />
+          {t("pages.home.title")}
+        </div>
+        <ThemeController variant="button" />
+      </header>
 
-      {session.data ? (
-        <>
-          <p>
-            {t("pages.home.signed_in_as", { email: session.data.user.email })}
+      <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center gap-12 px-4 py-12 text-center">
+        <div className="flex flex-col items-center gap-6">
+          <Logo className="size-24 drop-shadow-xl" />
+          <h1 className="text-4xl font-bold tracking-tight text-balance sm:text-6xl">
+            {t("pages.home.headline")}
+          </h1>
+          <p className="max-w-xl text-lg text-balance text-muted-foreground">
+            {t("pages.home.description")}
           </p>
           <Button
-            onClick={async () => {
-              await authClient.signOut();
-              queryClient.removeQueries(trpc.me.queryFilter());
-            }}
+            size="lg"
+            nativeButton={false}
+            render={<Link to="/sign-in" />}
           >
-            {t("pages.home.sign_out")}
+            {t("pages.home.cta")}
           </Button>
-        </>
-      ) : (
-        <Button nativeButton={false} render={<Link to="/sign-in" />}>
-          {t("pages.sign_in.title")}
-        </Button>
-      )}
+        </div>
 
-      <ApiCall name="health" query={health} />
-      <ApiCall name="greeting" query={greeting} />
-      <ApiCall name="me" query={me} />
+        <ol className="grid w-full gap-4 sm:grid-cols-3">
+          {STEPS.map(({ key, Icon }) => (
+            <li key={key}>
+              <Card className="h-full">
+                <CardContent className="flex flex-col items-center gap-2">
+                  <Icon aria-hidden className="size-8 text-cherry-500" />
+                  <h2 className="font-semibold">
+                    {t(`pages.home.steps.${key}.title`)}
+                  </h2>
+                  <p className="text-sm text-muted-foreground">
+                    {t(`pages.home.steps.${key}.description`)}
+                  </p>
+                </CardContent>
+              </Card>
+            </li>
+          ))}
+        </ol>
+      </main>
 
-      <ThemeController variant="button" />
-      <LegalLinks />
-    </main>
+      <footer className="flex justify-center px-4 py-6">
+        <LegalLinks />
+      </footer>
+    </div>
   );
 }

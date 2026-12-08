@@ -17,6 +17,7 @@
     "db:emit": "prisma contract emit",
     "db:migrate": "prisma db migrate",
     "db:plan": "prisma migration plan",
+    "db:role": "tsx scripts/set-role.ts",
     "fix": "eslint --fix",
     "preinstall": "npx only-allow npm && node scripts/node-version-checks.ts",
     "postinstall": "prisma contract emit",

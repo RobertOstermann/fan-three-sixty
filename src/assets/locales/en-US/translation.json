@@ -32,10 +32,34 @@
       }
     },
     "keyboard_shortcuts": {
-      "open_search": "Search pages and actions",
-      "show_shortcuts": "Show keyboard shortcuts",
+      "title": "Keyboard Shortcuts",
+      "description": "Use these shortcuts anywhere in the app. You can also add your own shortcut to any page or action.",
+      "hint": "To change a shortcut, select its keys and press the new combination. Press Esc to cancel, or Backspace to reset or remove it.",
       "toggle_sidebar": "Open or close the sidebar",
-      "toggle_theme": "Switch between light and dark mode"
+      "toggle_theme": "Switch between light and dark mode",
+      "show_shortcuts": "Show keyboard shortcuts",
+      "change": "Change the shortcut for {{action}}",
+      "recording": "Press keys…",
+      "reset": "Reset to default",
+      "reset_all": "Reset All",
+      "errors": {
+        "in_use": "“{{action}}” already uses these keys.",
+        "reserved": "Your browser keeps these keys for itself. Try another combination."
+      },
+      "general": "General",
+      "not_set": "Not set",
+      "remove": "Remove shortcut",
+      "reset_all_confirm": {
+        "title": "Reset all shortcuts?",
+        "description": "This restores the default shortcuts and removes the shortcuts you added to pages and actions."
+      },
+      "copy_from": {
+        "button": "Copy From",
+        "title": "Copy shortcuts?",
+        "description": "This replaces your shortcuts with the ones {{email}} set on this browser, for everything your current role can use. Shortcuts you set for other roles' actions are kept unless they now use the same keys.",
+        "confirm": "Copy Shortcuts"
+      },
+      "action": "Another action"
     },
     "logo": {
       "alt": "FanThreeSixty logo"
@@ -79,6 +103,33 @@
     "legal_links": {
       "privacy": "Privacy Policy",
       "terms": "Terms of Service"
+    },
+    "nav": {
+      "admin": "Stands",
+      "manage": "My stand",
+      "order": "Order",
+      "queue": "Order queue",
+      "sign_out": "Sign out",
+      "menu": "Menu",
+      "tools": "Tools"
+    },
+    "view_as": {
+      "title": "View as",
+      "no_owners": "No stand owners yet",
+      "roles": {
+        "admin": "Admin",
+        "owner": "Owner",
+        "staff": "Staff",
+        "customer": "Customer"
+      }
+    },
+    "work_in_progress": {
+      "badge": "Work in progress"
+    },
+    "shortcut_actions": {
+      "pages": "Pages",
+      "actions": "Actions",
+      "view_as": "View as {{role}}"
     }
   },
   "form": {
@@ -96,11 +147,24 @@
   },
   "pages": {
     "home": {
-      "sign_out": "Sign out",
-      "signed_in_as": "Signed in as {{email}}",
       "title": "FanThreeSixty",
-      "call": "Call {{name}}",
-      "description": "A demonstration app for tracking everyday work in an organization."
+      "headline": "Skip the line. Catch the game.",
+      "description": "Pre-order your concessions and pick them up when they're ready, so you miss less of the action.",
+      "cta": "Sign in to order",
+      "steps": {
+        "choose": {
+          "title": "Choose a stand",
+          "description": "Browse the concession stands that are open."
+        },
+        "order": {
+          "title": "Order with your ticket",
+          "description": "Pick your items and pay when you collect."
+        },
+        "pick_up": {
+          "title": "Pick it up",
+          "description": "Follow your order and head over when it's done."
+        }
+      }
     },
     "sign_in": {
       "email": "Email",
@@ -111,7 +175,8 @@
       "password": "Password",
       "sign_up": "Create account",
       "social_error": "Google sign-in did not complete. Please try again.",
-      "title": "Sign in"
+      "title": "Sign in",
+      "subtitle": "Order ahead and skip the concession line."
     },
     "privacy": {
       "title": "Privacy Policy",
@@ -130,7 +195,7 @@
       },
       "cookies": {
         "heading": "Cookies and local storage",
-        "body": "The app uses cookies to keep you signed in and stores your theme choice in your browser. It uses no advertising or tracking cookies."
+        "body": "The app uses cookies to keep you signed in and to remember which role you are viewing. Your theme, sidebar and keyboard shortcuts are stored in your browser. It uses no advertising or tracking cookies."
       },
       "deletion": {
         "heading": "Retention and deletion",
@@ -164,6 +229,22 @@
     "legal": {
       "home": "Back to home",
       "updated": "Last updated December 8, 2026"
+    },
+    "admin": {
+      "title": "Stand management",
+      "description": "Soon you can create and delete concession stands and choose their owners."
+    },
+    "manage": {
+      "title": "Your stand",
+      "description": "Soon you can edit your stand, its menu and your staff."
+    },
+    "queue": {
+      "title": "Order queue",
+      "description": "Soon incoming orders will appear here, ready to start and complete."
+    },
+    "order": {
+      "title": "Order ahead",
+      "description": "Soon you can pick a stand, order with your ticket and follow your order."
     }
   },
   "text": {

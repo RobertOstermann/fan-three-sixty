@@ -102,7 +102,7 @@ type Props = {
 
 /**
  * Values the form shows but doesn't submit, such as the contract's currency or
- * the chosen travel request's participant, in a shaded box.
+ * the chosen record, in a shaded box.
  */
 export function ReadOnlyDetails(props: Props) {
   const { details } = props;

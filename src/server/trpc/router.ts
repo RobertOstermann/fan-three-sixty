@@ -1,16 +1,11 @@
-import { z } from "zod";
-
-import { protectedProcedure, publicProcedure, router } from "./trpc";
+import { getViewer } from "@/server/access/viewer";
+import { publicProcedure, router } from "./trpc";
 
 export const appRouter = router({
-  health: publicProcedure.query(() => ({ ok: true, time: new Date() })),
-  greeting: publicProcedure
-    .input(z.object({ name: z.string().min(1).max(50) }))
-    .query(({ input }) => ({ message: `Hello, ${input.name}!` })),
-  me: protectedProcedure.query(({ ctx }) => ({
-    email: ctx.user.email,
-    name: ctx.user.name,
-  })),
+  /** The signed-in person and their view, or `null` */
+  me: publicProcedure.query(({ ctx }) =>
+    getViewer(ctx.request, ctx.responseHeaders),
+  ),
 });
 
 export type AppRouter = typeof appRouter;

@@ -5,10 +5,14 @@ import type { PersistOptions } from "zustand/middleware";
 import { persist } from "zustand/middleware";
 import { immer } from "zustand/middleware/immer";
 
+import type { ShortcutsState } from "@/store/persist/shortcutsStore";
+import { shortcutsStore } from "@/store/persist/shortcutsStore";
+import type { SidebarState } from "@/store/persist/sidebarStore";
+import { sidebarStore } from "@/store/persist/sidebarStore";
 import type { ThemeState } from "@/store/persist/themeStore";
 import { themeStore } from "@/store/persist/themeStore";
 
-export type PersistStoreState = ThemeState;
+export type PersistStoreState = ThemeState & SidebarState & ShortcutsState;
 
 export type PersistStoreStateCreate<T> = StateCreator<
   PersistStoreState,
@@ -35,6 +39,8 @@ export const usePersistStore = create<PersistStoreState>()(
   persist(
     immer((...props) => ({
       ...themeStore(...props),
+      ...sidebarStore(...props),
+      ...shortcutsStore(...props),
     })),
     options,
   ),

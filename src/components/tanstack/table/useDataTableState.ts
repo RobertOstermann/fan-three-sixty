@@ -28,7 +28,7 @@ type ManualOptions = {
   rowCount: number;
   /**
    * Shown after the count instead of "Rows", for a server that counts something
-   * else, e.g. participants with a row per enrollment
+   * else, e.g. customers with a row per order
    */
   rowCountLabel?: TranslationKey;
 };
