@@ -1,4 +1,4 @@
-import { ChevronsUpDown, Eye, LogOut } from "lucide-react";
+import { ChevronsUpDown, Eye, LogOut, UserPlus, UserRound } from "lucide-react";
 
 import { Avatar, AvatarFallback } from "@/components/shadcn/ui/avatar";
 import {
@@ -22,6 +22,7 @@ import {
   useSidebar,
 } from "@/components/shadcn/ui/sidebar";
 import { authClient } from "@/helper/auth";
+import { useAccounts } from "@/helper/useAccounts";
 import { switchView } from "@/helper/view";
 import { useTranslation } from "@/i18n/hooks";
 import type { Viewer } from "@/routes/_app";
@@ -35,6 +36,8 @@ export function SidebarUserMenu({ viewer }: { viewer: Viewer }) {
   const { t } = useTranslation();
   const { isMobile } = useSidebar();
   const { user, view, options } = viewer;
+  const { accounts, switchTo, add } = useAccounts();
+  const others = accounts.filter((account) => account.id !== user.id);
 
   const label = (option: Viewer["options"][number]) => {
     const role = t(`components.view_as.roles.${option.role}`);
@@ -129,6 +132,27 @@ export function SidebarUserMenu({ viewer }: { viewer: Viewer }) {
                 <DropdownMenuSeparator />
               </>
             )}
+            {others.length > 0 && (
+              <DropdownMenuGroup>
+                <DropdownMenuLabel>
+                  {t("components.accounts.switch")}
+                </DropdownMenuLabel>
+                {others.map((account) => (
+                  <DropdownMenuItem
+                    key={account.id}
+                    onClick={() => switchTo(account.id)}
+                  >
+                    <UserRound />
+                    <span className="truncate">{account.email}</span>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuGroup>
+            )}
+            <DropdownMenuItem onClick={add}>
+              <UserPlus />
+              {t("components.accounts.add")}
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
             <DropdownMenuItem
               onClick={async () => {
                 await authClient.signOut();

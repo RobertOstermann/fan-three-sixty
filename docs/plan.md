@@ -110,6 +110,10 @@ and translations.
 - [x] Admin: change a user's admin access and stand role
 - [x] Admin: delete a user, who then can no longer use the app
 
+## Also: switching accounts
+
+- [x] Stay signed in as several accounts and switch between them
+
 ## 4. Staff
 
 - [ ] Orders router: list by stand and status, advance status

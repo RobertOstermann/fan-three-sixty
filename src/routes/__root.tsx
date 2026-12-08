@@ -9,6 +9,7 @@ import type { TRPCOptionsProxy } from "@trpc/tanstack-react-query";
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 
+import { NotFound } from "@/components/custom/NotFound";
 import { ToastQueue } from "@/components/custom/toast/ToastQueue";
 import { ShortcutsProvider } from "@/components/providers/ShortcutsProvider";
 import { TextDirectionProvider } from "@/components/providers/TextDirectionProvider";
@@ -39,6 +40,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
     ],
   }),
   component: RootComponent,
+  notFoundComponent: () => <NotFound fullScreen />,
 });
 
 function RootComponent() {

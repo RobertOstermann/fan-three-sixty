@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, UserRound } from "lucide-react";
 import { z } from "zod";
 
 import { LegalLinks } from "@/components/custom/LegalLinks";
@@ -11,6 +11,7 @@ import { Card, CardContent } from "@/components/shadcn/ui/card";
 import { Divider } from "@/components/shadcn/ui/custom/divider";
 import { authClient } from "@/helper/auth";
 import { useAppForm } from "@/helper/tanstack/tanstackFormHook";
+import { useAccounts } from "@/helper/useAccounts";
 import { useTranslation } from "@/i18n/hooks";
 
 const schema = z.object({
@@ -30,6 +31,7 @@ export function AuthPage({ mode, error: reason }: Props) {
   const navigate = useNavigate();
   const isSignUp = mode === "sign_up";
   const [error, setError] = useState<string>();
+  const { accounts, switchTo } = useAccounts();
 
   const signInWithGoogle = async () => {
     setError(undefined);
@@ -97,6 +99,28 @@ export function AuthPage({ mode, error: reason }: Props) {
                     : "pages.sign_in.social_error",
                 )}
               </p>
+            )}
+
+            {!isSignUp && accounts.length > 0 && (
+              <>
+                <div className="flex flex-col gap-2">
+                  {accounts.map((account) => (
+                    <Button
+                      key={account.id}
+                      variant="outline"
+                      onClick={() => switchTo(account.id)}
+                    >
+                      <UserRound aria-hidden />
+                      <span className="truncate">
+                        {t("components.accounts.continue_as", {
+                          email: account.email,
+                        })}
+                      </span>
+                    </Button>
+                  ))}
+                </div>
+                <Divider label="pages.sign_in.or" />
+              </>
             )}
 
             <form.AppForm>

@@ -6,6 +6,7 @@ import { createRouter } from "@tanstack/react-router";
 import { setupRouterSsrQueryIntegration } from "@tanstack/react-router-ssr-query";
 import { createTRPCOptionsProxy } from "@trpc/tanstack-react-query";
 
+import { NotFound } from "@/components/custom/NotFound";
 import { createQueryClient } from "@/helper/tanstack/tanstackQuery";
 import { createClient, TRPCProvider } from "@/helper/trpc";
 import { routeTree } from "@/routeTree.gen";
@@ -20,6 +21,8 @@ export function getRouter() {
     context: { queryClient, trpc },
     defaultPreload: "intent",
     scrollRestoration: true,
+    // Missing pages and records below the root, such as inside the sidebar
+    defaultNotFoundComponent: () => <NotFound />,
     Wrap: (props: PropsWithChildren) => (
       <QueryClientProvider client={queryClient}>
         <TRPCProvider trpcClient={trpcClient} queryClient={queryClient}>

@@ -131,6 +131,12 @@
       "pages": "Pages",
       "actions": "Actions",
       "view_as": "View as {{role}}"
+    },
+    "accounts": {
+      "switch": "Switch account",
+      "add": "Add another account",
+      "continue_as": "Continue as {{email}}",
+      "switch_error": "That account is no longer signed in."
     }
   },
   "form": {
@@ -197,7 +203,7 @@
       },
       "cookies": {
         "heading": "Cookies and local storage",
-        "body": "The app uses cookies to keep you signed in and to remember which role you are viewing. Your theme, sidebar and keyboard shortcuts are stored in your browser. It uses no advertising or tracking cookies."
+        "body": "The app uses cookies to keep you signed in, including to any other accounts you add, and to remember which role you are viewing. Your theme, sidebar and keyboard shortcuts are stored in your browser. It uses no advertising or tracking cookies."
       },
       "deletion": {
         "heading": "Retention and deletion",
@@ -359,6 +365,11 @@
         "not_found": "This user no longer exists.",
         "self": "You already have full access, so your own role cannot be changed."
       }
+    },
+    "not_found": {
+      "title": "Looks like this one spilled",
+      "description": "The page you're after doesn't exist, or it has moved.",
+      "home": "Back to home"
     }
   },
   "text": {

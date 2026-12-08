@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, notFound } from "@tanstack/react-router";
 import { z } from "zod";
 
 import { Breadcrumb, BreadcrumbLink } from "@/components/custom/PageHeader";
@@ -15,7 +15,10 @@ export const Route = createFileRoute("/_app/admin_/$standId")({
     }),
   },
   validateSearch: standSearchSchema,
-  beforeLoad: ({ context }) => requirePage(context.viewer, "/admin"),
+  beforeLoad: ({ context, params }) => {
+    requirePage(context.viewer, "/admin");
+    if (!params.standId) throw notFound();
+  },
   component: AdminStandPage,
 });
 
