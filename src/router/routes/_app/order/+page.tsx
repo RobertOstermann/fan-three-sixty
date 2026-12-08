@@ -15,7 +15,6 @@ import { Card, CardContent } from "@/components/shadcn/ui/card";
 import { Skeleton } from "@/components/shadcn/ui/skeleton";
 import { formatPrice } from "@/helper/formatPrice";
 import { useTRPC } from "@/helper/trpc";
-import { useTranslation } from "@/i18n/hooks";
 
 export const Route = createFileRoute("/_app/order/")({
   beforeLoad: ({ context }) => requirePage(context.viewer, "/order"),
@@ -25,7 +24,6 @@ export const Route = createFileRoute("/_app/order/")({
 
 function OrderPage() {
   const trpc = useTRPC();
-  const { t } = useTranslation();
   const stands = useQuery(
     trpc.customer.stands.queryOptions(undefined, { staleTime: 0 }),
   );
@@ -50,9 +48,11 @@ function OrderPage() {
       {current.length > 0 && (
         <section className="flex flex-col gap-3">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="text-xl font-semibold">
-              {t("pages.order.current_orders")}
-            </h2>
+            <Typography
+              as="h2"
+              className="text-xl font-semibold"
+              text="pages.order.current_orders"
+            />
             <RefreshButton
               isFetching={orders.isFetching}
               refetch={orders.refetch}
@@ -68,7 +68,11 @@ function OrderPage() {
         </section>
       )}
       <section className="flex flex-col gap-3">
-        <h2 className="text-xl font-semibold">{t("pages.order.stands")}</h2>
+        <Typography
+          as="h2"
+          className="text-xl font-semibold"
+          text="pages.order.stands"
+        />
         {stands.isPending ? (
           <Skeleton className="h-40 w-full" />
         ) : !stands.data ? (
@@ -100,9 +104,11 @@ function OrderPage() {
       </section>
       {past.length > 0 && (
         <section className="flex flex-col gap-3">
-          <h2 className="text-xl font-semibold">
-            {t("pages.order.past_orders")}
-          </h2>
+          <Typography
+            as="h2"
+            className="text-xl font-semibold"
+            text="pages.order.past_orders"
+          />
           <ul className="flex flex-col divide-y overflow-hidden rounded-2xl border">
             {past.map((order) => (
               <li key={order.id}>
@@ -116,10 +122,13 @@ function OrderPage() {
                       {order.standName}
                     </span>
                     <span className="text-xs text-muted-foreground">
-                      {t("pages.order.summary", {
-                        id: order.id,
-                        total: formatPrice(order.totalCents),
-                      })}
+                      <Typography
+                        text="pages.order.summary"
+                        textOptions={{
+                          id: order.id,
+                          total: formatPrice(order.totalCents),
+                        }}
+                      />
                       {" · "}
                       {dayjs(order.createdAt).format("MMM D")}
                     </span>

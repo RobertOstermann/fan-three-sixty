@@ -6,6 +6,7 @@ import { cva } from "class-variance-authority";
 import { cn } from "cn";
 import { PanelLeftIcon } from "lucide-react";
 
+import { Typography } from "@/components/custom/Typography";
 import { useIsMobile } from "@/components/shadcn/hooks/use-mobile";
 import { Button } from "@/components/shadcn/ui/button";
 import { Input } from "@/components/shadcn/ui/input";
@@ -24,6 +25,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/shadcn/ui/tooltip";
+import type { TranslationKey } from "@/i18n/constants";
 import { useTranslation } from "@/i18n/hooks";
 
 const SIDEBAR_WIDTH = "16rem";
@@ -568,7 +570,7 @@ function SidebarMenuButton({
   ...props
 }: useRender.ComponentProps<"button"> & {
   isActive?: boolean;
-  tooltip?: string | React.ComponentProps<typeof TooltipContent>;
+  tooltip?: TranslationKey | React.ComponentProps<typeof TooltipContent>;
 } & VariantProps<typeof sidebarMenuButtonVariants>) {
   const { isMobile, state } = useSidebar();
   const buttonRef = React.useRef<HTMLButtonElement>(null);
@@ -598,7 +600,7 @@ function SidebarMenuButton({
 
   if (typeof tooltip === "string") {
     tooltip = {
-      children: tooltip,
+      children: <Typography text={tooltip} />,
     };
   }
 

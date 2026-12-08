@@ -7,7 +7,6 @@ import { formatPrice } from "@/helper/formatPrice";
 import { useAppForm } from "@/helper/tanstack/tanstackFormHook";
 import { useTRPC } from "@/helper/trpc";
 import type { TranslationKey } from "@/i18n/constants";
-import { useTranslation } from "@/i18n/hooks";
 import { totalCents } from "@/server/orders/orderTotal";
 import { useToasts } from "@/store/local/toast/useToasts";
 
@@ -37,7 +36,6 @@ export function CheckoutForm(
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const toasts = useToasts();
-  const { t } = useTranslation();
 
   const place = useMutation(
     trpc.customer.placeOrder.mutationOptions({
@@ -89,7 +87,7 @@ export function CheckoutForm(
         <ul className="flex flex-col gap-1 ps-2 text-sm">
           {lines.map((line) => (
             <li key={line.itemId} className="flex justify-between gap-3">
-              <span>{t("pages.queue.item", line)}</span>
+              <Typography text="pages.queue.item" textOptions={line} />
               <span>{formatPrice(line.priceCents * line.quantity)}</span>
             </li>
           ))}

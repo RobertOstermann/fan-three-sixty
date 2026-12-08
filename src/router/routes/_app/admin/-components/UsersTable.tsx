@@ -3,6 +3,7 @@ import { Pencil, Trash2 } from "lucide-react";
 import type { UserRow } from "@/router/routes/_app/admin/-components/UserRoleSheet";
 
 import { IconButton } from "@/components/custom/button/IconButton";
+import { Typography } from "@/components/custom/Typography";
 import { Badge } from "@/components/shadcn/ui/badge";
 import { DataTable } from "@/components/tanstack/table/DataTable";
 import { ACTIONS_META, TanstackTable } from "@/helper/tanstack/tanstackTable";
@@ -33,14 +34,14 @@ export function UsersTable(props: Props) {
 
   const columns = [
     columnHelper.accessor("name", {
-      header: t("pages.users.columns.name"),
+      meta: { title: "pages.users.columns.name" },
       cell: ({ row }) => (
         <div className="flex flex-col">
           <span className="font-medium">
             {row.original.name}
             {row.original.isSelf && (
               <Badge variant="outline" className="ms-2">
-                {t("pages.users.you")}
+                <Typography text="pages.users.you" />
               </Badge>
             )}
           </span>
@@ -53,12 +54,11 @@ export function UsersTable(props: Props) {
     // Searched, and shown under the name
     columnHelper.accessor("email", {
       id: "email",
-      header: t("pages.users.columns.email"),
-      meta: { hide: true, search: true },
+      meta: { title: "pages.users.columns.email", hide: true, search: true },
     }),
     columnHelper.accessor((user) => roles(user).join(", "), {
       id: "role",
-      header: t("pages.users.columns.role"),
+      meta: { title: "pages.users.columns.role" },
       cell: ({ row }) => (
         <div className="flex flex-wrap gap-1">
           {roles(row.original).map((role) => (
@@ -75,10 +75,7 @@ export function UsersTable(props: Props) {
     }),
     columnHelper.display({
       id: "actions",
-      meta: ACTIONS_META,
-      header: () => (
-        <span className="sr-only">{t("pages.users.columns.actions")}</span>
-      ),
+      meta: { ...ACTIONS_META, title: "pages.users.columns.actions" },
       cell: ({ row }) => (
         // Stacked on a phone, where there is no room side by side
         <div className="flex flex-col items-end sm:flex-row sm:justify-end">

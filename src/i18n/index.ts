@@ -15,6 +15,8 @@ i18next.use(initReactI18next).init({
   ns: namespaces,
   defaultNS: defaultNamespaces,
   initAsync: false,
+  // React escapes what it renders, so escaping here would show `&#39;` for `'`
+  interpolation: { escapeValue: false },
 });
 
 // eslint-disable-next-line import/no-default-export

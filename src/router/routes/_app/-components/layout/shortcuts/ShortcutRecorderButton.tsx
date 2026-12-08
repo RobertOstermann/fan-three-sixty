@@ -2,10 +2,10 @@ import type { Hotkey } from "@tanstack/react-hotkeys";
 import { cn } from "cn";
 import { RotateCcw, X } from "lucide-react";
 
+import { IconButton } from "@/components/custom/button/IconButton";
 import { ShortcutKeys } from "@/components/custom/ShortcutKeys";
 import { Typography } from "@/components/custom/Typography";
 import { Button } from "@/components/shadcn/ui/button";
-import { useTranslation } from "@/i18n/hooks";
 
 export type ShortcutRecorderButtonProps = {
   /** What the shortcut runs, already translated, for the button's label */
@@ -42,26 +42,20 @@ export function ShortcutRecorderButton(props: ShortcutRecorderButtonProps) {
     "aria-invalid": ariaInvalid,
   } = props;
 
-  const { t } = useTranslation();
-  const clearLabel =
-    clear?.icon === "reset"
-      ? t("components.keyboard_shortcuts.reset")
-      : t("components.keyboard_shortcuts.remove");
-
   return (
     <div className={cn("flex shrink-0 items-center gap-1", className)}>
       {clear && (
-        <Button
+        <IconButton
           type="button"
-          variant="ghost"
-          size="icon"
+          icon={clear.icon === "reset" ? RotateCcw : X}
+          label={
+            clear.icon === "reset"
+              ? "components.keyboard_shortcuts.reset"
+              : "components.keyboard_shortcuts.remove"
+          }
           className="size-8"
-          aria-label={clearLabel}
-          title={clearLabel}
           onClick={clear.onClear}
-        >
-          {clear.icon === "reset" ? <RotateCcw /> : <X />}
-        </Button>
+        />
       )}
       <Button
         id={id}
@@ -69,14 +63,16 @@ export function ShortcutRecorderButton(props: ShortcutRecorderButtonProps) {
         variant={isRecording ? "default" : "outline"}
         size="sm"
         className="min-w-24"
-        aria-label={t("components.keyboard_shortcuts.change", {
-          action: actionLabel,
-        })}
         aria-describedby={ariaDescribedBy}
         aria-invalid={ariaInvalid}
         onClick={onToggleRecording}
         onBlur={() => isRecording && onCancelRecording()}
       >
+        <Typography
+          className="sr-only"
+          text="components.keyboard_shortcuts.change"
+          textOptions={{ action: actionLabel }}
+        />
         {isRecording ? (
           <Typography text="components.keyboard_shortcuts.recording" />
         ) : hotkey ? (

@@ -37,32 +37,30 @@ function ViewAsPage() {
 
   const columns = [
     columnHelper.accessor("name", {
-      header: t("pages.view_as.name"),
+      meta: { title: "pages.view_as.name" },
       cell: ({ row: { original } }) => (
         <div className="flex flex-col">
           <span className="font-medium">{original.name}</span>
           <span className="text-xs text-muted-foreground">
             {original.email}
           </span>
-          <span className="text-xs text-muted-foreground md:hidden">
-            {t(`components.view_as.roles.${original.role}`)}
-          </span>
+          <Typography
+            className="text-xs text-muted-foreground md:hidden"
+            text={`components.view_as.roles.${original.role}`}
+          />
         </div>
       ),
     }),
     columnHelper.accessor(
       (person) => t(`components.view_as.roles.${person.role}`),
-      { id: "role", header: t("pages.view_as.role"), meta: WIDE_ONLY_META },
+      { id: "role", meta: { ...WIDE_ONLY_META, title: "pages.view_as.role" } },
     ),
     columnHelper.accessor("standName", {
-      header: t("pages.view_as.stand"),
-      meta: WIDE_ONLY_META,
+      meta: { ...WIDE_ONLY_META, title: "pages.view_as.stand" },
     }),
     columnHelper.display({
       id: "actions",
-      header: () => (
-        <span className="sr-only">{t("pages.view_as.actions")}</span>
-      ),
+      meta: { title: "pages.view_as.actions", titleHidden: true },
       cell: ({ row: { original } }) => {
         const isCurrent = original.id === viewer.user.id;
 

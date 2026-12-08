@@ -2,6 +2,7 @@ import { cn } from "cn";
 import { Moon, Sun } from "lucide-react";
 
 import { ShortcutKeys } from "@/components/custom/ShortcutKeys";
+import { Typography } from "@/components/custom/Typography";
 import { useEffectiveTheme } from "@/components/providers/useEffectiveTheme";
 import { Button } from "@/components/shadcn/ui/button";
 import { DropdownMenuItem } from "@/components/shadcn/ui/dropdown-menu";
@@ -35,7 +36,7 @@ export function ThemeController(props: Props) {
     return (
       <DropdownMenuItem onClick={() => toggleTheme()} closeOnClick={false}>
         {effectiveTheme === "dark" ? <Moon /> : <Sun />}
-        {t("components.theme_controller.toggle")}
+        <Typography text="components.theme_controller.toggle" />
       </DropdownMenuItem>
     );
   }
@@ -44,12 +45,12 @@ export function ThemeController(props: Props) {
     return (
       <SidebarMenuItem>
         <SidebarMenuButton
-          tooltip={t("components.theme_controller.toggle")}
+          tooltip="components.theme_controller.toggle"
           onClick={() => toggleTheme()}
         >
           {effectiveTheme === "dark" ? <Moon /> : <Sun />}
           <SidebarMenuButtonLabel>
-            {t("components.theme_controller.toggle")}
+            <Typography text="components.theme_controller.toggle" />
           </SidebarMenuButtonLabel>
           <ShortcutKeys
             shortcut="toggleTheme"
@@ -75,7 +76,9 @@ export function ThemeController(props: Props) {
         <Sun className={cn("size-6 dark:hidden", className)} />
         <Moon className={cn("hidden size-6 dark:block", className)} />
       </TooltipTrigger>
-      <TooltipContent>{t("components.theme_controller.toggle")}</TooltipContent>
+      <TooltipContent>
+        <Typography text="components.theme_controller.toggle" />
+      </TooltipContent>
     </Tooltip>
   );
 }

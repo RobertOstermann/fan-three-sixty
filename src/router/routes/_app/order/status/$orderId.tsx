@@ -22,7 +22,6 @@ import { Typography } from "@/components/custom/Typography";
 import { Skeleton } from "@/components/shadcn/ui/skeleton";
 import { formatPrice } from "@/helper/formatPrice";
 import { useTRPC } from "@/helper/trpc";
-import { useTranslation } from "@/i18n/hooks";
 import { idParamSchema } from "@/server/ids";
 
 export const Route = createFileRoute("/_app/order/status/$orderId")({
@@ -42,7 +41,6 @@ export const Route = createFileRoute("/_app/order/status/$orderId")({
 function OrderStatusPage() {
   const { orderId } = Route.useParams();
   const trpc = useTRPC();
-  const { t } = useTranslation();
   const order = useQuery(
     trpc.customer.order.queryOptions({ orderId }, { staleTime: 0 }),
   );
@@ -55,7 +53,9 @@ function OrderStatusPage() {
   const { data } = order;
   const ready = data.status === "ready";
   const StatusIcon = STATUS_ICONS[data.status];
-  const title = t("pages.queue.order", { id: data.id });
+  const title = (
+    <Typography text="pages.queue.order" textOptions={{ id: data.id }} />
+  );
 
   return (
     <div className="mx-auto flex w-full max-w-xl flex-col gap-4">
@@ -69,9 +69,18 @@ function OrderStatusPage() {
           </Breadcrumb>
         }
         title={title}
-        subtitle={`${data.standName} · ${t("pages.order.placed", {
-          time: dayjs(data.createdAt).format("MMM D, h:mm A"),
-        })}`}
+        subtitle={
+          <>
+            {data.standName}
+            {" · "}
+            <Typography
+              text="pages.order.placed"
+              textOptions={{
+                time: dayjs(data.createdAt).format("MMM D, h:mm A"),
+              }}
+            />
+          </>
+        }
         actions={
           <RefreshButton
             isFetching={order.isFetching}
@@ -95,29 +104,43 @@ function OrderStatusPage() {
           <StatusIcon className="size-10" />
         </span>
         <div aria-live="polite" className="flex flex-col gap-1">
-          <h2 className="text-2xl font-semibold">
-            {t(`pages.order.headline.${data.status}`)}
-          </h2>
-          <p className="text-muted-foreground">
-            {t(`pages.order.message.${data.status}`, { stand: data.standName })}
-          </p>
+          <Typography
+            as="h2"
+            className="text-2xl font-semibold"
+            text={`pages.order.headline.${data.status}`}
+          />
+          <Typography
+            as="p"
+            className="text-muted-foreground"
+            text={`pages.order.message.${data.status}`}
+            textOptions={{ stand: data.standName }}
+          />
         </div>
         <OrderProgress status={data.status} />
-        <p className="text-xs text-muted-foreground">
-          {t("pages.order.updated", {
+        <Typography
+          as="p"
+          className="text-xs text-muted-foreground"
+          text="pages.order.updated"
+          textOptions={{
             time: dayjs(order.dataUpdatedAt).format("h:mm A"),
-          })}
-        </p>
+          }}
+        />
       </section>
       <section className="flex flex-col gap-3 rounded-2xl border bg-card p-4 shadow-sm">
-        <h2 className="text-lg font-semibold">{t("pages.order.your_items")}</h2>
+        <Typography
+          as="h2"
+          className="text-lg font-semibold"
+          text="pages.order.your_items"
+        />
         <ul className="flex flex-col gap-3">
           {data.items.map((item) => (
             <li key={item.id} className="flex items-center gap-3">
               <FoodImage image={item.image} />
-              <span className="min-w-0 flex-1">
-                {t("pages.queue.item", item)}
-              </span>
+              <Typography
+                className="min-w-0 flex-1"
+                text="pages.queue.item"
+                textOptions={item}
+              />
               <span>{formatPrice(item.priceCents * item.quantity)}</span>
             </li>
           ))}

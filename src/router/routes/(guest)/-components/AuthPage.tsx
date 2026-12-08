@@ -5,6 +5,7 @@ import { z } from "zod";
 
 import { LegalLinks } from "@/components/custom/LegalLinks";
 import { ThemeController } from "@/components/custom/ThemeController";
+import { Typography } from "@/components/custom/Typography";
 import { Logo } from "@/components/images/Logo";
 import { Button } from "@/components/shadcn/ui/button";
 import { Card, CardContent } from "@/components/shadcn/ui/card";
@@ -12,7 +13,6 @@ import { Divider } from "@/components/shadcn/ui/custom/divider";
 import { authClient } from "@/helper/auth";
 import { useAppForm } from "@/helper/tanstack/tanstackFormHook";
 import { useAccounts } from "@/helper/useAccounts";
-import { useTranslation } from "@/i18n/hooks";
 
 const schema = z.object({
   email: z.email(),
@@ -27,7 +27,6 @@ type Props = {
 
 /** The shared card of the sign-in and create-account pages. */
 export function AuthPage({ mode, error: reason }: Props) {
-  const { t } = useTranslation();
   const navigate = useNavigate();
   const isSignUp = mode === "sign_up";
   const [error, setError] = useState<string>();
@@ -75,7 +74,7 @@ export function AuthPage({ mode, error: reason }: Props) {
       <header className="flex items-center justify-between gap-2 px-4 py-3 sm:px-8">
         <Button variant="ghost" nativeButton={false} render={<Link to="/" />}>
           <ArrowLeft aria-hidden className="rtl:rotate-180" />
-          {t("pages.legal.home")}
+          <Typography text="pages.legal.home" />
         </Button>
         <ThemeController variant="button" />
       </header>
@@ -85,19 +84,23 @@ export function AuthPage({ mode, error: reason }: Props) {
           <CardContent className="flex flex-col gap-4">
             <div className="flex flex-col items-center gap-2 text-center">
               <Logo className="size-16" />
-              <h1 className="text-2xl font-bold">{t(title)}</h1>
-              <p className="text-sm text-muted-foreground">
-                {t("pages.sign_in.subtitle")}
-              </p>
+              <Typography as="h1" className="text-2xl font-bold" text={title} />
+              <Typography
+                as="p"
+                className="text-sm text-muted-foreground"
+                text="pages.sign_in.subtitle"
+              />
             </div>
 
             {reason && (
               <p role="alert" className="text-sm text-destructive">
-                {t(
-                  reason === "removed"
-                    ? "pages.sign_in.removed"
-                    : "pages.sign_in.social_error",
-                )}
+                <Typography
+                  text={
+                    reason === "removed"
+                      ? "pages.sign_in.removed"
+                      : "pages.sign_in.social_error"
+                  }
+                />
               </p>
             )}
 
@@ -111,11 +114,13 @@ export function AuthPage({ mode, error: reason }: Props) {
                       onClick={() => switchTo(account.id)}
                     >
                       <UserRound aria-hidden />
-                      <span className="truncate">
-                        {t("components.accounts.continue_as", {
+                      <Typography
+                        className="truncate"
+                        text="components.accounts.continue_as"
+                        textOptions={{
                           email: account.email,
-                        })}
-                      </span>
+                        }}
+                      />
                     </Button>
                   ))}
                 </div>
@@ -157,7 +162,7 @@ export function AuthPage({ mode, error: reason }: Props) {
                     <form.SubmitButton
                       status={isSubmitting ? "pending" : "idle"}
                     >
-                      {t(title)}
+                      <Typography text={title} />
                     </form.SubmitButton>
                   )}
                 </form.Subscribe>
@@ -167,7 +172,7 @@ export function AuthPage({ mode, error: reason }: Props) {
             <Divider label="pages.sign_in.or" />
 
             <Button variant="outline" onClick={() => void signInWithGoogle()}>
-              {t("pages.sign_in.google")}
+              <Typography text="pages.sign_in.google" />
             </Button>
 
             <Button
@@ -175,11 +180,13 @@ export function AuthPage({ mode, error: reason }: Props) {
               nativeButton={false}
               render={<Link to={isSignUp ? "/sign-in" : "/sign-up"} />}
             >
-              {t(
-                isSignUp
-                  ? "pages.sign_in.have_account"
-                  : "pages.sign_in.no_account",
-              )}
+              <Typography
+                text={
+                  isSignUp
+                    ? "pages.sign_in.have_account"
+                    : "pages.sign_in.no_account"
+                }
+              />
             </Button>
           </CardContent>
         </Card>

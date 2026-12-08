@@ -13,6 +13,7 @@ import { SidebarUserMenu } from "@/router/routes/_app/-components/layout/Sidebar
 import type { Viewer } from "@/router/routes/_app/+layout";
 
 import { ThemeController } from "@/components/custom/ThemeController";
+import { Typography } from "@/components/custom/Typography";
 import { Logo } from "@/components/images/Logo";
 import {
   Sidebar,
@@ -30,16 +31,12 @@ import {
 } from "@/components/shadcn/ui/sidebar";
 import { appHotkeys } from "@/helper/tanstack/tanstackHotkeys";
 import { ROLE_PAGES, switchView } from "@/helper/view";
-import { useTranslation } from "@/i18n/hooks";
 import { usePersistStore } from "@/store/persistStore";
 
 export function AppSidebar({ viewer }: { viewer: Viewer }) {
-  const { t } = useTranslation();
   const { setOpenMobile, toggleSidebar } = useSidebar();
   const { pathname } = useLocation();
   const toggleTheme = usePersistStore((state) => state.theme.toggleTheme);
-
-  const backLabel = t("components.view_as.back");
 
   useHotkey(appHotkeys.toggleSidebar, () => toggleSidebar());
   useHotkey(appHotkeys.toggleTheme, () => toggleTheme());
@@ -63,9 +60,10 @@ export function AppSidebar({ viewer }: { viewer: Viewer }) {
                 render={<div />}
               >
                 <Logo className="size-8 shrink-0" />
-                <span className="truncate font-semibold">
-                  {t("pages.home.title")}
-                </span>
+                <Typography
+                  className="truncate font-semibold"
+                  text="pages.home.title"
+                />
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
@@ -73,7 +71,9 @@ export function AppSidebar({ viewer }: { viewer: Viewer }) {
 
         <SidebarContent>
           <SidebarGroup>
-            <SidebarGroupLabel>{t("components.nav.menu")}</SidebarGroupLabel>
+            <SidebarGroupLabel>
+              <Typography text="components.nav.menu" />
+            </SidebarGroupLabel>
             <SidebarMenu>
               {ROLE_PAGES[viewer.view.role].map((page) => (
                 <NavItem key={page} page={page} />
@@ -82,7 +82,9 @@ export function AppSidebar({ viewer }: { viewer: Viewer }) {
           </SidebarGroup>
 
           <SidebarGroup className="mt-auto">
-            <SidebarGroupLabel>{t("components.nav.tools")}</SidebarGroupLabel>
+            <SidebarGroupLabel>
+              <Typography text="components.nav.tools" />
+            </SidebarGroupLabel>
             <SidebarMenu>
               <KeyboardShortcutsItem />
               <ThemeController variant="sidebar" />
@@ -93,17 +95,21 @@ export function AppSidebar({ viewer }: { viewer: Viewer }) {
         <SidebarFooter>
           {/* No padding of its own, to line up with the groups above */}
           <SidebarGroup className="p-0">
-            <SidebarGroupLabel>{t("components.nav.account")}</SidebarGroupLabel>
+            <SidebarGroupLabel>
+              <Typography text="components.nav.account" />
+            </SidebarGroupLabel>
             <SidebarMenu>
               {viewer.isViewingAs && (
                 <SidebarMenuItem>
                   <SidebarMenuButton
                     variant="outline"
-                    tooltip={backLabel}
+                    tooltip="components.view_as.back"
                     onClick={() => switchView(undefined)}
                   >
                     <Undo2 />
-                    <SidebarMenuButtonLabel>{backLabel}</SidebarMenuButtonLabel>
+                    <SidebarMenuButtonLabel>
+                      <Typography text="components.view_as.back" />
+                    </SidebarMenuButtonLabel>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               )}
@@ -120,19 +126,20 @@ export function AppSidebar({ viewer }: { viewer: Viewer }) {
 
 /** A sidebar link to a page, marked while on it or under it */
 function NavItem({ page }: { page: keyof typeof NAV_ITEMS }) {
-  const { t } = useTranslation();
   const { pathname } = useLocation();
   const { label, Icon } = NAV_ITEMS[page];
 
   return (
     <SidebarMenuItem>
       <SidebarMenuButton
-        tooltip={t(label)}
+        tooltip={label}
         isActive={getNavPage(pathname) === page}
         render={<Link to={page} />}
       >
         <Icon />
-        <SidebarMenuButtonLabel>{t(label)}</SidebarMenuButtonLabel>
+        <SidebarMenuButtonLabel>
+          <Typography text={label} />
+        </SidebarMenuButtonLabel>
       </SidebarMenuButton>
     </SidebarMenuItem>
   );

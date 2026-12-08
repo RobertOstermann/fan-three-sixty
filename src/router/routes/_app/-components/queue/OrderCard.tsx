@@ -8,7 +8,6 @@ import { Typography } from "@/components/custom/Typography";
 import { Button } from "@/components/shadcn/ui/button";
 import { Card, CardContent } from "@/components/shadcn/ui/card";
 import { formatPrice } from "@/helper/formatPrice";
-import { useTranslation } from "@/i18n/hooks";
 import type { OrderStatus } from "@/server/orders/orderStatus";
 import { ORDER_STATUSES } from "@/server/orders/orderStatus";
 import type { AppRouter } from "@/server/trpc/router";
@@ -26,7 +25,6 @@ export function OrderCard(props: {
 }) {
   const { order, status, onMove, onOpen, className } = props;
 
-  const { t } = useTranslation();
   const index = ORDER_STATUSES.indexOf(status);
   // The buttons go one step either way; dragging can go further back
   const previous = ORDER_STATUSES[index - 1];
@@ -45,32 +43,42 @@ export function OrderCard(props: {
         <Button
           variant="ghost"
           className="absolute inset-0 h-auto w-full hover:bg-transparent md:cursor-grab dark:hover:bg-transparent"
-          aria-label={t("pages.queue.edit.open", { id: order.id })}
           onClick={onOpen}
-        />
+        >
+          <Typography
+            className="sr-only"
+            text="pages.queue.edit.open"
+            textOptions={{ id: order.id }}
+          />
+        </Button>
       )}
       <CardContent className="flex flex-col gap-2 px-3">
         <div className="flex items-baseline justify-between gap-2 text-xs text-muted-foreground">
-          <span>{t("pages.queue.order", { id: order.id })}</span>
+          <Typography text="pages.queue.order" textOptions={{ id: order.id }} />
           <span>{dayjs(order.createdAt).format("h:mm A")}</span>
         </div>
         <ul className="text-sm font-medium">
           {order.items.map((item) => (
             <li key={item.id}>
-              {t("pages.queue.item", {
-                quantity: item.quantity,
-                name: item.name,
-              })}
+              <Typography
+                text="pages.queue.item"
+                textOptions={{
+                  quantity: item.quantity,
+                  name: item.name,
+                }}
+              />
             </li>
           ))}
         </ul>
         <div className="flex items-end justify-between gap-2 text-xs text-muted-foreground">
-          <span className="min-w-0 wrap-break-word">
-            {t("pages.queue.customer", {
+          <Typography
+            className="min-w-0 wrap-break-word"
+            text="pages.queue.customer"
+            textOptions={{
               name: order.customerName,
               ticket: order.ticketCode,
-            })}
-          </span>
+            }}
+          />
           <span>{formatPrice(order.totalCents)}</span>
         </div>
         <div className="relative flex gap-2 self-stretch">

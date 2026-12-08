@@ -23,7 +23,6 @@ import { Skeleton } from "@/components/shadcn/ui/skeleton";
 import { formatPrice } from "@/helper/formatPrice";
 import { useTRPC } from "@/helper/trpc";
 import { useLastDefined } from "@/helper/useLastDefined";
-import { useTranslation } from "@/i18n/hooks";
 import { idParamSchema } from "@/server/ids";
 import { MAX_QUANTITY, quantitySchema } from "@/server/orders/orderSchema";
 import { totalCents } from "@/server/orders/orderTotal";
@@ -57,7 +56,6 @@ function StandMenuPage() {
   const checkout = search.checkout ?? false;
   const navigate = Route.useNavigate();
   const trpc = useTRPC();
-  const { t } = useTranslation();
   const menu = useQuery(
     trpc.customer.menu.queryOptions({ standId }, { staleTime: 0 }),
   );
@@ -159,7 +157,10 @@ function StandMenuPage() {
           className="sticky bottom-0 mt-auto shadow-lg"
           onClick={() => setCheckout(true)}
         >
-          {t("pages.order.view_order", { count, total: formatPrice(total) })}
+          <Typography
+            text="pages.order.view_order"
+            textOptions={{ count, total: formatPrice(total) }}
+          />
         </Button>
       )}
       <FormSheet

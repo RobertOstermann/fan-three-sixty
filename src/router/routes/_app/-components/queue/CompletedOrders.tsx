@@ -50,38 +50,34 @@ export function CompletedOrders(props: Props) {
 
   const columns = [
     columnHelper.accessor("id", {
-      header: t("pages.queue.completed.columns.order"),
+      meta: { title: "pages.queue.completed.columns.order" },
       cell: ({ getValue }) => `#${getValue()}`,
     }),
     columnHelper.accessor("customerName", {
-      header: t("pages.queue.completed.columns.customer"),
+      meta: { title: "pages.queue.completed.columns.customer" },
     }),
     columnHelper.accessor(
       (order) =>
         order.items.map((item) => t("pages.queue.item", item)).join(", "),
       {
         id: "items",
-        header: t("pages.queue.completed.columns.items"),
-        meta: WIDE_ONLY_META,
+        meta: {
+          ...WIDE_ONLY_META,
+          title: "pages.queue.completed.columns.items",
+        },
       },
     ),
     columnHelper.accessor("totalCents", {
-      header: t("pages.queue.completed.columns.total"),
-      meta: WIDE_ONLY_META,
+      meta: { ...WIDE_ONLY_META, title: "pages.queue.completed.columns.total" },
       cell: ({ getValue }) => formatPrice(getValue()),
     }),
     columnHelper.accessor("createdAt", {
-      header: t("pages.queue.completed.columns.placed"),
+      meta: { title: "pages.queue.completed.columns.placed" },
       cell: ({ getValue }) => dayjs(getValue()).format("MMM D, h:mm A"),
     }),
     columnHelper.display({
       id: "actions",
-      meta: ACTIONS_META,
-      header: () => (
-        <span className="sr-only">
-          {t("pages.queue.completed.columns.actions")}
-        </span>
-      ),
+      meta: { ...ACTIONS_META, title: "pages.queue.completed.columns.actions" },
       cell: ({ row }) => (
         <IconButton
           icon={Undo2}

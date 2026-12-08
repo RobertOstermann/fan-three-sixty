@@ -4,6 +4,7 @@ import { Keyboard } from "lucide-react";
 import { KeyboardShortcutsDialogContent } from "@/router/routes/_app/-components/layout/shortcuts/KeyboardShortcutsDialogContent";
 
 import { ShortcutKeys } from "@/components/custom/ShortcutKeys";
+import { Typography } from "@/components/custom/Typography";
 import { Dialog, DialogContent } from "@/components/shadcn/ui/dialog";
 import {
   SidebarMenuButton,
@@ -11,7 +12,6 @@ import {
   SidebarMenuItem,
 } from "@/components/shadcn/ui/sidebar";
 import { appHotkeys } from "@/helper/tanstack/tanstackHotkeys";
-import { useTranslation } from "@/i18n/hooks";
 import { useLocalStore } from "@/store/localStore";
 
 /**
@@ -20,20 +20,23 @@ import { useLocalStore } from "@/store/localStore";
  * too.
  */
 export function KeyboardShortcutsItem() {
-  const { t } = useTranslation();
   // In the local store so the "open shortcuts" action can open it
   const { isOpen, setIsOpen, toggle } = useLocalStore(
     (state) => state.shortcutsDialog,
   );
-  const title = t("components.keyboard_shortcuts.title");
 
   useHotkey(appHotkeys.showShortcuts, () => toggle());
 
   return (
     <SidebarMenuItem>
-      <SidebarMenuButton tooltip={title} onClick={() => setIsOpen(true)}>
+      <SidebarMenuButton
+        tooltip="components.keyboard_shortcuts.title"
+        onClick={() => setIsOpen(true)}
+      >
         <Keyboard />
-        <SidebarMenuButtonLabel>{title}</SidebarMenuButtonLabel>
+        <SidebarMenuButtonLabel>
+          <Typography text="components.keyboard_shortcuts.title" />
+        </SidebarMenuButtonLabel>
         <ShortcutKeys
           shortcut="showShortcuts"
           className="ms-auto group-data-[collapsible=icon]:hidden"

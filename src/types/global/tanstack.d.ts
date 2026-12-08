@@ -44,6 +44,10 @@ declare module "@tanstack/table-core" {
     in out TData extends RowData,
     TValue extends CellData = CellData,
   > extends FilterOptions {
+    /** The column's header */
+    title?: TranslationKey;
+    /** Reads the title to screen readers only, such as over a row's buttons */
+    titleHidden?: boolean;
     /** The class applied to the header */
     className?: string;
     /** The class applied to the column */

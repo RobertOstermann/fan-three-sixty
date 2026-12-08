@@ -4,6 +4,7 @@ import { Pencil, Trash2 } from "lucide-react";
 import type { StandRow } from "@/router/routes/_app/admin/-components/StandFormSheet";
 
 import { IconButton } from "@/components/custom/button/IconButton";
+import { Typography } from "@/components/custom/Typography";
 import { Badge } from "@/components/shadcn/ui/badge";
 import { DataTable } from "@/components/tanstack/table/DataTable";
 import {
@@ -12,7 +13,6 @@ import {
   WIDE_ONLY_META,
 } from "@/helper/tanstack/tanstackTable";
 import type { TranslationKey } from "@/i18n/constants";
-import { useTranslation } from "@/i18n/hooks";
 
 type Props = {
   stands: StandRow[];
@@ -31,12 +31,11 @@ const STATUS_OPTIONS = [
 export function StandsTable(props: Props) {
   const { stands, toolbar, onEdit, onDelete } = props;
 
-  const { t } = useTranslation();
-  const noOwner = t("pages.admin.no_owner");
+  const noOwner = <Typography text="pages.admin.no_owner" />;
 
   const columns = [
     columnHelper.accessor("name", {
-      header: t("pages.admin.columns.name"),
+      meta: { title: "pages.admin.columns.name" },
       cell: ({ row }) => (
         <div className="flex flex-col">
           <Link
@@ -53,17 +52,16 @@ export function StandsTable(props: Props) {
       ),
     }),
     columnHelper.accessor("ownerName", {
-      header: t("pages.admin.columns.owner"),
       // The name cell shows it on a phone
-      meta: WIDE_ONLY_META,
+      meta: { ...WIDE_ONLY_META, title: "pages.admin.columns.owner" },
       cell: ({ getValue }) =>
         getValue() || <span className="text-muted-foreground">{noOwner}</span>,
     }),
     columnHelper.accessor((stand) => (stand.isActive ? "active" : "inactive"), {
       id: "status",
-      header: t("pages.admin.columns.status"),
       filterFn: "equals",
       meta: {
+        title: "pages.admin.columns.status",
         filter: {
           variant: "select",
           placeholder: "pages.admin.columns.status",
@@ -72,16 +70,13 @@ export function StandsTable(props: Props) {
       },
       cell: ({ getValue }) => (
         <Badge variant={getValue() === "active" ? "default" : "secondary"}>
-          {t(`pages.admin.${getValue()}`)}
+          <Typography text={`pages.admin.${getValue()}`} />
         </Badge>
       ),
     }),
     columnHelper.display({
       id: "actions",
-      meta: ACTIONS_META,
-      header: () => (
-        <span className="sr-only">{t("pages.admin.columns.actions")}</span>
-      ),
+      meta: { ...ACTIONS_META, title: "pages.admin.columns.actions" },
       cell: ({ row }) => (
         <div className="flex justify-end">
           <IconButton

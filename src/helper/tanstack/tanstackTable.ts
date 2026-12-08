@@ -35,7 +35,11 @@ export const WIDE_ONLY_META = {
 };
 
 /** For a row's buttons: no start padding, so the table fits a phone */
-export const ACTIONS_META = { className: "ps-0", columnClassName: "ps-0" };
+export const ACTIONS_META = {
+  className: "ps-0",
+  columnClassName: "ps-0",
+  titleHidden: true,
+};
 
 const escapeRegExp = (text: string) =>
   text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

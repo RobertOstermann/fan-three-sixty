@@ -3,6 +3,7 @@ import { ChevronsUpDown, Eye, LogOut, UserPlus, UserRound } from "lucide-react";
 
 import type { Viewer } from "@/router/routes/_app/+layout";
 
+import { Typography } from "@/components/custom/Typography";
 import { Avatar, AvatarFallback } from "@/components/shadcn/ui/avatar";
 import {
   DropdownMenu,
@@ -55,11 +56,16 @@ export function SidebarUserMenu({ viewer }: { viewer: Viewer }) {
             <div className="grid flex-1 text-start leading-tight">
               <span className="truncate text-sm font-medium">{user.name}</span>
               <span className="truncate text-xs text-muted-foreground">
-                {isViewingAs
-                  ? t("components.view_as.viewing", {
+                {isViewingAs ? (
+                  <Typography
+                    text="components.view_as.viewing"
+                    textOptions={{
                       role: t(`components.view_as.roles.${view.role}`),
-                    })
-                  : t(`components.view_as.roles.${view.role}`)}
+                    }}
+                  />
+                ) : (
+                  <Typography text={`components.view_as.roles.${view.role}`} />
+                )}
               </span>
             </div>
             <ChevronsUpDown className="ms-auto" />
@@ -74,7 +80,7 @@ export function SidebarUserMenu({ viewer }: { viewer: Viewer }) {
               <>
                 <DropdownMenuItem render={<Link to="/view-as" />}>
                   <Eye />
-                  {t("components.view_as.title")}
+                  <Typography text="components.view_as.title" />
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
               </>
@@ -82,7 +88,7 @@ export function SidebarUserMenu({ viewer }: { viewer: Viewer }) {
             {others.length > 0 && (
               <DropdownMenuGroup>
                 <DropdownMenuLabel>
-                  {t("components.accounts.switch")}
+                  <Typography text="components.accounts.switch" />
                 </DropdownMenuLabel>
                 {others.map((account) => (
                   <DropdownMenuItem
@@ -97,7 +103,7 @@ export function SidebarUserMenu({ viewer }: { viewer: Viewer }) {
             )}
             <DropdownMenuItem onClick={add}>
               <UserPlus />
-              {t("components.accounts.add")}
+              <Typography text="components.accounts.add" />
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem
@@ -108,7 +114,7 @@ export function SidebarUserMenu({ viewer }: { viewer: Viewer }) {
               }}
             >
               <LogOut />
-              {t("components.nav.sign_out")}
+              <Typography text="components.nav.sign_out" />
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

@@ -3,9 +3,9 @@ import { cn } from "cn";
 import { Home } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 
+import { Typography } from "@/components/custom/Typography";
 import { Logo } from "@/components/images/Logo";
 import { Button } from "@/components/shadcn/ui/button";
-import { useTranslation } from "@/i18n/hooks";
 
 /** Where each spilled kernel lands, from the tipped bucket */
 const KERNELS = [
@@ -23,7 +23,6 @@ type Props = {
 
 /** A missing page or record: a spilled bucket and a way home. */
 export function NotFoundComponent({ fullScreen = false }: Props) {
-  const { t } = useTranslation();
   const reduceMotion = useReducedMotion();
 
   const Element = fullScreen ? "main" : "div";
@@ -67,18 +66,22 @@ export function NotFoundComponent({ fullScreen = false }: Props) {
 
       <div className="flex flex-col items-center gap-2">
         <p className="text-6xl font-bold tracking-tight text-cherry-500">404</p>
-        <h1 className="text-2xl font-semibold text-balance sm:text-3xl">
-          {t("pages.not_found.title")}
-        </h1>
-        <p className="max-w-md text-balance text-muted-foreground">
-          {t("pages.not_found.description")}
-        </p>
+        <Typography
+          as="h1"
+          className="text-2xl font-semibold text-balance sm:text-3xl"
+          text="pages.not_found.title"
+        />
+        <Typography
+          as="p"
+          className="max-w-md text-balance text-muted-foreground"
+          text="pages.not_found.description"
+        />
       </div>
 
       {/* Home sends signed-in people to their role's first page */}
       <Button size="lg" nativeButton={false} render={<Link to="/" />}>
         <Home aria-hidden />
-        {t("pages.not_found.home")}
+        <Typography text="pages.not_found.home" />
       </Button>
     </Element>
   );

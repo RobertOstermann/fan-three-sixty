@@ -170,9 +170,11 @@ export function KeyboardShortcutsDialogContent() {
   return (
     <>
       <DialogHeader>
-        <DialogTitle>{t("components.keyboard_shortcuts.title")}</DialogTitle>
+        <DialogTitle>
+          <Typography text="components.keyboard_shortcuts.title" />
+        </DialogTitle>
         <DialogDescription>
-          {t("components.keyboard_shortcuts.description")}
+          <Typography text="components.keyboard_shortcuts.description" />
         </DialogDescription>
       </DialogHeader>
       <div className="-mx-6 flex min-h-0 flex-col gap-4 overflow-y-auto px-6">

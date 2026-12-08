@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 
+import { Typography } from "@/components/custom/Typography";
 import type { TranslationKey } from "@/i18n/constants";
-import { useTranslation } from "@/i18n/hooks";
 
 type Props = {
   title: TranslationKey;
@@ -13,23 +13,27 @@ type Props = {
 export function LegalPage(props: Props) {
   const { title, intro, sections } = props;
 
-  const { t } = useTranslation();
-
   return (
     <main className="mx-auto flex max-w-2xl flex-col gap-4 p-8">
       <Link to="/" className="text-sm underline">
-        {t("pages.legal.home")}
+        <Typography text="pages.legal.home" />
       </Link>
-      <h1 className="text-2xl font-semibold">{t(title)}</h1>
-      <p className="text-sm text-muted-foreground">
-        {t("pages.legal.updated")}
-      </p>
-      <p>{t(intro)}</p>
+      <Typography as="h1" className="text-2xl font-semibold" text={title} />
+      <Typography
+        as="p"
+        className="text-sm text-muted-foreground"
+        text="pages.legal.updated"
+      />
+      <Typography as="p" text={intro} />
 
       {sections.map((section) => (
         <section key={section.heading} className="flex flex-col gap-2">
-          <h2 className="text-lg font-semibold">{t(section.heading)}</h2>
-          <p>{t(section.body)}</p>
+          <Typography
+            as="h2"
+            className="text-lg font-semibold"
+            text={section.heading}
+          />
+          <Typography as="p" text={section.body} />
         </section>
       ))}
     </main>

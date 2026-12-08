@@ -70,8 +70,15 @@ interactively on warnings or failures, so run the commands individually.
 - New pages set their tab title with `head: pageHead(key)`.
 - Use the `@/` alias for imports. Types over interfaces. No `any`.
 - Components are PascalCase files with named exports. No default exports.
-- All user-facing strings go through `useTranslation` from `@/i18n/hooks`, with
-  keys in `translation.json` (`pages.*`, `components.*`).
+- All user-facing strings are keys in `translation.json` (`pages.*`,
+  `components.*`). Show them with `<Typography text={key}>`, using `as` instead
+  of wrapping another element.
+- Components in `src/components` take a `TranslationKey` for placeholders,
+  labels, tooltips, and the like, and translate it themselves. Table headers are
+  `meta.title`. Call `useTranslation` elsewhere only when code needs a plain
+  string, such as for table search.
+- `tKey` is only for values that would otherwise be unchecked, such as Zod
+  messages. Prefer a `TranslationKey` type or `satisfies`.
 - Use `<Button>`, `<Image>`, and `<Select>`, never the raw elements.
 - Keep UI state in the URL whenever possible, as a route or a validated search
   param (`validateSearch`) in TanStack Router: pages, modes, tabs, filters,

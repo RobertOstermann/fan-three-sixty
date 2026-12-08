@@ -1,11 +1,11 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { CheckIcon, LoaderCircleIcon, XIcon } from "lucide-react";
 
+import { Typography } from "@/components/custom/Typography";
 import { TextField } from "@/components/tanstack/form/fields/TextField";
 import { useFieldContext } from "@/helper/tanstack/tanstackFormContext";
 import { useTRPC } from "@/helper/trpc";
 import type { TranslationKey } from "@/i18n/constants";
-import { useTranslation } from "@/i18n/hooks";
 import { NAME_TAKEN } from "@/server/stands/standSchema";
 
 type Stand = { id: number; name: string } | undefined;
@@ -57,7 +57,6 @@ export function useStandNameValidators(stand: Stand) {
 export function StandNameField({ stand }: { stand: Stand }) {
   const field = useFieldContext<string>();
   const trpc = useTRPC();
-  const { t } = useTranslation();
 
   const name = field.state.value;
   // Reads the validator's result without requesting it again
@@ -84,23 +83,32 @@ export function StandNameField({ stand }: { stand: Stand }) {
       required
       adornment={
         status === "checking" ? (
-          <LoaderCircleIcon
-            role="img"
-            aria-label={t("pages.admin.form.name_checking")}
-            className="size-4 animate-spin text-muted-foreground"
-          />
+          <span>
+            <LoaderCircleIcon
+              aria-hidden
+              className="size-4 animate-spin text-muted-foreground"
+            />
+            <Typography
+              className="sr-only"
+              text="pages.admin.form.name_checking"
+            />
+          </span>
         ) : status === "taken" ? (
-          <XIcon
-            role="img"
-            aria-label={t("pages.admin.form.name_taken")}
-            className="size-4 text-destructive"
-          />
+          <span>
+            <XIcon aria-hidden className="size-4 text-destructive" />
+            <Typography
+              className="sr-only"
+              text="pages.admin.form.name_taken"
+            />
+          </span>
         ) : status === "available" ? (
-          <CheckIcon
-            role="img"
-            aria-label={t("pages.admin.form.name_available")}
-            className="size-4 text-green-600"
-          />
+          <span>
+            <CheckIcon aria-hidden className="size-4 text-green-600" />
+            <Typography
+              className="sr-only"
+              text="pages.admin.form.name_available"
+            />
+          </span>
         ) : undefined
       }
     />

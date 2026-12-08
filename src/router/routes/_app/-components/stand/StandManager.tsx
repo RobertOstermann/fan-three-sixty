@@ -30,7 +30,6 @@ import { Button } from "@/components/shadcn/ui/button";
 import { DataTableSkeleton } from "@/components/tanstack/table/DataTableSkeleton";
 import { useTRPC } from "@/helper/trpc";
 import { useLastDefined } from "@/helper/useLastDefined";
-import { useTranslation } from "@/i18n/hooks";
 import { useToasts } from "@/store/local/toast/useToasts";
 
 type Removal =
@@ -53,7 +52,6 @@ export function StandManager(props: Props) {
   const { standId, search, breadcrumb, actions, showOwner } = props;
   const { tab = "menu", open } = search;
 
-  const { t } = useTranslation();
   const trpc = useTRPC();
   const navigate = useNavigate();
   const toasts = useToasts();
@@ -120,9 +118,11 @@ export function StandManager(props: Props) {
         title={data.name}
         subtitle={
           showOwner &&
-          (data.owner
-            ? t("pages.manage.owner", data.owner)
-            : t("pages.manage.no_owner"))
+          (data.owner ? (
+            <Typography text="pages.manage.owner" textOptions={data.owner} />
+          ) : (
+            <Typography text="pages.manage.no_owner" />
+          ))
         }
         actions={
           <div className="flex flex-wrap items-center gap-4">

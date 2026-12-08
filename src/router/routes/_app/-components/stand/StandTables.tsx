@@ -12,7 +12,6 @@ import { Button } from "@/components/shadcn/ui/button";
 import { DataTable } from "@/components/tanstack/table/DataTable";
 import { formatPrice } from "@/helper/formatPrice";
 import { ACTIONS_META, TanstackTable } from "@/helper/tanstack/tanstackTable";
-import { useTranslation } from "@/i18n/hooks";
 
 type Staff = Stand["staff"][number];
 
@@ -29,11 +28,9 @@ export function MenuTable(props: {
 }) {
   const { items, onAdd, onEdit, onRemove, onAddSample, isAddingSample } = props;
 
-  const { t } = useTranslation();
-
   const columns = [
     itemColumns.accessor("name", {
-      header: t("pages.manage.menu.name"),
+      meta: { title: "pages.manage.menu.name" },
       cell: ({ row }) => (
         <div className="flex items-center gap-3">
           <FoodImage image={row.original.image} />
@@ -42,15 +39,12 @@ export function MenuTable(props: {
       ),
     }),
     itemColumns.accessor("priceCents", {
-      header: t("pages.manage.menu.price"),
+      meta: { title: "pages.manage.menu.price" },
       cell: ({ getValue }) => formatPrice(getValue()),
     }),
     itemColumns.display({
       id: "actions",
-      meta: ACTIONS_META,
-      header: () => (
-        <span className="sr-only">{t("pages.manage.menu.actions")}</span>
-      ),
+      meta: { ...ACTIONS_META, title: "pages.manage.menu.actions" },
       cell: ({ row }) => (
         <div className="flex justify-end">
           <IconButton
@@ -102,11 +96,9 @@ export function StaffTable(props: {
 }) {
   const { staff, onAdd, onRemove } = props;
 
-  const { t } = useTranslation();
-
   const columns = [
     staffColumns.accessor("name", {
-      header: t("pages.manage.staff.name"),
+      meta: { title: "pages.manage.staff.name" },
       cell: ({ row }) => (
         <div className="flex flex-col">
           <span className="font-medium">{row.original.name}</span>
@@ -119,15 +111,11 @@ export function StaffTable(props: {
     // Searched, and shown under the name
     staffColumns.accessor("email", {
       id: "email",
-      header: t("pages.manage.staff.email"),
-      meta: { hide: true, search: true },
+      meta: { title: "pages.manage.staff.email", hide: true, search: true },
     }),
     staffColumns.display({
       id: "actions",
-      meta: ACTIONS_META,
-      header: () => (
-        <span className="sr-only">{t("pages.manage.staff.actions")}</span>
-      ),
+      meta: { ...ACTIONS_META, title: "pages.manage.staff.actions" },
       cell: ({ row }) => (
         <div className="flex justify-end">
           <IconButton

@@ -3,6 +3,7 @@ import { flexRender, Subscribe } from "@tanstack/react-table";
 import { cn } from "cn";
 import { ArrowDown, ArrowUp, ChevronsUpDown } from "lucide-react";
 
+import { Typography } from "@/components/custom/Typography";
 import { Button } from "@/components/shadcn/ui/button";
 import {
   DropdownMenu,
@@ -25,7 +26,12 @@ export function ColumnHeader<TData extends RowData, TValue>(
 
   const { t } = useTranslation();
 
-  const element = flexRender(column.columnDef.header, header.getContext());
+  const { title, titleHidden } = column.columnDef.meta ?? {};
+  const element = title ? (
+    <Typography className={titleHidden ? "sr-only" : undefined} text={title} />
+  ) : (
+    flexRender(column.columnDef.header, header.getContext())
+  );
 
   if (!column.getCanSort()) {
     return <div className={cn("font-semibold", className)}>{element}</div>;

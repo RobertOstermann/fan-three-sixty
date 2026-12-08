@@ -4,6 +4,7 @@ import { ChevronRight } from "lucide-react";
 
 import { OrderProgress } from "@/router/routes/_app/order/-components/OrderProgress";
 
+import { Typography } from "@/components/custom/Typography";
 import { formatPrice } from "@/helper/formatPrice";
 import { useTranslation } from "@/i18n/hooks";
 import type { OrderStatus } from "@/server/orders/orderStatus";
@@ -38,12 +39,14 @@ export function CurrentOrderCard(props: Props) {
           <span className="truncate text-lg font-semibold">
             {order.standName}
           </span>
-          <span className="text-sm text-muted-foreground">
-            {t("pages.order.summary", {
+          <Typography
+            className="text-sm text-muted-foreground"
+            text="pages.order.summary"
+            textOptions={{
               id: order.id,
               total: formatPrice(order.totalCents),
-            })}
-          </span>
+            }}
+          />
           <span className="truncate text-sm text-muted-foreground">
             {order.items.map((item) => t("pages.queue.item", item)).join(", ")}
           </span>
