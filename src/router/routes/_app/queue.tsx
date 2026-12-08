@@ -3,10 +3,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import { OrderQueue } from "@/router/routes/_app/-components/queue/OrderQueue";
 import { queueSearchSchema } from "@/router/routes/_app/-components/queue/queueSearch";
 import { requirePage } from "@/router/utils/requireRole";
+import { pageHead } from "@/router/utils/seo";
 
 export const Route = createFileRoute("/_app/queue")({
   validateSearch: queueSearchSchema,
   beforeLoad: ({ context }) => requirePage(context.viewer, "/queue"),
+  head: pageHead("components.nav.queue"),
   component: QueuePage,
 });
 

@@ -6,6 +6,7 @@ import type { UserRow } from "@/router/routes/_app/admin/-components/UserRoleShe
 import { UserRoleSheet } from "@/router/routes/_app/admin/-components/UserRoleSheet";
 import { UsersTable } from "@/router/routes/_app/admin/-components/UsersTable";
 import { requirePage } from "@/router/utils/requireRole";
+import { pageHead } from "@/router/utils/seo";
 
 import { ConfirmDialog } from "@/components/custom/dialog/ConfirmDialog";
 import { useConfirm } from "@/components/custom/dialog/useConfirm";
@@ -27,6 +28,7 @@ const searchSchema = z.looseObject({
 export const Route = createFileRoute("/_app/admin/users")({
   validateSearch: searchSchema,
   beforeLoad: ({ context }) => requirePage(context.viewer, "/admin/users"),
+  head: pageHead("components.nav.users"),
   component: UsersPage,
 });
 

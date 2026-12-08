@@ -488,6 +488,11 @@
       "empty": "There is nobody to view as yet."
     }
   },
+  "seo": {
+    "title": "FanThreeSixty · Skip the concession line",
+    "description": "Pre-order your concessions and pick them up when they're ready, so you miss less of the action.",
+    "page_title": "{{page}} · FanThreeSixty"
+  },
   "text": {
     "any": "Any",
     "cancel": "Cancel",

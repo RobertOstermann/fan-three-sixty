@@ -47,7 +47,7 @@ interactively on warnings or failures, so run the commands individually.
 | -------------------------- | ------------------------------------------ |
 | `src/router/routes`        | File-based pages and API routes            |
 | `src/router/components`    | Error, pending, and 404                    |
-| `src/router/utils`         | Route guards                               |
+| `src/router/utils`         | Route guards, page titles and link preview |
 | `src/server/trpc`          | `router.ts` (procedures), `trpc.ts` (base) |
 | `src/server/prisma`        | `contract.prisma` (schema), `db.ts`        |
 | `src/server/access`        | Roles, "view as", and permission checks    |
@@ -67,6 +67,7 @@ interactively on warnings or failures, so run the commands individually.
 - Reuse an existing component before writing one or adding a dependency.
 - Everything must be responsive. Build for phones first (fans order from them),
   and check every page and dialog at phone, tablet, and desktop widths.
+- New pages set their tab title with `head: pageHead(key)`.
 - Use the `@/` alias for imports. Types over interfaces. No `any`.
 - Components are PascalCase files with named exports. No default exports.
 - All user-facing strings go through `useTranslation` from `@/i18n/hooks`, with

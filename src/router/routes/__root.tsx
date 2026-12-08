@@ -8,6 +8,7 @@ import {
 import type { TRPCOptionsProxy } from "@trpc/tanstack-react-query";
 
 import { NotFoundComponent } from "@/router/components/NotFoundComponent";
+import { siteMeta } from "@/router/utils/seo";
 
 import { ToastQueue } from "@/components/custom/toast/ToastQueue";
 import { ShortcutsProvider } from "@/components/providers/ShortcutsProvider";
@@ -29,7 +30,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "FanThreeSixty" },
+      ...siteMeta(),
     ],
     links: [
       { rel: "stylesheet", href: styles },

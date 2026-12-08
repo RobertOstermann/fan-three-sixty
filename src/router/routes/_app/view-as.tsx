@@ -2,6 +2,8 @@ import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import type { inferRouterOutputs } from "@trpc/server";
 
+import { pageHead } from "@/router/utils/seo";
+
 import { LoadError } from "@/components/custom/LoadError";
 import { PageHeader } from "@/components/custom/PageHeader";
 import { Typography } from "@/components/custom/Typography";
@@ -19,6 +21,7 @@ export const Route = createFileRoute("/_app/view-as")({
   beforeLoad: ({ context }) => {
     if (!context.viewer.canViewAs) throw redirect({ to: "/" });
   },
+  head: pageHead("components.view_as.title"),
   component: ViewAsPage,
 });
 

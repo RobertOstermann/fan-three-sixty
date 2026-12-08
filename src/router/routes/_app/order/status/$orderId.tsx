@@ -7,6 +7,7 @@ import { NotFoundComponent } from "@/router/components/NotFoundComponent";
 import { OrderProgress } from "@/router/routes/_app/order/-components/OrderProgress";
 import { STATUS_ICONS } from "@/router/routes/_app/order/-components/orderStatusStyle";
 import { requirePage } from "@/router/utils/requireRole";
+import { pageHead } from "@/router/utils/seo";
 
 import { FoodImage } from "@/components/custom/FoodImage";
 import { LoadError } from "@/components/custom/LoadError";
@@ -34,6 +35,7 @@ export const Route = createFileRoute("/_app/order/status/$orderId")({
     requirePage(context.viewer, "/order");
     if (!params.orderId) throw notFound();
   },
+  head: pageHead("pages.order.checkout.title"),
   component: OrderStatusPage,
 });
 

@@ -5,6 +5,7 @@ import { z } from "zod";
 import { NotFoundComponent } from "@/router/components/NotFoundComponent";
 import { CheckoutForm } from "@/router/routes/_app/order/-components/CheckoutForm";
 import { requirePage } from "@/router/utils/requireRole";
+import { pageHead } from "@/router/utils/seo";
 
 import { FormSheet } from "@/components/custom/dialog/FormSheet";
 import { FoodImage } from "@/components/custom/FoodImage";
@@ -46,6 +47,7 @@ export const Route = createFileRoute("/_app/order/$standId")({
     requirePage(context.viewer, "/order");
     if (!params.standId) throw notFound();
   },
+  head: pageHead("components.nav.order"),
   component: StandMenuPage,
 });
 

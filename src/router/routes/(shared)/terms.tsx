@@ -1,8 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { LegalPage } from "@/router/routes/(shared)/-components/LegalPage";
+import { pageHead } from "@/router/utils/seo";
 
 export const Route = createFileRoute("/(shared)/terms")({
+  head: pageHead("pages.terms.title"),
   component: TermsPage,
 });
 

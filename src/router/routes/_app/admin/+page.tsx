@@ -10,6 +10,7 @@ import { StandFormSheet } from "@/router/routes/_app/admin/-components/StandForm
 import { StandSelect } from "@/router/routes/_app/admin/-components/StandSelect";
 import { StandsTable } from "@/router/routes/_app/admin/-components/StandsTable";
 import { requirePage } from "@/router/utils/requireRole";
+import { pageHead } from "@/router/utils/seo";
 
 import { ConfirmDialog } from "@/components/custom/dialog/ConfirmDialog";
 import { useConfirm } from "@/components/custom/dialog/useConfirm";
@@ -37,6 +38,7 @@ const searchSchema = queueSearchSchema.extend({
 export const Route = createFileRoute("/_app/admin/")({
   validateSearch: searchSchema,
   beforeLoad: ({ context }) => requirePage(context.viewer, "/admin"),
+  head: pageHead("components.nav.admin"),
   component: AdminPage,
 });
 

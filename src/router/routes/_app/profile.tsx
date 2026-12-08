@@ -2,6 +2,8 @@ import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 
+import { pageHead } from "@/router/utils/seo";
+
 import { PageHeader } from "@/components/custom/PageHeader";
 import { Typography } from "@/components/custom/Typography";
 import { Card, CardContent } from "@/components/shadcn/ui/card";
@@ -14,6 +16,7 @@ import { useToasts } from "@/store/local/toast/useToasts";
 
 // Open to every role, since everyone can order
 export const Route = createFileRoute("/_app/profile")({
+  head: pageHead("components.nav.profile"),
   component: ProfilePage,
 });
 

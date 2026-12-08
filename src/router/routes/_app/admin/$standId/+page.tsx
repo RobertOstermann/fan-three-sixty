@@ -4,6 +4,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { StandManager } from "@/router/routes/_app/-components/stand/StandManager";
 import { standSearchSchema } from "@/router/routes/_app/-components/stand/standSearch";
 import { requirePage } from "@/router/utils/requireRole";
+import { pageHead } from "@/router/utils/seo";
 
 import {
   Breadcrumb,
@@ -26,6 +27,7 @@ export const Route = createFileRoute("/_app/admin/$standId/")({
     requirePage(context.viewer, "/admin");
     if (!params.standId) throw notFound();
   },
+  head: pageHead("components.nav.admin"),
   component: AdminStandPage,
 });
 

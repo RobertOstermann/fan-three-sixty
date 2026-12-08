@@ -3,10 +3,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import { StandManager } from "@/router/routes/_app/-components/stand/StandManager";
 import { standSearchSchema } from "@/router/routes/_app/-components/stand/standSearch";
 import { requirePage } from "@/router/utils/requireRole";
+import { pageHead } from "@/router/utils/seo";
 
 export const Route = createFileRoute("/_app/manage")({
   validateSearch: standSearchSchema,
   beforeLoad: ({ context }) => requirePage(context.viewer, "/manage"),
+  head: pageHead("components.nav.manage"),
   component: ManagePage,
 });
 

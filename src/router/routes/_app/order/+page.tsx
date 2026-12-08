@@ -5,6 +5,7 @@ import { ChevronRight, Store } from "lucide-react";
 
 import { CurrentOrderCard } from "@/router/routes/_app/order/-components/CurrentOrderCard";
 import { requirePage } from "@/router/utils/requireRole";
+import { pageHead } from "@/router/utils/seo";
 
 import { LoadError } from "@/components/custom/LoadError";
 import { PageHeader } from "@/components/custom/PageHeader";
@@ -18,6 +19,7 @@ import { useTranslation } from "@/i18n/hooks";
 
 export const Route = createFileRoute("/_app/order/")({
   beforeLoad: ({ context }) => requirePage(context.viewer, "/order"),
+  head: pageHead("components.nav.order"),
   component: OrderPage,
 });
 
