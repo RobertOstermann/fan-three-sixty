@@ -100,12 +100,5 @@ export function StandsTable(props: Props) {
     }),
   ];
 
-  return (
-    <DataTable
-      columns={columns}
-      data={stands}
-      toolbar={toolbar}
-      features={{ download: false, visibility: false }}
-    />
-  );
+  return <DataTable columns={columns} data={stands} toolbar={toolbar} />;
 }

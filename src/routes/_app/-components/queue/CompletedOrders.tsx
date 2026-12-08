@@ -99,11 +99,7 @@ export function CompletedOrders(props: Props) {
       data={orders.data}
       emptyText="pages.queue.completed.empty"
       // Kept out of the URL, where the admin's stands table has its own state
-      features={{
-        download: false,
-        visibility: false,
-        tableSearchParams: false,
-      }}
+      features={{ tableSearchParams: false }}
     />
   );
 }

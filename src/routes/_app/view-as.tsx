@@ -104,7 +104,6 @@ function ViewAsPage() {
           columns={columns}
           data={people.data}
           emptyText="pages.view_as.empty"
-          features={{ download: false, visibility: false }}
         />
       )}
     </div>

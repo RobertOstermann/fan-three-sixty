@@ -1,7 +1,4 @@
-import type { RefCallback } from "react";
 import { ms } from "convert";
-
-import type { MutableRefList } from "@/types/utilities";
 
 type ToFixedOptions = {
   localeOptions?: Intl.NumberFormatOptions;
@@ -129,73 +126,4 @@ export class Utilities {
   public static stripTrailingSlash(url: string): string {
     return url.replace(/\/$/, "");
   }
-}
-
-/**
- * Normalizes a value or array of values into an array, or undefined if the
- * value is undefined.
- *
- * @param value - The value to normalize.
- *
- * @returns The value as an array or undefined.
- */
-export function normalizeToArray<T>(value: T | T[] | undefined): T[] {
-  if (Array.isArray(value)) return value;
-  if (value !== undefined) return [value];
-  return [];
-}
-
-/**
- * Drop items whose key was already seen, keeping the first of each.
- *
- * @param items - The items to dedupe.
- * @param getKey - Returns the key two items are the same by.
- *
- * @returns The items in their original order, one per key.
- */
-export function uniqueBy<T>(items: T[], getKey: (item: T) => string): T[] {
-  const seen = new Set<string>();
-
-  return items.filter((item) => {
-    const key = getKey(item);
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
-}
-
-/**
- * Move an item to another index in place, shifting the items between. Does
- * nothing when either index is out of range or they're the same.
- *
- * @example
- *   const list = ["a", "b", "c"];
- *   moveItem(list, 0, 2); // list is ["b", "c", "a"]
- *
- * @param list - The list to reorder (an immer draft is fine).
- * @param from - The index of the item to move.
- * @param to - The index the item ends up at.
- */
-export function moveItem<T>(list: T[], from: number, to: number): void {
-  if (from === to || from < 0 || to < 0) return;
-  if (from >= list.length || to >= list.length) return;
-
-  list.splice(to, 0, ...list.splice(from, 1));
-}
-
-/** Merge a list of refs. Useful for applying multiple refs to a component. */
-export function mergeRefs<T>(...refs: MutableRefList<T>): RefCallback<T> {
-  return (val: T) => {
-    setRef(val, ...refs);
-  };
-}
-
-function setRef<T>(val: T, ...refs: MutableRefList<T>): void {
-  refs.forEach((ref) => {
-    if (typeof ref === "function") {
-      ref(val);
-    } else if (ref !== null && ref !== undefined) {
-      ref.current = val;
-    }
-  });
 }

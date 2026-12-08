@@ -167,27 +167,3 @@ export function validateLocale(locale: string | undefined): locale is Locale {
 
   return locale === "" || (LOCALES as string[]).includes(locale);
 }
-
-/**
- * Returns the first supported locale from the browser's preferred languages,
- * matching by language code when the exact region isn't supported (e.g. "es" or
- * "es-CL" resolve to "es-419"). This is what the "Default" language option
- * resolves to when the URL has no `{-$locale}` segment.
- *
- * @returns The browser's preferred supported locale, or `"en-US"`
- */
-export function getBrowserLocale(): LocaleCode {
-  const preferred =
-    typeof navigator === "undefined"
-      ? []
-      : navigator.languages.length > 0
-        ? navigator.languages
-        : [navigator.language];
-
-  for (const language of preferred) {
-    const locale = getValidLocale(language, language.split("-").at(0));
-    if (locale) return locale;
-  }
-
-  return "en-US";
-}

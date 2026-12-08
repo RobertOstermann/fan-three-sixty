@@ -1,6 +1,5 @@
 import { byLabel } from "@/helper/compare";
 import type { TranslationFunction, TranslationKey } from "@/i18n/constants";
-import { tKey } from "@/i18n/constants";
 
 /**
  * An option for a select, multi-select, combobox, or radio group field. Pass
@@ -11,21 +10,6 @@ export type FieldItem<T> = {
   value: T;
   disabled?: boolean;
 } & ({ text: TranslationKey; label?: never } | { label: string; text?: never });
-
-/** The answer to a Yes / No question, as a string. */
-export type YesNo = "yes" | "no";
-
-/** Yes / No answers, as `"yes"` and `"no"`. */
-export const YES_NO_ITEMS: FieldItem<YesNo>[] = [
-  { value: "yes", text: tKey("text.yes") },
-  { value: "no", text: tKey("text.no") },
-];
-
-/** Yes / No answers, as booleans. */
-export const BOOLEAN_YES_NO_ITEMS: FieldItem<boolean>[] = [
-  { value: true, text: tKey("text.yes") },
-  { value: false, text: tKey("text.no") },
-];
 
 /** A `FieldItem` whose display text has been resolved. */
 export type LabeledFieldItem<T> = {

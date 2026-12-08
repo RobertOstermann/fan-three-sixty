@@ -1,8 +1,6 @@
-import envCaster from "@niku/vite-env-caster";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
-import camelcase from "camelcase";
 import { nitro } from "nitro/vite";
 import { defineConfig, loadEnv } from "vite";
 import { imageTypes } from "vite-plugin-image-types";
@@ -40,12 +38,6 @@ export default defineConfig(({ mode }) => {
       svgr({
         include: "**/*.svg",
         svgrOptions: { exportType: "named", namedExport: "Svg" },
-      }),
-      envCaster({
-        transformKey: (plainKey) => camelcase(plainKey.replace("VITE_", "")),
-        declaration: "./src/types/global/vite-env.d.ts",
-        exportName: "viteEnv",
-        moduleName: "vite-env",
       }),
       imageTypes({
         eslintFormat: true,

@@ -11,7 +11,6 @@ export type ImagePath =
   | "/assets/images/food/pretzel.svg"
   | "/assets/images/food/soda.svg"
   | "/assets/images/food/water.svg"
-  | "/assets/images/profile.png"
   | "/favicon-192x192.png"
   | "/favicon-512x512.png"
   | "/favicon.ico"
@@ -83,11 +82,6 @@ const ImageFiles: Record<ImagePath, ImageFile> = {
     title: "water.svg",
     path: "/assets/images/food/water.svg",
     aspectRatio: "64/64",
-  },
-  "/assets/images/profile.png": {
-    title: "profile.png",
-    path: "/assets/images/profile.png",
-    aspectRatio: "36/36",
   },
   "/favicon-192x192.png": {
     title: "favicon-192x192.png",

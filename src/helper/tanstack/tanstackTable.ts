@@ -6,7 +6,6 @@ import type {
   FilterFn,
   Row,
   RowData,
-  Table,
 } from "@tanstack/react-table";
 import {
   columnFilteringFeature,
@@ -41,35 +40,10 @@ import {
 } from "tanstack-table-search-params/encoder-decoder";
 
 import type { FieldItem } from "@/components/tanstack/form/utilities/fieldItems";
-import { downloadBlob } from "@/helper/file/download";
 import type { FilterOption } from "@/types/global/tanstack";
 
 const escapeRegExp = (text: string) =>
   text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-
-/** Characters that make a spreadsheet run a cell as a formula */
-const FORMULA_PREFIX = /^[=+\-@\t\r]/;
-
-/**
- * Formats one CSV field: quoted, with quotes doubled, and prefixed with `'`
- * when a text value would run as a formula in a spreadsheet (CSV injection).
- * Objects are written as JSON rather than `[object Object]`.
- */
-function toCsvField(value: unknown) {
-  const text =
-    value === null || value === undefined
-      ? ""
-      : typeof value === "object"
-        ? value instanceof Date
-          ? value.toISOString()
-          : JSON.stringify(value)
-        : String(value);
-  // Numbers stay as they are, so negative amounts still read as numbers
-  const safe =
-    typeof value === "string" && FORMULA_PREFIX.test(text) ? `'${text}` : text;
-
-  return `"${safe.replaceAll('"', '""')}"`;
-}
 
 /**
  * The global filter used by `DataTable`. It ranks each cell with
@@ -273,42 +247,6 @@ export class TanstackTable {
    */
   static createColumnHelper<TData extends RowData>() {
     return createColumnHelper<DataTableFeatures, TData>();
-  }
-
-  /**
-   * Export the filtered and sorted table data to a csv, including rows on other
-   * pages. This does not work for multiple header groups.
-   *
-   * @param table - The table to download to a csv
-   * @param filename - The name of the csv file
-   */
-  static exportToCSV<TData extends RowData>(
-    table: Table<DataTableFeatures, TData>,
-    filename: string,
-  ) {
-    const rows = table.getPrePaginatedRowModel().rows;
-    const isDownloaded = (column: {
-      columnDef: { meta?: { download?: boolean } };
-    }) => column.columnDef.meta?.download ?? true;
-
-    const headers = (table.getHeaderGroups()[0]?.headers ?? [])
-      .filter((header) => isDownloaded(header.column))
-      .map((header) => toCsvField(header.column.columnDef.header));
-    const lines = rows.map((row) =>
-      row
-        .getVisibleCells()
-        .filter((cell) => isDownloaded(cell.column))
-        .map((cell) => toCsvField(cell.getValue()))
-        .join(","),
-    );
-
-    // CRLF and a BOM, so Excel reads the columns and non-ASCII text correctly
-    const csv = `\uFEFF${[headers.join(","), ...lines].join("\r\n")}`;
-
-    downloadBlob(
-      new Blob([csv], { type: "text/csv;charset=utf-8" }),
-      `${filename}.csv`,
-    );
   }
 
   /**

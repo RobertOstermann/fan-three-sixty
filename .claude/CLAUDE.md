@@ -98,6 +98,5 @@ interactively on warnings or failures, so run the commands individually.
 - Prisma 8 differs from earlier versions. Check the installed package's types
   and docs before writing queries or schema, rather than relying on memory.
 - Don't hand-edit generated files: `src/routeTree.gen.ts`,
-  `src/server/prisma/contract.d.ts` and `contract.json`, `src/types/image.ts`,
-  `src/types/global/vite-env.d.ts`.
+  `src/server/prisma/contract.d.ts` and `contract.json`, `src/types/image.ts`.
 - Migrations use `DATABASE_URL` (direct); the app uses `DATABASE_URL_POOLED`.

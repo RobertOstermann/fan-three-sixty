@@ -25,7 +25,7 @@ export type DataCardHeaderOptions = {
 type Props = {
   header: DataCardHeaderOptions;
   /**
-   * `center` for a table's title, `start` for a chart's
+   * `center` for a table's title
    *
    * @default "start"
    */
@@ -33,9 +33,8 @@ type Props = {
 };
 
 /**
- * The translated title row of a `DataTable` or `DataChart` card: a `text-xl`
- * title with an optional icon, an optional description under it, and controls
- * on the right. Tables center their title; charts align it to the start.
+ * The translated title row of a `DataTable` card: a `text-xl` title with an
+ * optional icon, an optional description under it, and controls on the right.
  */
 export function DataCardHeader(props: Props) {
   const { header, align = "start" } = props;

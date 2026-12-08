@@ -135,7 +135,6 @@
   "js/ts.preferences.autoImportSpecifierExcludeRegexes": [
     "@radix-ui/*",
     "cmdk",
-    "libphonenumber-js/\\w+",
     "ramda",
     "zod/mini",
     "zod/v3",

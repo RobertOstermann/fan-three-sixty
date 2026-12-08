@@ -1,8 +1,5 @@
 {
   "components": {
-    "chart": {
-      "no_data": "No data to show"
-    },
     "discard_changes": {
       "cancel": "Nevermind",
       "confirm": "Yes, discard",
@@ -11,18 +8,8 @@
     },
     "form": {
       "clear": "Clear",
-      "clear_all": "Clear all",
-      "file": {
-        "choose": "Choose a file",
-        "drag": "or drag it here",
-        "remove": "Remove file",
-        "replace": "Replace"
-      },
-      "pick_date": "Pick a date",
       "placeholder": "Placeholder",
-      "reset": "Reset",
       "search": "Search",
-      "select_all": "Select all",
       "submit": "Submit"
     },
     "input": {
@@ -76,15 +63,11 @@
     },
     "table": {
       "column": {
-        "filter_columns": "Filter Columns",
-        "hide": "Hide",
         "no_columns": "No columns selected",
-        "reset_filter_columns": "Reset",
         "sort_asc": "Asc",
         "sort_desc": "Desc",
         "sort_none": "None"
       },
-      "download": "Download data",
       "filter": "Filter",
       "no_results": "No results",
       "pagination": {
@@ -152,13 +135,6 @@
     "error": {
       "pattern": "This field is invalid",
       "required": "This field is required"
-    },
-    "fields": {
-      "phone": {
-        "country": {
-          "text": "Country code"
-        }
-      }
     }
   },
   "pages": {
@@ -287,8 +263,6 @@
       "queue_stand": "Stand"
     },
     "manage": {
-      "title": "Your stand",
-      "description": "Soon you can edit your stand, its menu and your staff.",
       "back": "Stands",
       "breadcrumb": "Breadcrumb",
       "load_error": "The stand could not be loaded.",
@@ -518,8 +492,6 @@
     "any": "Any",
     "cancel": "Cancel",
     "close": "Close",
-    "no": "No",
-    "save": "Save",
-    "yes": "Yes"
+    "save": "Save"
   }
 }

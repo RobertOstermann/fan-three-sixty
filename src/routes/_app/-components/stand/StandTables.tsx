@@ -97,7 +97,6 @@ export function MenuTable(props: {
           </Button>
         </>
       }
-      features={{ download: false, visibility: false }}
     />
   );
 }
@@ -158,7 +157,6 @@ export function StaffTable(props: {
           <Typography text="pages.manage.staff.add" />
         </Button>
       }
-      features={{ download: false, visibility: false }}
     />
   );
 }

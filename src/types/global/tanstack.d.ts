@@ -49,13 +49,6 @@ declare module "@tanstack/table-core" {
     /** The class applied to the column */
     columnClassName?: string;
     /**
-     * Enable downloading this column to a csv. Hidden columns are never
-     * downloaded.
-     *
-     * @default true
-     */
-    download?: boolean;
-    /**
      * Hide the column and do not enable unhiding it. This is useful for columns
      * only meant for filtering data.
      *
@@ -88,11 +81,7 @@ type SelectFilter = BaseFilter<"select"> & {
   options: readonly FilterOption[];
 };
 
-type MultiSelectFilter = BaseFilter<"multiselect"> & {
-  options: readonly FilterOption[];
-};
-
-export type Filter = SelectFilter | MultiSelectFilter;
+export type Filter = SelectFilter;
 
 export type FilterOption<T = any> = {
   /** The value to filter against */

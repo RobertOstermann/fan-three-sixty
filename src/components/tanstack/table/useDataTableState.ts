@@ -56,8 +56,6 @@ type ManualFeatures =
 
 /** The optional parts of a `DataTable`, as its `features` prop takes them */
 export type DataTableFeatureOptions<TData extends RowData> = ManualFeatures & {
-  /** The name of the file to download, or `false` to disable downloading */
-  download?: string | false;
   /**
    * The expanded row component. Defaults to row expansion disabled.
    *
@@ -73,8 +71,6 @@ export type DataTableFeatureOptions<TData extends RowData> = ManualFeatures & {
   pagination?: boolean | DataTablePaginationOptions;
   /** Determines if the row count is shown. Defaults to `true` */
   rowCount?: boolean;
-  /** Determines if column hiding is available. Defaults to `true` */
-  visibility?: boolean;
 };
 
 type Options<TData extends RowData> = {
@@ -85,21 +81,19 @@ type Options<TData extends RowData> = {
 };
 
 const NO_FEATURES = {
-  download: false,
   expandedRow: undefined,
   filter: false,
   pagination: false,
   manual: undefined,
   rowCount: false,
-  visibility: false,
   tableSearchParams: false,
 } as const;
 
 /**
  * The state behind a `DataTable`: resolves the `features` defaults, syncs
- * sorting, filters, visibility, and the page to the URL search params, clamps a
- * hand-edited page size and a page past the end, resets the page on filter or
- * sort changes, and builds the table.
+ * sorting, filters, and the page to the URL search params, clamps a hand-edited
+ * page size and a page past the end, resets the page on filter or sort changes,
+ * and builds the table.
  *
  * `useTable` returns a new `table` on every state change, so components that
  * take it as a prop re-render with it under the React Compiler.
@@ -112,13 +106,11 @@ export function useDataTableState<TData extends RowData>(
   const { columns, data, features, meta } = options;
 
   const {
-    download = "data",
     expandedRow,
     filter = "components.table.filter",
     pagination = true,
     manual,
     rowCount = true,
-    visibility = true,
     tableSearchParams = true,
   }: DataTableFeatureOptions<TData> = features === false
     ? NO_FEATURES
@@ -207,7 +199,8 @@ export function useDataTableState<TData extends RowData>(
     data,
     columns: processedColumns,
     getRowCanExpand: () => (expandedRow ? true : false),
-    enableHiding: visibility,
+    // Only `meta.hide` columns are hidden, and they cannot be shown
+    enableHiding: false,
     enableGlobalFilter: filter !== false,
     globalFilterFn: "fuzzy",
     manualPagination: !isPaginated || manual !== undefined,
@@ -247,7 +240,7 @@ export function useDataTableState<TData extends RowData>(
 
   return {
     table,
-    features: { download, expandedRow, filter, manual, rowCount, visibility },
+    features: { expandedRow, filter, manual, rowCount },
     isPaginated,
     pageSizeOptions,
   };

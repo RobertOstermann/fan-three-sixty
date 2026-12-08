@@ -99,11 +99,5 @@ export function UsersTable(props: Props) {
     }),
   ];
 
-  return (
-    <DataTable
-      columns={columns}
-      data={users}
-      features={{ download: false, visibility: false }}
-    />
-  );
+  return <DataTable columns={columns} data={users} />;
 }

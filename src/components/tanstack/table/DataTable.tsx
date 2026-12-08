@@ -59,8 +59,7 @@ export function DataTable<TData extends RowData>({
 }: DataTableProps<TData>) {
   const state = useDataTableState({ columns, data, features, meta });
   const { table, isPaginated, pageSizeOptions } = state;
-  const { download, expandedRow, filter, manual, rowCount, visibility } =
-    state.features;
+  const { expandedRow, filter, manual, rowCount } = state.features;
 
   return (
     <Card className="gap-2">
@@ -69,8 +68,6 @@ export function DataTable<TData extends RowData>({
         <DataTableToolbar
           table={table}
           filter={filter}
-          download={download}
-          visibility={visibility}
           rowCount={
             rowCount
               ? (manual?.rowCount ?? table.getFilteredRowModel().rows.length)

@@ -2,9 +2,6 @@ import type React from "react";
 import type { ReactTable, RowData } from "@tanstack/react-table";
 
 import { DebouncedInput } from "@/components/custom/DebouncedInput";
-import { ColumnVisibility } from "@/components/tanstack/table/components/ColumnVisibility";
-import { DownloadData } from "@/components/tanstack/table/components/DownloadData";
-import { FilterMultiSelect } from "@/components/tanstack/table/filters/FilterMultiSelect";
 import { FilterSelect } from "@/components/tanstack/table/filters/FilterSelect";
 import type { DataTableFeatures } from "@/helper/tanstack/tanstackTable";
 import type { TranslationKey } from "@/i18n/constants";
@@ -18,9 +15,6 @@ type Props<TData extends RowData> = {
   table: ReactTable<DataTableFeatures, TData>;
   /** The search placeholder, or `false` for no search */
   filter: TranslationKey | false;
-  /** The download file name, or `false` for no download */
-  download: string | false;
-  visibility: boolean;
   /** The row count to show, or `undefined` to hide it */
   rowCount: number | undefined;
   /** Shown after the row count. Defaults to "Rows" */
@@ -30,16 +24,13 @@ type Props<TData extends RowData> = {
 };
 
 /**
- * The controls above a `DataTable`: the search, the caller's controls, column
- * visibility, the download, the row count, and a row of column filters sorted
- * by their `order`.
+ * The controls above a `DataTable`: the search, the caller's controls, the row
+ * count, and a row of column filters sorted by their `order`.
  */
 export function DataTableToolbar<TData extends RowData>(props: Props<TData>) {
   const {
     table,
     filter,
-    download,
-    visibility,
     rowCount,
     rowCountLabel = "components.table.rows",
     children,
@@ -60,8 +51,7 @@ export function DataTableToolbar<TData extends RowData>(props: Props<TData>) {
       return filterX.order - filterY.order;
     });
 
-  const showFeatureSection =
-    filter || visibility || download || rowCount !== undefined;
+  const showFeatureSection = filter || rowCount !== undefined;
 
   return (
     <>
@@ -80,8 +70,6 @@ export function DataTableToolbar<TData extends RowData>(props: Props<TData>) {
             {children}
           </div>
           <div className="flex items-center gap-2">
-            {visibility && <ColumnVisibility table={table} />}
-            {download && <DownloadData table={table} filename={download} />}
             {rowCount !== undefined && (
               <p className="text-xs text-nowrap">
                 {rowCount} {t(rowCountLabel)}
@@ -101,14 +89,6 @@ export function DataTableToolbar<TData extends RowData>(props: Props<TData>) {
               case "select":
                 return (
                   <FilterSelect
-                    key={column.id}
-                    column={column}
-                    filter={filter}
-                  />
-                );
-              case "multiselect":
-                return (
-                  <FilterMultiSelect
                     key={column.id}
                     column={column}
                     filter={filter}
