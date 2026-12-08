@@ -1,0 +1,13 @@
+# lock files
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# github files
+.github/CODEOWNERS
+
+# codegen files
+src/routeTree.gen.ts
+src/server/prisma/contract.d.ts
+src/server/prisma/contract.json
+.output

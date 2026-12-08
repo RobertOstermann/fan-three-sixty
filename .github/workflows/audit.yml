@@ -1,0 +1,27 @@
+name: 🔒 Security Audit
+
+permissions:
+  contents: read
+
+on:
+  pull_request:
+    paths:
+      - "package.json"
+      - "package-lock.json"
+  workflow_dispatch:
+
+jobs:
+  audit:
+    name: Audit Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      - name: Audit Check
+        run: npm run audit
+        env:
+          # Keep in sync with the Audit entry in scripts/code-checks.ts.
+          IGNORED_VULNERABILITIES:

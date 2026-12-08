@@ -1,0 +1,165 @@
+{
+  /* Editor */
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  /* Explorer */
+  "explorer.fileNesting.patterns": {
+    "eslint.config.js": "prettier.config.js, .prettierignore",
+    "tsconfig.json": ".editorconfig, components.json, tsconfig.*.json",
+    "README.md": "CHANGELOG.md"
+  },
+  /* Files */
+  "files.associations": {
+    ".prettierrc": "jsonc",
+    "*.env": "properties",
+    ".env.*": "properties",
+    "*.css": "tailwindcss",
+    "styles.css": "scss"
+  },
+  "files.exclude": {
+    "**/.claude": false
+  },
+  "files.readonlyInclude": {
+    "src/routeTree.gen.ts": true,
+    "src/server/prisma/contract.d.ts": true,
+    "src/server/prisma/contract.json": true
+  },
+  /* Search */
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/.output": true,
+    "**/.nitro": true,
+    "**/.tanstack": true,
+    "**/*.code-search": true,
+    "src/routeTree.gen.ts": true,
+    "src/server/prisma/contract.d.ts": true,
+    "src/server/prisma/contract.json": true,
+    // Only allow searching the English (en-US) translations
+    "**/src/assets/locales/[a-df-z]*/**": true,
+    "**/src/assets/locales/e[a-mo-z]*/**": true,
+    "**/src/assets/locales/en[a-oq-zA-Z]*/**": true,
+    "**/src/assets/locales/en-[A-TV-Z]*/**": true
+  },
+  "search.useIgnoreFiles": false,
+  /* Workbench */
+  "workbench.editor.customLabels.enabled": true,
+  "workbench.editor.customLabels.patterns": {
+    // TanStack Router
+    "**/routes/**/route.tsx": "${dirname}/route.tsx",
+    "**/routes/**/index.tsx": "${dirname}/index.tsx"
+  },
+  /* Extensions */
+  // ESLint
+  "editor.codeActionsOnSave": ["source.fixAll.eslint"],
+  "eslint.format.enable": true,
+  // Git Prefix
+  // "gitPrefix.pattern": "(?:feature\\/RO_)?([^_]+).*",
+  // "gitPrefix.pattern": "(?:feature\\/RO_)?([^-]+-\\d+).*",
+  "gitPrefix.pattern": "(?:feature\\/RO_)?([^-]+-\\d+(?:-\\d+)*).*",
+  "gitPrefix.replacement": "$1 : ",
+  // i18n Ally
+  "i18n-ally.annotations": true,
+  "i18n-ally.annotationInPlace": false,
+  "i18n-ally.namespace": true,
+  "i18n-ally.defaultNamespace": "translation",
+  "i18n-ally.editor.preferEditor": true,
+  "i18n-ally.extract.keygenStyle": "snake_case",
+  "i18n-ally.ignoreMissingKeys": true,
+  "i18n-ally.keepFulfilled": true,
+  "i18n-ally.keystyle": "nested",
+  "i18n-ally.localesPaths": ["src/assets/locales"],
+  "i18n-ally.problems.disabled": true,
+  "i18n-ally.translate.engines": ["deepl", "google-cn", "google"],
+  "i18n-ally.readonly": true,
+  // This is a list of props that are used with the `TranslationKey` type and contain translatable text
+  "i18n-ally.regex.usageMatchAppend": [
+    // `text: "translation.key"` || `text="translation.key"` || text={"translation.key"}
+    "text\\s*[:=]\\s*(?:\\{\\s*)?['\"`]([^'\"`]+)['\"`](?:\\s*\\})?",
+    "cancelText\\s*[:=]\\s*(?:\\{\\s*)?['\"`]([^'\"`]+)['\"`](?:\\s*\\})?",
+    "confirmText\\s*[:=]\\s*(?:\\{\\s*)?['\"`]([^'\"`]+)['\"`](?:\\s*\\})?",
+    "description\\s*[:=]\\s*(?:\\{\\s*)?['\"`]([^'\"`]+)['\"`](?:\\s*\\})?",
+    "label\\s*[:=]\\s*(?:\\{\\s*)?['\"`]([^'\"`]+)['\"`](?:\\s*\\})?",
+    "removeLabel\\s*[:=]\\s*(?:\\{\\s*)?['\"`]([^'\"`]+)['\"`](?:\\s*\\})?",
+    "placeholder\\s*[:=]\\s*(?:\\{\\s*)?['\"`]([^'\"`]+)['\"`](?:\\s*\\})?",
+    "tooltip\\s*[:=]\\s*(?:\\{\\s*)?['\"`]([^'\"`]+)['\"`](?:\\s*\\})?",
+    // tKey("translation.key")
+    "tKey\\s*\\([^'\"`]*['\"`]([^'\"`]+)['\"`]\\s*,?\\s*\\)",
+    // setError("translation.key")
+    "setError\\s*\\([^'\"`]*['\"`]([^'\"`]+)['\"`]\\s*,?\\s*\\)",
+    // getUserFacingErrorMessage(error, "pages.feature.error")
+    "getUserFacingErrorMessage\\s*\\(\\s*[^,'\"`]*,\\s*['\"`]([^'\"`]+)['\"`]",
+    // knownMessages: { "Resend code throttled": "pages.register.resend_throttled" },
+    "knownMessages:\\s*\\{\\s*['\"`][^'\"`]+['\"`]\\s*:\\s*['\"`]([^'\"`]+)['\"`]",
+    "knownMessages:\\s*\\{[^:]*:\\s*['\"`][^'\"`]+['\"`]\\s*,\\s*['\"`][^'\"`]+['\"`]\\s*:\\s*['\"`]([^'\"`]+)['\"`]",
+    "knownMessages:\\s*\\{[^:]*:\\s*['\"`][^'\"`]+['\"`]\\s*,\\s*['\"`][^'\"`]+['\"`]\\s*:\\s*['\"`][^'\"`]+['\"`]\\s*,\\s*['\"`][^'\"`]+['\"`]\\s*:\\s*['\"`]([^'\"`]+)['\"`]"
+  ],
+  // "i18n-ally.sortKeys": true,
+  "i18n-ally.sourceLanguage": "en-US",
+  "i18n-ally.displayLanguage": "en-US",
+  "i18n-ally.translate.deepl.useFreeApiEntry": true,
+  // Path AutoComplete
+  "path-autocomplete.extensionOnImport": true,
+  "path-autocomplete.pathMappings": {
+    "/assets": "${workspace}/public/assets"
+  },
+  // Tailwind CSS
+  "tailwindCSS.experimental.classRegex": [
+    // https://github.com/paolotiu/tailwind-intellisense-regex-list?tab=readme-ov-file#tailwind-variants
+    ["tv\\(([^;]*)\\;", "{?\\s?[\\w].*:\\s*?[\"'`]([^\"'`]*).*?,?\\s?}?"],
+    // https://github.com/tailwindlabs/tailwindcss-intellisense/issues/1032#issuecomment-2575812786
+    ["(?<=cva\\([\\s\\S]*?)[\"']([^\"']+)[\"']"],
+    // https://github.com/paolotiu/tailwind-intellisense-regex-list?tab=readme-ov-file#string-endings-most-useful
+    ["\\b\\w*ClassName\\b\\s*(?:=|:)\\s*[\"'`]([^\"'`]*)[\"'`]"],
+    ["\\b\\w*ClassNames\\b\\s*(?:=|:)\\s*[\"'`]([^\"'`]*)[\"'`]"],
+    ["className\\s*:\\s*[\"'`]([^\"'`]*)[\"'`]"],
+    // cn("className")
+    ["cn\\(([^)]*)\\)", "[\"'`]([^\"'`]*)[\"'`]"],
+    // className={""}
+    ["[cC]lass[nN]ame={([^}]*)", "[\"'`]([^\"'`]*)[\"'`]"],
+    // useResolveClassNames("className")
+    ["useResolveClassNames\\(([^)]*)\\)", "[\"'`]([^\"'`]*)[\"'`]"]
+  ],
+  "tailwindCSS.lint.suggestCanonicalClasses": "ignore",
+  /* File Types */
+  // Javascript
+  "[javascript]": {
+    "editor.defaultColorDecorators": "always"
+  },
+  // Typescript
+  "[typescript]": {
+    "editor.defaultColorDecorators": "always"
+  },
+  "js/ts.tsdk.promptToUseWorkspaceVersion": true,
+  "js/ts.format.semicolons": "insert",
+  // - Exclude from import suggestions. These imports should only be used in specific components
+  "js/ts.preferences.autoImportSpecifierExcludeRegexes": [
+    "@radix-ui/*",
+    "cmdk",
+    "libphonenumber-js/\\w+",
+    "ramda",
+    "zod/mini",
+    "zod/v3",
+    "zod/v4",
+    "zod/v4-mini"
+  ],
+  "js/ts.preferences.importModuleSpecifier": "non-relative",
+  "js/ts.preferences.includePackageJsonAutoImports": "on",
+  "js/ts.preferences.quoteStyle": "double",
+  "js/ts.updateImportsOnFileMove.enabled": "always",
+  "js/ts.tsdk.path": "node_modules/typescript/lib",
+  // JSON
+  // "json.schemas": [
+  //   {
+  //     "fileMatch": ["src/assets/locales/**/language.json"],
+  //     "url": "./config/translations/language.schema.json"
+  //   },
+  //   {
+  //     "fileMatch": ["src/assets/locales/**/translation.json"],
+  //     "url": "./config/translations/translation.schema.json"
+  //   }
+  // ],
+  /* Other */
+  "git.branchPrefix": "feature/RO_",
+  "npm.packageManager": "npm",
+  "better-todo-tree.tree.scanMode": "workspace"
+}

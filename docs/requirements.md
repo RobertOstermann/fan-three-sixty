@@ -1,0 +1,44 @@
+# Technical Interview Project- FanThreeSixty
+
+As part of the interview process, we would like you to complete a brief project before your in-person technical interview.
+
+## Project Overview
+
+Please build a simple web-accessible application that addresses a common organizational challenge. Examples could include task tracking, help desk requests, asset inventory, event registration, volunteer scheduling, meeting coordination, or another practical workplace need.
+This project is intended to take no more than two hours. We are not expecting a polished or production-ready application. The goal is to understand how you approach problem solving, structure an application, make technical decisions, and communicate tradeoffs.
+
+## Project Requirements
+
+Your application should:
+
+- Address a clear organizational challenge.
+- Be available through a web-accessible URL.
+- Include a user-facing interface.
+- Include a supporting service or data layer.
+- Allow the user to view, create, update, or manage information in some way.
+  Free-tier hosting and simple data storage are acceptable.
+
+## Interview Discussion
+
+During the in-person technical interview, you will be asked to walk through what you built.
+
+Please be prepared to discuss:
+
+- The problem you chose to solve.
+- How the application works.
+- The structure of the user-facing portion of the application.
+- The structure of the supporting service or data layer.
+- How the application was deployed.
+- What decisions you made due to the two-hour time constraint.
+- What you would improve if you had more time.
+
+What We Are Evaluating
+We are primarily interested in your:
+
+- Problem-solving approach.
+- Technical judgment.
+- Ability to deliver a working solution within constraints.
+- Communication of design decisions and tradeoffs.
+- Understanding of how the application could be improved or scaled.
+
+Please bring the web-accessible URL and be ready to demonstrate the application during your interview.

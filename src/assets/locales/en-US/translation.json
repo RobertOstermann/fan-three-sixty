@@ -1,0 +1,120 @@
+{
+  "components": {
+    "chart": {
+      "no_data": "No data to show"
+    },
+    "discard_changes": {
+      "cancel": "Nevermind",
+      "confirm": "Yes, discard",
+      "description": "Are you sure you want to close this? Your progress will not be saved.",
+      "title": "Discard changes?"
+    },
+    "form": {
+      "clear": "Clear",
+      "clear_all": "Clear all",
+      "file": {
+        "choose": "Choose a file",
+        "drag": "or drag it here",
+        "remove": "Remove file",
+        "replace": "Replace"
+      },
+      "pick_date": "Pick a date",
+      "placeholder": "Placeholder",
+      "reset": "Reset",
+      "search": "Search",
+      "select_all": "Select all",
+      "submit": "Submit"
+    },
+    "input": {
+      "password": {
+        "hide": "Hide password",
+        "show": "Show password"
+      }
+    },
+    "keyboard_shortcuts": {
+      "open_search": "Search pages and actions",
+      "show_shortcuts": "Show keyboard shortcuts",
+      "toggle_sidebar": "Open or close the sidebar",
+      "toggle_theme": "Switch between light and dark mode"
+    },
+    "logo": {
+      "alt": "FanThreeSixty logo"
+    },
+    "sidebar": {
+      "description": "Displays the mobile sidebar.",
+      "title": "Sidebar",
+      "toggle": "Toggle Sidebar"
+    },
+    "status": {
+      "error": "Failed",
+      "pending": "In progress",
+      "success": "Done"
+    },
+    "table": {
+      "column": {
+        "filter_columns": "Filter Columns",
+        "hide": "Hide",
+        "no_columns": "No columns selected",
+        "reset_filter_columns": "Reset",
+        "sort_asc": "Asc",
+        "sort_desc": "Desc",
+        "sort_none": "None"
+      },
+      "download": "Download data",
+      "filter": "Filter",
+      "no_results": "No results",
+      "pagination": {
+        "first_page": "First page",
+        "last_page": "Last page",
+        "next_page": "Next page",
+        "page_of": "Page {{page}} of {{total}}",
+        "previous_page": "Previous page",
+        "rows_per_page": "Rows per page"
+      },
+      "rows": "Rows"
+    },
+    "theme_controller": {
+      "toggle": "Toggle Theme"
+    }
+  },
+  "form": {
+    "error": {
+      "pattern": "This field is invalid",
+      "required": "This field is required"
+    },
+    "fields": {
+      "phone": {
+        "country": {
+          "text": "Country code"
+        }
+      }
+    }
+  },
+  "pages": {
+    "home": {
+      "sign_out": "Sign out",
+      "signed_in_as": "Signed in as {{email}}",
+      "title": "FanThreeSixty",
+      "call": "Call {{name}}"
+    },
+    "sign_in": {
+      "email": "Email",
+      "google": "Continue with Google",
+      "have_account": "Already have an account? Sign in",
+      "no_account": "Need an account? Sign up",
+      "or": "or",
+      "password": "Password",
+      "sign_up": "Create account",
+      "social_error": "Google sign-in did not complete. Please try again.",
+      "title": "Sign in"
+    }
+  },
+  "text": {
+    "any": "Any",
+    "cancel": "Cancel",
+    "close": "Close",
+    "no": "No",
+    "save": "Save",
+    "yes": "Yes"
+  }
+}

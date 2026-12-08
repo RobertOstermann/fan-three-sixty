@@ -1,0 +1,49 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    /* Client */
+    {
+      "label": "client - npm start",
+      "type": "npm",
+      "script": "start",
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "close": false
+      }
+    },
+    /* Code Generation */
+    {
+      "label": "codegen: translations",
+      "type": "npm",
+      "script": "codegen:translations",
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "close": false
+      }
+    },
+    {
+      "label": "codegen: translations - generate",
+      "type": "npm",
+      "script": "codegen:translations:generate",
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "close": false
+      }
+    },
+    {
+      "label": "validate: translations",
+      "type": "npm",
+      "script": "validate:translations",
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "close": false
+      }
+    }
+    /* Other */
+  ],
+  "inputs": []
+}

@@ -1,0 +1,69 @@
+##################################################
+#################### general #####################
+##################################################
+./vscode
+./vs
+
+.vscode/command_variables.json
+temp
+
+# claude
+CLAUDE.local.md
+.claude/skills/local-*/
+
+##################################################
+##################### client #####################
+##################################################
+
+# dependencies
+node_modules
+.pnp
+.pnp.js
+
+# lock files
+yarn.lock
+pnpm-lock.yaml
+bun.lock
+bun.lockb
+
+# vscode
+.vscode/*
+!.vscode/recommended/
+!.vscode/extensions.json
+
+# debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# macOS
+.DS_Store
+*.pem
+
+# local env files
+.env
+.env*.local
+
+# typescript
+*.tsbuildinfo
+
+# translations
+config/translations
+src/types/global/translations/resources.d.ts
+
+
+# google service account key json file
+google-service-account-key.json
+
+# production
+build
+dist
+.output
+.nitro
+.vercel
+
+# tanstack
+.tanstack
+
+# local scratch files, may hold secrets
+temp/

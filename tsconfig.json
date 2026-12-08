@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "compilerOptions": {
+    "target": "es2024",
+    "useDefineForClassFields": true,
+    "module": "preserve",
+    "lib": ["DOM", "DOM.Iterable", "ES2024"],
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": false,
+    "noEmit": true,
+
+    /* Linting */
+    "strict": true,
+    "allowJs": false,
+    "skipLibCheck": true,
+    "allowSyntheticDefaultImports": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "types": [
+      "node",
+      "vite/client",
+      "vitest/globals",
+      "vite-plugin-svgr/client"
+    ],
+
+    /* Project Setup */
+    "paths": {
+      "@/*": ["./src/*"],
+      "@locales/*": ["./src/assets/locales/*"]
+    },
+
+    "plugins": [
+      /* Sort autocomplete suggestions */
+      {
+        "name": "ts-plugin-sort-import-suggestions",
+        "moveUpPatterns": ["@/", "\\.{1,2}/"], // Move local imports up
+        "moveDownPatterns": [] // Move less used imports down
+      }
+    ],
+    /* Type safety */
+    "noUncheckedIndexedAccess": true
+  },
+  "include": ["**/*.ts", "**/*.tsx", "src"],
+  // Files owned by the tsconfig.node.json project reference
+  "exclude": ["node_modules", "vite.config.ts", ".output", ".claude"],
+  "references": [
+    {
+      "path": "./tsconfig.node.json"
+    }
+  ]
+}
