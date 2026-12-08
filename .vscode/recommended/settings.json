@@ -22,7 +22,7 @@
     "**/.vercel": true
   },
   "files.readonlyInclude": {
-    "src/routeTree.gen.ts": true,
+    "src/router/codegen/routeTree.gen.ts": true,
     "src/server/prisma/contract.d.ts": true,
     "src/server/prisma/contract.json": true
   },
@@ -34,7 +34,7 @@
     "**/.nitro": true,
     "**/.tanstack": true,
     "**/*.code-search": true,
-    "src/routeTree.gen.ts": true,
+    "src/router/codegen/routeTree.gen.ts": true,
     "src/server/prisma/contract.d.ts": true,
     "src/server/prisma/contract.json": true,
     // Only allow searching the English (en-US) translations

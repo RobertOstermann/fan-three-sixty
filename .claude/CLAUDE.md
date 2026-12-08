@@ -45,7 +45,9 @@ interactively on warnings or failures, so run the commands individually.
 
 | Path                       | Contents                                   |
 | -------------------------- | ------------------------------------------ |
-| `src/routes`               | File-based pages and API routes            |
+| `src/router/routes`        | File-based pages and API routes            |
+| `src/router/components`    | Error, pending, and 404                    |
+| `src/router/utils`         | Route guards                               |
 | `src/server/trpc`          | `router.ts` (procedures), `trpc.ts` (base) |
 | `src/server/prisma`        | `contract.prisma` (schema), `db.ts`        |
 | `src/server/access`        | Roles, "view as", and permission checks    |
@@ -97,6 +99,6 @@ interactively on warnings or failures, so run the commands individually.
 
 - Prisma 8 differs from earlier versions. Check the installed package's types
   and docs before writing queries or schema, rather than relying on memory.
-- Don't hand-edit generated files: `src/routeTree.gen.ts`,
+- Don't hand-edit generated files: `src/router/codegen`,
   `src/server/prisma/contract.d.ts` and `contract.json`, `src/types/image.ts`.
 - Migrations use `DATABASE_URL` (direct); the app uses `DATABASE_URL_POOLED`.

@@ -7,7 +7,7 @@ yarn.lock
 .github/CODEOWNERS
 
 # codegen files
-src/routeTree.gen.ts
+src/router/codegen
 src/server/prisma/contract.d.ts
 src/server/prisma/contract.json
 .output

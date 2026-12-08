@@ -21,7 +21,10 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [
       tanstackStart({
+        srcDirectory: "src/router",
         router: {
+          routesDirectory: "./routes",
+          generatedRouteTree: "./codegen/routeTree.gen.ts",
           // A folder's own page and layout
           indexToken: { regex: "\\+page" },
           routeToken: { regex: "\\+layout" },

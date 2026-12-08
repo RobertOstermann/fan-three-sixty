@@ -48,7 +48,7 @@ Everyone, whatever their role, can also order for themselves.
 
 One TypeScript app serves both the pages and the API:
 
-- **Interface:** file-based routes in `src/routes`, built for phones first.
+- **Interface:** file-based routes in `src/router/routes`, built for phones first.
   Pages, tabs, filters, open sheets, and the cart live in the URL, so they
   survive a reload.
 - **Service:** tRPC procedures in `src/server/trpc` validate input with Zod and
@@ -138,17 +138,17 @@ and Homebrew, install dependencies, and create `.env`.
 
 ## Structure
 
-| Path                 | Contents                                         |
-| -------------------- | ------------------------------------------------ |
-| `src/routes`         | Pages, plus the `/api/trpc` and `/api/auth` APIs |
-| `src/server/trpc`    | tRPC routers                                     |
-| `src/server/access`  | Roles, "View as", and permission checks          |
-| `src/server`         | Also auth, and order, stand, and user logic      |
-| `src/server/prisma`  | Prisma contract (schema) and database client     |
-| `src/components`     | shadcn, form, table, and shared components       |
-| `src/assets/locales` | Translations                                     |
-| `migrations`         | Database migrations                              |
-| `docs`               | The brief and the implementation plan            |
+| Path                 | Contents                                                       |
+| -------------------- | -------------------------------------------------------------- |
+| `src/router`         | Router setup, pages, plus the `/api/trpc` and `/api/auth` APIs |
+| `src/server/trpc`    | tRPC routers                                                   |
+| `src/server/access`  | Roles, "View as", and permission checks                        |
+| `src/server`         | Also auth, and order, stand, and user logic                    |
+| `src/server/prisma`  | Prisma contract (schema) and database client                   |
+| `src/components`     | shadcn, form, table, and shared components                     |
+| `src/assets/locales` | Translations                                                   |
+| `migrations`         | Database migrations                                            |
+| `docs`               | The brief and the implementation plan                          |
 
 ## Scripts
 
