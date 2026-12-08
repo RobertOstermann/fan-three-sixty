@@ -1,9 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { cn } from "cn";
-import { RefreshCw } from "lucide-react";
+import dayjs from "dayjs";
 import { z } from "zod";
 
+import { FoodImage } from "@/components/custom/FoodImage";
 import { LoadError } from "@/components/custom/LoadError";
 import { NotFound } from "@/components/custom/NotFound";
 import {
@@ -13,15 +14,14 @@ import {
   PageHeader,
 } from "@/components/custom/PageHeader";
 import { Typography } from "@/components/custom/Typography";
-import { Button } from "@/components/shadcn/ui/button";
 import { Skeleton } from "@/components/shadcn/ui/skeleton";
 import { formatPrice } from "@/helper/formatPrice";
 import { requirePage } from "@/helper/requireRole";
 import { useTRPC } from "@/helper/trpc";
-import { tKey } from "@/i18n/constants";
 import { useTranslation } from "@/i18n/hooks";
-import { ORDER_STATUSES } from "@/server/orders/orderStatus";
-import { useToasts } from "@/store/local/toast/useToasts";
+import { OrderProgress } from "@/routes/_app/order/-components/OrderProgress";
+import { STATUS_ICONS } from "@/routes/_app/order/-components/orderStatusStyle";
+import { RefreshButton } from "@/routes/_app/order/-components/RefreshButton";
 
 export const Route = createFileRoute("/_app/order/status/$orderId")({
   params: {
@@ -40,27 +40,22 @@ function OrderStatusPage() {
   const { orderId } = Route.useParams();
   const trpc = useTRPC();
   const { t } = useTranslation();
-  const toasts = useToasts();
   const order = useQuery(
     trpc.customer.order.queryOptions({ orderId }, { staleTime: 0 }),
   );
 
-  const refresh = async () => {
-    const { isError } = await order.refetch();
-    // The last known status stays on screen, so say it may be out of date
-    if (isError) toasts.queue({ text: tKey("components.refresh_error") });
-  };
-
-  if (order.isPending) return <Skeleton className="h-60 w-full" />;
+  if (order.isPending)
+    return <Skeleton className="mx-auto h-96 w-full max-w-xl" />;
   if (order.error?.data?.code === "NOT_FOUND") return <NotFound />;
   if (!order.data) return <LoadError onRetry={() => void order.refetch()} />;
 
   const { data } = order;
-  const reached = ORDER_STATUSES.indexOf(data.status);
+  const ready = data.status === "completed";
+  const StatusIcon = STATUS_ICONS[data.status];
   const title = t("pages.queue.order", { id: data.id });
 
   return (
-    <div className="mx-auto flex w-full max-w-xl flex-col gap-6">
+    <div className="mx-auto flex w-full max-w-xl flex-col gap-4">
       <PageHeader
         breadcrumb={
           <Breadcrumb label="pages.manage.breadcrumb">
@@ -71,56 +66,77 @@ function OrderStatusPage() {
           </Breadcrumb>
         }
         title={title}
-        subtitle={data.standName}
+        subtitle={`${data.standName} · ${t("pages.order.placed", {
+          time: dayjs(data.createdAt).format("MMM D, h:mm A"),
+        })}`}
         actions={
-          <Button
-            variant="outline"
-            disabled={order.isFetching}
-            onClick={() => void refresh()}
-          >
-            <RefreshCw className={cn(order.isFetching && "animate-spin")} />
-            <Typography text="pages.queue.refresh" />
-          </Button>
+          <RefreshButton
+            isFetching={order.isFetching}
+            refetch={order.refetch}
+          />
         }
       />
-      <ol className="grid grid-cols-3 gap-2" aria-live="polite">
-        {ORDER_STATUSES.map((status, index) => (
-          <li
-            key={status}
-            className="flex flex-col gap-2 text-center text-sm"
-            aria-current={index === reached ? "step" : undefined}
-          >
-            <span
-              className={cn(
-                "h-2 rounded-full",
-                index <= reached ? "bg-primary" : "bg-muted",
-              )}
-            />
-            <span
-              className={cn(
-                index === reached ? "font-semibold" : "text-muted-foreground",
-              )}
-            >
-              {t(`pages.order.status.${status}`)}
-            </span>
-          </li>
-        ))}
-      </ol>
-      <ul className="flex flex-col gap-1 rounded-xl border p-4">
-        {data.items.map((item) => (
-          <li key={item.id} className="flex justify-between gap-3">
-            <span>{t("pages.queue.item", item)}</span>
-            <span>{formatPrice(item.priceCents * item.quantity)}</span>
-          </li>
-        ))}
-        <li className="flex justify-between gap-3 border-t pt-2 font-semibold">
+      <section
+        className={cn(
+          "flex flex-col items-center gap-4 rounded-2xl border bg-card p-5 text-center shadow-sm",
+          ready && "border-success bg-success/10",
+        )}
+      >
+        <span
+          aria-hidden
+          className={cn(
+            "flex size-20 items-center justify-center rounded-full",
+            ready ? "bg-success text-navy-900" : "bg-accent",
+          )}
+        >
+          <StatusIcon className="size-10" />
+        </span>
+        <div aria-live="polite" className="flex flex-col gap-1">
+          <h2 className="text-2xl font-semibold">
+            {t(`pages.order.headline.${data.status}`)}
+          </h2>
+          <p className="text-muted-foreground">
+            {t(`pages.order.message.${data.status}`, { stand: data.standName })}
+          </p>
+        </div>
+        <OrderProgress status={data.status} />
+        <p className="text-xs text-muted-foreground">
+          {t("pages.order.updated", {
+            time: dayjs(order.dataUpdatedAt).format("h:mm A"),
+          })}
+        </p>
+      </section>
+      <section className="flex flex-col gap-3 rounded-2xl border bg-card p-4 shadow-sm">
+        <h2 className="text-lg font-semibold">{t("pages.order.your_items")}</h2>
+        <ul className="flex flex-col gap-3">
+          {data.items.map((item) => (
+            <li key={item.id} className="flex items-center gap-3">
+              <FoodImage image={item.image} />
+              <span className="min-w-0 flex-1">
+                {t("pages.queue.item", item)}
+              </span>
+              <span>{formatPrice(item.priceCents * item.quantity)}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="flex justify-between gap-3 border-t pt-3 text-lg font-semibold">
           <Typography text="pages.order.total" />
           <span>{formatPrice(data.totalCents)}</span>
-        </li>
-      </ul>
-      <div className="text-center text-sm text-muted-foreground">
-        {t("pages.order.pickup", { ticket: data.ticketCode })}
-      </div>
+        </div>
+      </section>
+      <section className="flex flex-col items-center gap-1 rounded-2xl border-2 border-dashed p-4 text-center">
+        <Typography
+          className="text-sm text-muted-foreground"
+          text="pages.order.ticket"
+        />
+        <span className="font-mono text-2xl font-semibold tracking-wider">
+          {data.ticketCode}
+        </span>
+        <Typography
+          className="text-sm text-muted-foreground"
+          text="pages.order.pay"
+        />
+      </section>
     </div>
   );
 }

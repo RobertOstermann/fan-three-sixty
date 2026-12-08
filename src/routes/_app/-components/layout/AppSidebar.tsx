@@ -77,24 +77,26 @@ export function AppSidebar({ viewer }: { viewer: Viewer }) {
           <SidebarGroup>
             <SidebarGroupLabel>{t("components.nav.menu")}</SidebarGroupLabel>
             <SidebarMenu>
-              {ROLE_PAGES[viewer.view.role].map((page) => {
-                const { label, Icon } = NAV_ITEMS[page];
+              {[...ROLE_PAGES[viewer.view.role], "/profile" as const].map(
+                (page) => {
+                  const { label, Icon } = NAV_ITEMS[page];
 
-                return (
-                  <SidebarMenuItem key={page}>
-                    <SidebarMenuButton
-                      tooltip={t(label)}
-                      isActive={getNavPage(pathname) === page}
-                      render={<Link to={page} />}
-                    >
-                      <Icon />
-                      <SidebarMenuButtonLabel>
-                        {t(label)}
-                      </SidebarMenuButtonLabel>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                );
-              })}
+                  return (
+                    <SidebarMenuItem key={page}>
+                      <SidebarMenuButton
+                        tooltip={t(label)}
+                        isActive={getNavPage(pathname) === page}
+                        render={<Link to={page} />}
+                      >
+                        <Icon />
+                        <SidebarMenuButtonLabel>
+                          {t(label)}
+                        </SidebarMenuButtonLabel>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  );
+                },
+              )}
             </SidebarMenu>
           </SidebarGroup>
 

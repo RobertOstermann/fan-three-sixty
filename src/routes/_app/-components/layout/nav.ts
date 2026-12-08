@@ -3,6 +3,7 @@ import {
   Eye,
   ShoppingBag,
   Store,
+  UserPen,
   Users,
   UtensilsCrossed,
 } from "lucide-react";
@@ -14,6 +15,7 @@ export const NAV_ITEMS = {
   "/manage": { label: "components.nav.manage", Icon: UtensilsCrossed },
   "/queue": { label: "components.nav.queue", Icon: ClipboardList },
   "/order": { label: "components.nav.order", Icon: ShoppingBag },
+  "/profile": { label: "components.nav.profile", Icon: UserPen },
   "/view-as": { label: "components.view_as.title", Icon: Eye },
 } as const;
 

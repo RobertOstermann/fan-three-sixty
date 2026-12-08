@@ -16,6 +16,7 @@ import { Route as guestSignUpRouteImport } from './routes/(guest)/sign-up'
 import { Route as sharedPrivacyRouteImport } from './routes/(shared)/privacy'
 import { Route as sharedTermsRouteImport } from './routes/(shared)/terms'
 import { Route as AppManageRouteImport } from './routes/_app/manage'
+import { Route as AppProfileRouteImport } from './routes/_app/profile'
 import { Route as AppQueueRouteImport } from './routes/_app/queue'
 import { Route as AppViewAsRouteImport } from './routes/_app/view-as'
 import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
@@ -61,6 +62,11 @@ const sharedTermsRoute = sharedTermsRouteImport.update({
 const AppManageRoute = AppManageRouteImport.update({
   id: '/manage',
   path: '/manage',
+  getParentRoute: () => AppChar43layoutRoute,
+} as any)
+const AppProfileRoute = AppProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
   getParentRoute: () => AppChar43layoutRoute,
 } as any)
 const AppQueueRoute = AppQueueRouteImport.update({
@@ -132,6 +138,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof sharedPrivacyRoute
   '/terms': typeof sharedTermsRoute
   '/manage': typeof AppManageRoute
+  '/profile': typeof AppProfileRoute
   '/queue': typeof AppQueueRoute
   '/view-as': typeof AppViewAsRoute
   '/auth/callback': typeof AuthCallbackRoute
@@ -152,6 +159,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof sharedPrivacyRoute
   '/terms': typeof sharedTermsRoute
   '/manage': typeof AppManageRoute
+  '/profile': typeof AppProfileRoute
   '/queue': typeof AppQueueRoute
   '/view-as': typeof AppViewAsRoute
   '/auth/callback': typeof AuthCallbackRoute
@@ -174,6 +182,7 @@ export interface FileRoutesById {
   '/(shared)/privacy': typeof sharedPrivacyRoute
   '/(shared)/terms': typeof sharedTermsRoute
   '/_app/manage': typeof AppManageRoute
+  '/_app/profile': typeof AppProfileRoute
   '/_app/queue': typeof AppQueueRoute
   '/_app/view-as': typeof AppViewAsRoute
   '/auth/callback': typeof AuthCallbackRoute
@@ -196,6 +205,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/terms'
     | '/manage'
+    | '/profile'
     | '/queue'
     | '/view-as'
     | '/auth/callback'
@@ -216,6 +226,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/terms'
     | '/manage'
+    | '/profile'
     | '/queue'
     | '/view-as'
     | '/auth/callback'
@@ -237,6 +248,7 @@ export interface FileRouteTypes {
     | '/(shared)/privacy'
     | '/(shared)/terms'
     | '/_app/manage'
+    | '/_app/profile'
     | '/_app/queue'
     | '/_app/view-as'
     | '/auth/callback'
@@ -312,6 +324,13 @@ declare module '@tanstack/react-router' {
       path: '/manage'
       fullPath: '/manage'
       preLoaderRoute: typeof AppManageRouteImport
+      parentRoute: typeof AppChar43layoutRoute
+    }
+    '/_app/profile': {
+      id: '/_app/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof AppProfileRouteImport
       parentRoute: typeof AppChar43layoutRoute
     }
     '/_app/queue': {
@@ -403,6 +422,7 @@ declare module '@tanstack/react-router' {
 
 interface AppChar43layoutRouteChildren {
   AppManageRoute: typeof AppManageRoute
+  AppProfileRoute: typeof AppProfileRoute
   AppQueueRoute: typeof AppQueueRoute
   AppViewAsRoute: typeof AppViewAsRoute
   AppAdminUsersRoute: typeof AppAdminUsersRoute
@@ -416,6 +436,7 @@ interface AppChar43layoutRouteChildren {
 
 const AppChar43layoutRouteChildren: AppChar43layoutRouteChildren = {
   AppManageRoute: AppManageRoute,
+  AppProfileRoute: AppProfileRoute,
   AppQueueRoute: AppQueueRoute,
   AppViewAsRoute: AppViewAsRoute,
   AppAdminUsersRoute: AppAdminUsersRoute,

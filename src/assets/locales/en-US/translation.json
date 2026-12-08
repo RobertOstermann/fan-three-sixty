@@ -108,6 +108,7 @@
       "admin": "Stands",
       "manage": "My stand",
       "order": "Order",
+      "profile": "Profile",
       "queue": "Order queue",
       "sign_out": "Sign out",
       "menu": "Menu",
@@ -393,12 +394,10 @@
       "description": "Pick a stand, order with your ticket and follow your order.",
       "no_stands": "No stands are open right now.",
       "empty_menu": "This stand has nothing on its menu yet.",
-      "your_orders": "Your orders",
       "summary": "Order #{{id}} · {{total}}",
       "total": "Total",
       "view_order_one": "Review order · {{count}} item · {{total}}",
       "view_order_other": "Review order · {{count}} items · {{total}}",
-      "pickup": "Pay at pickup. Ticket {{ticket}}.",
       "status": {
         "pending": "Received",
         "in_progress": "Being made",
@@ -413,6 +412,25 @@
         "closed": "This stand is no longer taking orders.",
         "item_gone": "Something in your order is no longer on the menu. Please review it.",
         "error": "Your order could not be placed."
+      },
+      "current_orders": "Current orders",
+      "past_orders": "Past orders",
+      "stands": "Open stands",
+      "placed": "Placed {{time}}",
+      "updated": "Last checked {{time}}",
+      "progress": "Order progress",
+      "your_items": "Your items",
+      "ticket": "Ticket",
+      "pay": "Show your order number and pay at pickup.",
+      "headline": {
+        "pending": "We have your order",
+        "in_progress": "Your order is being made",
+        "completed": "Your order is ready!"
+      },
+      "message": {
+        "pending": "The stand will start on it soon.",
+        "in_progress": "Hang tight, it will not be long.",
+        "completed": "Head to {{stand}} to pick it up."
       }
     },
     "users": {
@@ -457,6 +475,12 @@
       "title": "Looks like this one spilled",
       "description": "The page you're after doesn't exist, or it has moved.",
       "home": "Back to home"
+    },
+    "profile": {
+      "title": "Profile",
+      "name": "Name",
+      "name_description": "Stands see this name on your orders.",
+      "error": "Your name could not be saved."
     },
     "view_as": {
       "title": "View as",

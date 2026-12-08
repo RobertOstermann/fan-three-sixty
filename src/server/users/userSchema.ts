@@ -2,6 +2,11 @@ import { z } from "zod";
 
 import { tKey } from "@/i18n/constants";
 
+/** What people change about themselves, shared with the server. */
+export const profileSchema = z.object({
+  name: z.string().trim().min(1, tKey("form.error.required")).max(60),
+});
+
 export const STAND_ROLES = ["none", "owner", "staff"] as const;
 
 /** A person's roles, as the admin's form sends them. */

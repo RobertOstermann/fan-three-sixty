@@ -2,6 +2,7 @@ import { getViewer, isRemoved } from "@/server/access/viewer";
 import { accountsRouter } from "./accountsRouter";
 import { customerRouter } from "./customerRouter";
 import { ordersRouter } from "./ordersRouter";
+import { profileRouter } from "./profileRouter";
 import { standRouter } from "./standRouter";
 import { standsRouter } from "./standsRouter";
 import { publicProcedure, router } from "./trpc";
@@ -19,6 +20,7 @@ export const appRouter = router({
   ),
   customer: customerRouter,
   orders: ordersRouter,
+  profile: profileRouter,
   stand: standRouter,
   stands: standsRouter,
   users: usersRouter,

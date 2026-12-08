@@ -33,6 +33,7 @@ async function main() {
       (await db.orm.public.Stand.first({ name: "Demo Stand" })) ??
       (await db.orm.public.Stand.create({
         name: "Demo Stand",
+        isActive: true,
       }));
 
     await db.orm.public.StandMember.create({

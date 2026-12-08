@@ -4,19 +4,18 @@ import { getOwnView, getViewOptions, resolveView, VIEW_COOKIE } from "./roles";
 
 type SessionUser = { id: string; email: string; name: string };
 
-/** Creates the `User` row on first sign-in. Everyone starts as a customer. */
+/**
+ * Creates the `User` row on first sign-in. Everyone starts as a customer. The
+ * name is only copied then, so one changed on the profile page is kept.
+ */
 async function ensureUser({ id, email, name }: SessionUser) {
   const existing = await db.orm.public.User.first({ id });
-  if (existing?.email === email.toLowerCase() && existing.name === name) {
-    return existing;
-  }
-
-  const profile = { email: email.toLowerCase(), name };
+  if (existing?.email === email.toLowerCase()) return existing;
 
   // An upsert, since a first page load can send several requests at once
   return db.orm.public.User.upsert({
-    create: { id, ...profile },
-    update: profile,
+    create: { id, email: email.toLowerCase(), name },
+    update: { email: email.toLowerCase() },
   });
 }
 

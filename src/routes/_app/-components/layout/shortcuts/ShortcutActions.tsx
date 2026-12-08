@@ -29,6 +29,7 @@ function useBuildGroups(viewer: Viewer): ShortcutActionGroup[] {
 
   const pagePaths = [
     ...ROLE_PAGES[view.role],
+    "/profile" as const,
     ...(options.length > 1 ? (["/view-as"] as const) : []),
   ];
   const pages = pagePaths.map((to): ShortcutAction => ({

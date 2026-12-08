@@ -32,6 +32,9 @@ order's status until it is ready to pick up.
 - **Deleting users:** the person is archived (`deletedAt`), so their orders stay
   intact, loses their roles, and can no longer use the app. Their login stays in
   Neon Auth. `npm run db:role` restores them.
+- **Names:** everyone can change their own name on the profile page. The app's
+  `User` row owns it: it is copied from Neon Auth on first sign-in only. Orders
+  show the current name.
 - **Where roles live:** `User.isAdmin` is app-wide. Owner and staff are rows in
   `StandMember`.
 - **One stand each:** a person is owner or staff of at most one stand
@@ -120,6 +123,10 @@ and translations.
 
 - [x] Stay signed in as several accounts and switch between them
 
+## Also: profile
+
+- [x] Profile page to change your name, shown on your orders
+
 ## 4. Staff
 
 - [x] Orders router: list by stand and status, move between statuses
@@ -135,6 +142,7 @@ and translations.
 - [x] Cart with quantities, ticket code, and place order
 - [x] Server checks the ticket, the stand, and the items, and sets the prices
 - [x] Order status page with a refresh button, limited to the customer's own orders
+- [x] Clearer order tracking: progress steps, current and past orders
 
 ## 6. Deploy and finish
 

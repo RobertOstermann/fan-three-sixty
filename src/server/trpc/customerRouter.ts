@@ -13,6 +13,12 @@ const id = z.number().int().positive();
 /** The customer's own orders shown, newest first */
 const ORDER_LIMIT = 10;
 
+/**
+ * Nothing marks an order as picked up, so a ready one stays current for about
+ * the length of an event
+ */
+const READY_FOR_MS = 3 * 60 * 60 * 1000;
+
 /** Ordering ahead, for any signed-in person */
 export const customerRouter = router({
   /** The stands taking orders */
@@ -99,6 +105,7 @@ export const customerRouter = router({
   orders: protectedProcedure.query(async ({ ctx }) => {
     const orders = await db.orm.public.Order.where({ userId: ctx.user.id })
       .include("stand")
+      .include("items")
       .orderBy((order) => order.createdAt.desc())
       .limit(ORDER_LIMIT)
       .all();
@@ -109,6 +116,14 @@ export const customerRouter = router({
       status: order.status,
       totalCents: order.totalCents,
       createdAt: order.createdAt,
+      isCurrent:
+        order.status !== "completed" ||
+        Date.now() - order.createdAt.getTime() < READY_FOR_MS,
+      items: order.items.map(({ id, name, quantity }) => ({
+        id,
+        name,
+        quantity,
+      })),
     }));
   }),
 
@@ -121,7 +136,7 @@ export const customerRouter = router({
         userId: ctx.user.id,
       })
         .include("stand")
-        .include("items")
+        .include("items", (items) => items.include("menuItem"))
         .first();
       if (!order) throw new TRPCError({ code: "NOT_FOUND" });
 
@@ -131,11 +146,14 @@ export const customerRouter = router({
         status: order.status,
         ticketCode: order.ticketCode,
         totalCents: order.totalCents,
+        createdAt: order.createdAt,
         items: order.items.map((item) => ({
           id: item.id,
           name: item.name,
           quantity: item.quantity,
           priceCents: item.priceCents,
+          // Removed menu items are only archived, so the picture is still there
+          image: item.menuItem?.image as FoodImage,
         })),
       };
     }),
