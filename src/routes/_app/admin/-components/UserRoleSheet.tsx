@@ -4,6 +4,7 @@ import type { inferRouterOutputs } from "@trpc/server";
 
 import type { FormSheetHandlers } from "@/components/custom/dialog/FormSheet";
 import { FormSheet } from "@/components/custom/dialog/FormSheet";
+import { LoadError } from "@/components/custom/LoadError";
 import { Typography } from "@/components/custom/Typography";
 import { useOnFormDirtyChange } from "@/components/tanstack/form/utilities/useOnFormDirtyChange";
 import { useAppForm } from "@/helper/tanstack/tanstackFormHook";
@@ -20,12 +21,15 @@ type Stand = inferRouterOutputs<AppRouter>["stands"]["list"][number];
 type Props = {
   userId: string | undefined;
   users: UserRow[] | undefined;
+  /** Whether the users failed to load */
+  isError: boolean;
+  onRetry: () => void;
   onClose: () => void;
 };
 
 /** The sheet that changes a person's roles. */
 export function UserRoleSheet(props: Props) {
-  const { userId, users, onClose } = props;
+  const { userId, users, isError, onRetry, onClose } = props;
 
   const trpc = useTRPC();
   const stands = useQuery(trpc.stands.list.queryOptions());
@@ -37,6 +41,7 @@ export function UserRoleSheet(props: Props) {
   const found = users?.find((row) => row.id === shown);
   // Admins cannot change themselves, even from a typed URL
   const user = found?.isSelf ? undefined : found;
+  const isFailed = (isError && !users) || (stands.isError && !stands.data);
 
   return (
     <FormSheet
@@ -46,17 +51,26 @@ export function UserRoleSheet(props: Props) {
       }}
       title="pages.users.form.title"
       description={user && `${user.name} (${user.email})`}
-      isLoading={!users || stands.isPending}
+      isLoading={!isFailed && (!users || stands.isPending)}
       error={
-        !user && (
-          <Typography
-            className="p-4 text-muted-foreground"
-            text={
-              found?.isSelf
-                ? "pages.users.form.self"
-                : "pages.users.form.not_found"
-            }
+        isFailed ? (
+          <LoadError
+            onRetry={() => {
+              onRetry();
+              void stands.refetch();
+            }}
           />
+        ) : (
+          !user && (
+            <Typography
+              className="p-4 text-muted-foreground"
+              text={
+                found?.isSelf
+                  ? "pages.users.form.self"
+                  : "pages.users.form.not_found"
+              }
+            />
+          )
         )
       }
     >

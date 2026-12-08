@@ -1,25 +1,95 @@
 # FanThreeSixty Take Home Project
 
-A small web application that addresses a common organizational challenge. See
-[docs/requirements.md](./docs/requirements.md) for the brief and
-[docs/plan.md](./docs/plan.md) for what is left to do.
+Concession pre-ordering for event venues.
 
-> **Status:** the skeleton runs. The app itself has not been chosen yet.
+**Live app: https://fan-three-sixty.vercel.app**
+
+## The problem
+
+Fans miss part of the event waiting in concession lines, and stands lose sales to
+people who give up. Here, ticket holders order from a stand ahead of time and
+follow the order until it is ready to pick up. Stand staff work through a queue
+of incoming orders.
+
+## Try it
+
+1. Sign up with email and password, or with Google. New users are customers.
+2. Choose a stand and add items to your order.
+3. Check out with a demo ticket code, `DEMO-1001` to `DEMO-1010`.
+4. Follow the order on its status page. Payment happens at pickup.
+
+The other roles are granted by someone with access, so nobody can choose their
+own:
+
+| Role     | Can do                                                |
+| -------- | ----------------------------------------------------- |
+| Customer | Order from an open stand with a ticket, and follow it |
+| Staff    | Work their stand's order queue, and edit orders       |
+| Owner    | Also edit their stand, its menu, and its staff        |
+| Admin    | Manage all stands and users                           |
+
+People with more than one role can use "View as" to see the app as a lower one.
+
+## How it works
+
+One TypeScript app serves both the pages and the API:
+
+- **Interface:** file-based routes in `src/routes`, built for phones first.
+  Pages, tabs, filters, open sheets, and the cart live in the URL, so they
+  survive a reload.
+- **Service:** tRPC procedures in `src/server/trpc` validate input with Zod and
+  check permissions on the server.
+- **Data:** Postgres, with `User`, `Stand`, `StandMember`, `MenuItem`, `Order`,
+  and `OrderItem`. The schema is in `src/server/prisma/contract.prisma`.
+- **Deployment:** Vercel for the app, Neon for the database and sign-in.
+  Migrations are applied separately with `npm run db:migrate`.
+
+## Decisions and tradeoffs
+
+The brief suggests two hours. I went past that to build the whole ordering loop
+with all four roles, and cut these corners:
+
+| Decision                                | Tradeoff                                                |
+| --------------------------------------- | ------------------------------------------------------- |
+| Fixed list of demo ticket codes         | No real ticket verification                             |
+| Pay at pickup                           | No-shows cost the stand                                 |
+| Refresh buttons instead of live updates | Simple, but staff and customers must ask for news       |
+| Clipart menu pictures                   | No file storage, but no real photos                     |
+| One stand per owner or staff member     | Simpler permissions, less flexible                      |
+| People are added by email               | They must have signed in once                           |
+| Prisma 8 release candidate              | Newer API with some risk of change; versions are pinned |
+
+Some things were worth doing properly:
+
+- The server sets prices and totals, and each order keeps a copy of the item
+  names and prices, so menu changes don't rewrite history.
+- Stands, menu items, and users are archived rather than deleted, so past orders
+  stay intact.
+- An order moves only from the status the caller saw, so two staff members can't
+  advance it twice.
+
+## What I would improve
+
+With more time, roughly in this order:
+
+1. More tests (only the role rules have any), starting with order changes.
+2. Live order updates and a "ready for pickup" notification.
+3. Payments and real ticket verification.
+4. Sold-out items and pickup times.
+5. For scale: paginate and filter on the server, and rate limit ordering.
+6. Stand locations, photo uploads, email invitations, and more languages.
 
 ## Stack
 
-| Area      | Choice                                                                 |
-| --------- | ---------------------------------------------------------------------- |
-| Framework | [TanStack Start](https://tanstack.com/start) (React, Vite)             |
+| Area      | Choice                                                                    |
+| --------- | ------------------------------------------------------------------------- |
+| Framework | [TanStack Start](https://tanstack.com/start) (React, Vite)                |
 | API       | [tRPC](https://trpc.io) with [TanStack Query](https://tanstack.com/query) |
-| Database  | [Neon](https://neon.com) Postgres with [Prisma](https://www.prisma.io) |
-| Auth      | [Neon Auth](https://neon.com/docs/auth/overview)                       |
-| UI        | [shadcn](https://ui.shadcn.com) (Base UI), Tailwind CSS                |
-| Forms     | [TanStack Form](https://tanstack.com/form) with Zod                    |
-| Tables    | [TanStack Table](https://tanstack.com/table)                           |
-
-Reference: the
-[TanStack Start + tRPC example](https://tanstack.com/start/latest/docs/framework/react/examples/with-trpc-react-query).
+| Database  | [Neon](https://neon.com) Postgres with [Prisma](https://www.prisma.io)    |
+| Auth      | [Neon Auth](https://neon.com/docs/auth/overview)                          |
+| UI        | [shadcn](https://ui.shadcn.com) (Base UI), Tailwind CSS                   |
+| Forms     | [TanStack Form](https://tanstack.com/form) with Zod                       |
+| Tables    | [TanStack Table](https://tanstack.com/table)                              |
 
 ## Getting Started
 
@@ -35,15 +105,15 @@ Fill in `.env` with the values from the Neon console. See
 
 ## Structure
 
-| Path                  | Contents                                        |
-| --------------------- | ----------------------------------------------- |
-| `src/routes`          | Pages, plus the `/api/trpc` and `/api/auth` APIs |
-| `src/server/trpc`     | tRPC procedures                                 |
-| `src/server/prisma`   | Prisma contract (schema) and database client    |
-| `src/server/auth.ts`  | Neon Auth proxy and session check               |
-| `src/components`      | shadcn, form, table, and shared components      |
-| `src/assets/locales`  | Translations                                    |
-| `public/assets`       | Images                                          |
+| Path                 | Contents                                         |
+| -------------------- | ------------------------------------------------ |
+| `src/routes`         | Pages, plus the `/api/trpc` and `/api/auth` APIs |
+| `src/server/trpc`    | tRPC procedures                                  |
+| `src/server/prisma`  | Prisma contract (schema) and database client     |
+| `src/server/auth.ts` | Neon Auth proxy and session check                |
+| `src/components`     | shadcn, form, table, and shared components       |
+| `src/assets/locales` | Translations                                     |
+| `public/assets`      | Images                                           |
 
 Users sign in with Google or with email and password. The browser talks to Neon Auth through the app's `/api/auth` proxy, so the
 session cookie is first party and `protectedProcedure` can verify it on the
@@ -53,13 +123,13 @@ Prisma 8 is a release candidate, so its packages are pinned to exact versions.
 
 ## Scripts
 
-| Command              | Description                                   |
-| -------------------- | --------------------------------------------- |
-| `npm start`          | Start the dev server                          |
-| `npm run build`      | Build for production                          |
-| `npm run preview`    | Run the production build                      |
-| `npm run checks`     | Type check, lint, and audit                   |
-| `npm run fix`        | Fix lint issues                               |
-| `npm run db:emit`    | Regenerate types after editing the contract   |
-| `npm run db:plan`    | Create a migration from contract changes      |
-| `npm run db:migrate` | Apply pending migrations                      |
+| Command              | Description                                 |
+| -------------------- | ------------------------------------------- |
+| `npm start`          | Start the dev server                        |
+| `npm run build`      | Build for production                        |
+| `npm run preview`    | Run the production build                    |
+| `npm run checks`     | Type check, lint, and audit                 |
+| `npm run fix`        | Fix lint issues                             |
+| `npm run db:emit`    | Regenerate types after editing the contract |
+| `npm run db:plan`    | Create a migration from contract changes    |
+| `npm run db:migrate` | Apply pending migrations                    |

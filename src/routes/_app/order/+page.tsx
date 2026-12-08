@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronRight, Store } from "lucide-react";
 
+import { LoadError } from "@/components/custom/LoadError";
 import { PageHeader } from "@/components/custom/PageHeader";
 import { Typography } from "@/components/custom/Typography";
 import { Badge } from "@/components/shadcn/ui/badge";
@@ -11,7 +12,6 @@ import { formatPrice } from "@/helper/formatPrice";
 import { requirePage } from "@/helper/requireRole";
 import { useTRPC } from "@/helper/trpc";
 import { useTranslation } from "@/i18n/hooks";
-import { LoadError } from "@/routes/_app/order/-components/LoadError";
 
 export const Route = createFileRoute("/_app/order/")({
   beforeLoad: ({ context }) => requirePage(context.viewer, "/order"),
@@ -36,7 +36,7 @@ function OrderPage() {
       />
       {stands.isPending ? (
         <Skeleton className="h-40 w-full" />
-      ) : stands.isError ? (
+      ) : !stands.data ? (
         <LoadError onRetry={() => void stands.refetch()} />
       ) : stands.data.length === 0 ? (
         <Typography
@@ -62,7 +62,9 @@ function OrderPage() {
           ))}
         </ul>
       )}
-      {orders.isError && <LoadError onRetry={() => void orders.refetch()} />}
+      {orders.isError && !orders.data && (
+        <LoadError onRetry={() => void orders.refetch()} />
+      )}
       {!!orders.data?.length && (
         <section className="flex flex-col gap-2">
           <h2 className="text-xl font-semibold">

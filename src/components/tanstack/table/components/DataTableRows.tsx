@@ -20,6 +20,7 @@ import type {
   DataTableFeatures,
   DataTableRow,
 } from "@/helper/tanstack/tanstackTable";
+import type { TranslationKey } from "@/i18n/constants";
 import { useTranslation } from "@/i18n/hooks";
 
 type Props<TData extends RowData> = {
@@ -28,6 +29,8 @@ type Props<TData extends RowData> = {
    * change, which is what re-renders the rows under the React Compiler.
    */
   table: TanstackTableInstance<DataTableFeatures, TData>;
+  /** Replaces "No results", for a table with no data at all */
+  emptyText?: TranslationKey;
   /** Renders an expanded row's content */
   expandedRow?: (row: DataTableRow<TData>) => React.ReactElement;
   /** Called with the row the pointer or focus enters, and `undefined` on leave */
@@ -41,7 +44,7 @@ type Props<TData extends RowData> = {
  * their expanded content, and the empty state.
  */
 export function DataTableRows<TData extends RowData>(props: Props<TData>) {
-  const { table, expandedRow, onRowHover, isRowHighlighted } = props;
+  const { table, emptyText, expandedRow, onRowHover, isRowHighlighted } = props;
 
   const { t } = useTranslation();
 
@@ -118,7 +121,7 @@ export function DataTableRows<TData extends RowData>(props: Props<TData>) {
             <TableCell colSpan={columnCount} className="h-24">
               <div className="flex size-full flex-col items-center justify-center gap-4 text-muted-foreground">
                 <SearchX />
-                {t("components.table.no_results")}
+                {t(emptyText ?? "components.table.no_results")}
               </div>
             </TableCell>
           </TableRow>

@@ -6,6 +6,7 @@ import { Trash2 } from "lucide-react";
 import { ConfirmDialog } from "@/components/custom/dialog/ConfirmDialog";
 import type { FormSheetHandlers } from "@/components/custom/dialog/FormSheet";
 import { FormSheet } from "@/components/custom/dialog/FormSheet";
+import { LoadError } from "@/components/custom/LoadError";
 import { QuantityStepper } from "@/components/custom/QuantityStepper";
 import { Typography } from "@/components/custom/Typography";
 import { Button } from "@/components/shadcn/ui/button";
@@ -34,9 +35,11 @@ export function OrderSheet(props: {
   orderId: number | undefined;
   /** The unfinished orders, once loaded */
   orders: Order[] | undefined;
+  /** Whether the orders failed to load */
+  isError: boolean;
   onClose: () => void;
 }) {
-  const { standId, orderId, orders, onClose } = props;
+  const { standId, orderId, orders, isError, onClose } = props;
 
   const trpc = useTRPC();
   const menu = useQuery(
@@ -60,12 +63,17 @@ export function OrderSheet(props: {
       }}
       title={tKey("pages.queue.edit.title")}
       titleOptions={{ id: orderId ?? shown?.id ?? 0 }}
-      isLoading={!menu.isError && (!menu.data || !orders)}
+      isLoading={!isError && !menu.isError && (!menu.data || !orders)}
       error={
-        menu.isError ? (
+        isError && !orders ? (
           <Typography
             className="p-4 text-muted-foreground"
+            text="pages.queue.load_error"
+          />
+        ) : menu.isError && !menu.data ? (
+          <LoadError
             text="pages.queue.edit.load_error"
+            onRetry={() => void menu.refetch()}
           />
         ) : (
           !order && (

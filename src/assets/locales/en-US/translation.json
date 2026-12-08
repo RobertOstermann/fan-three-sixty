@@ -138,7 +138,13 @@
     "quantity": {
       "decrease": "One fewer {{name}}",
       "increase": "One more {{name}}"
-    }
+    },
+    "load_error": {
+      "message": "This could not be loaded.",
+      "retry": "Try again"
+    },
+    "loading": "Loading",
+    "refresh_error": "Could not refresh. This may be out of date."
   },
   "form": {
     "error": {
@@ -244,7 +250,6 @@
       "description": "Create stands and choose who runs them.",
       "add": "New stand",
       "load_error": "The stands could not be loaded.",
-      "retry": "Try again",
       "empty": "No stands yet. Create the first one.",
       "columns": {
         "name": "Stand",
@@ -284,7 +289,6 @@
       "back": "Stands",
       "breadcrumb": "Breadcrumb",
       "load_error": "The stand could not be loaded.",
-      "retry": "Try again",
       "active": "Open",
       "inactive": "Closed",
       "edit": "Edit details",
@@ -324,7 +328,8 @@
           "lemonade": "Lemonade",
           "ice-cream": "Ice cream",
           "cotton-candy": "Cotton candy"
-        }
+        },
+        "empty": "No items on the menu yet."
       },
       "staff": {
         "add": "Add staff",
@@ -336,14 +341,14 @@
         "remove_description": "{{name}} will no longer see this stand's orders.",
         "not_found": "Nobody with that email has signed in yet.",
         "conflict": "That person already belongs to a stand.",
-        "error": "The staff list could not be saved."
+        "error": "The staff list could not be saved.",
+        "empty": "No staff yet."
       }
     },
     "queue": {
       "title": "Order queue",
       "description": "Start and complete your stand's orders.",
       "load_error": "The orders could not be loaded.",
-      "retry": "Try again",
       "order": "Order #{{id}}",
       "item": "{{quantity}} × {{name}}",
       "tabs": {
@@ -386,8 +391,6 @@
     "order": {
       "title": "Order ahead",
       "description": "Pick a stand, order with your ticket and follow your order.",
-      "load_error": "This could not be loaded.",
-      "retry": "Try again",
       "no_stands": "No stands are open right now.",
       "empty_menu": "This stand has nothing on its menu yet.",
       "your_orders": "Your orders",
@@ -416,7 +419,6 @@
       "title": "User management",
       "description": "Everyone who has signed in, and what they can do.",
       "load_error": "The users could not be loaded.",
-      "retry": "Try again",
       "columns": {
         "name": "Name",
         "email": "Email",

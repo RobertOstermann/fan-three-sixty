@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { z } from "zod";
 
+import { NotFound } from "@/components/custom/NotFound";
 import {
   Breadcrumb,
   BreadcrumbLink,
@@ -33,6 +34,8 @@ function AdminQueuePage() {
   const { tab = "pending", order } = Route.useSearch();
   const trpc = useTRPC();
   const stand = useQuery(trpc.stand.get.queryOptions({ standId }));
+
+  if (stand.error?.data?.code === "NOT_FOUND") return <NotFound />;
 
   return (
     <OrderQueue

@@ -5,6 +5,7 @@ import { z } from "zod";
 
 import { FormSheet } from "@/components/custom/dialog/FormSheet";
 import { FoodImage } from "@/components/custom/FoodImage";
+import { LoadError } from "@/components/custom/LoadError";
 import { NotFound } from "@/components/custom/NotFound";
 import {
   Breadcrumb,
@@ -22,7 +23,6 @@ import { useTRPC } from "@/helper/trpc";
 import { tKey } from "@/i18n/constants";
 import { useTranslation } from "@/i18n/hooks";
 import { CheckoutForm } from "@/routes/_app/order/-components/CheckoutForm";
-import { LoadError } from "@/routes/_app/order/-components/LoadError";
 import { MAX_QUANTITY } from "@/server/orders/orderSchema";
 
 /** The cart lives in the URL, so it survives a reload */
@@ -103,7 +103,7 @@ function StandMenuPage() {
   if (menu.isPending) return <Skeleton className="h-60 w-full" />;
   // Closed, deleted, or never existed
   if (menu.error?.data?.code === "NOT_FOUND") return <NotFound />;
-  if (menu.isError) return <LoadError onRetry={() => void menu.refetch()} />;
+  if (!menu.data) return <LoadError onRetry={() => void menu.refetch()} />;
 
   const count = lines.reduce((sum, line) => sum + line.quantity, 0);
   const total = lines.reduce(

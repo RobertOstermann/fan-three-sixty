@@ -14,6 +14,7 @@ import type {
   DataTableColumnDef,
   DataTableFeatures,
 } from "@/helper/tanstack/tanstackTable";
+import type { TranslationKey } from "@/i18n/constants";
 
 type DataTableProps<TData extends RowData> = {
   columns: DataTableColumnDef<TData>[];
@@ -23,6 +24,8 @@ type DataTableProps<TData extends RowData> = {
   /** Controls beside the search, such as an add button */
   toolbar?: React.ReactNode;
   features?: DataTableFeatureOptions<TData> | false;
+  /** Shown when there is no data at all, rather than no search results */
+  emptyText?: TranslationKey;
   meta?: TableMeta<DataTableFeatures, TData>;
   /**
    * Called with a row's data when the pointer enters it or focus moves into it,
@@ -48,6 +51,7 @@ export function DataTable<TData extends RowData>({
   header,
   toolbar,
   features = {},
+  emptyText,
   meta,
   onRowHover,
   isRowHighlighted,
@@ -85,6 +89,7 @@ export function DataTable<TData extends RowData>({
           >
             <DataTableRows
               table={table}
+              emptyText={data.length ? undefined : emptyText}
               expandedRow={expandedRow}
               onRowHover={onRowHover}
               isRowHighlighted={isRowHighlighted}

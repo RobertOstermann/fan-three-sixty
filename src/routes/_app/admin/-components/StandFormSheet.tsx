@@ -4,6 +4,7 @@ import type { inferRouterOutputs } from "@trpc/server";
 
 import type { FormSheetHandlers } from "@/components/custom/dialog/FormSheet";
 import { FormSheet } from "@/components/custom/dialog/FormSheet";
+import { LoadError } from "@/components/custom/LoadError";
 import { Typography } from "@/components/custom/Typography";
 import { useOnFormDirtyChange } from "@/components/tanstack/form/utilities/useOnFormDirtyChange";
 import { useAppForm } from "@/helper/tanstack/tanstackFormHook";
@@ -27,12 +28,15 @@ export type StandTarget = "new" | number;
 type Props = {
   target: StandTarget | undefined;
   stands: StandRow[] | undefined;
+  /** Whether the stands failed to load */
+  isError: boolean;
+  onRetry: () => void;
   onClose: () => void;
 };
 
 /** The sheet that creates or edits a stand. */
 export function StandFormSheet(props: Props) {
-  const { target, stands, onClose } = props;
+  const { target, stands, isError, onRetry, onClose } = props;
 
   const trpc = useTRPC();
   const people = useQuery(trpc.stands.people.queryOptions());
@@ -43,6 +47,7 @@ export function StandFormSheet(props: Props) {
 
   const stand = stands?.find((item) => item.id === shown);
   const isMissing = shown !== "new" && !stand;
+  const isFailed = (isError && !stands) || (people.isError && !people.data);
 
   return (
     <FormSheet
@@ -55,13 +60,22 @@ export function StandFormSheet(props: Props) {
           ? tKey("pages.admin.form.create_title")
           : tKey("pages.admin.form.edit_title")
       }
-      isLoading={!stands || people.isPending}
+      isLoading={!isFailed && (!stands || people.isPending)}
       error={
-        isMissing && (
-          <Typography
-            className="p-4 text-muted-foreground"
-            text="pages.admin.form.not_found"
+        isFailed ? (
+          <LoadError
+            onRetry={() => {
+              onRetry();
+              void people.refetch();
+            }}
           />
+        ) : (
+          isMissing && (
+            <Typography
+              className="p-4 text-muted-foreground"
+              text="pages.admin.form.not_found"
+            />
+          )
         )
       }
     >

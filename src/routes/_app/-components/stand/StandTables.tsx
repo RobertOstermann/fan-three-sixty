@@ -78,6 +78,7 @@ export function MenuTable(props: {
     <DataTable
       columns={columns}
       data={items}
+      emptyText="pages.manage.menu.empty"
       toolbar={
         <>
           {items.length === 0 && (
@@ -150,6 +151,7 @@ export function StaffTable(props: {
     <DataTable
       columns={columns}
       data={staff}
+      emptyText="pages.manage.staff.empty"
       toolbar={
         <Button onClick={onAdd}>
           <Plus />

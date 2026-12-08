@@ -4,9 +4,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 
 import { ConfirmDialog } from "@/components/custom/dialog/ConfirmDialog";
+import { LoadError } from "@/components/custom/LoadError";
 import { PageHeader } from "@/components/custom/PageHeader";
 import { Typography } from "@/components/custom/Typography";
-import { Button } from "@/components/shadcn/ui/button";
 import { DataTableSkeleton } from "@/components/tanstack/table/DataTableSkeleton";
 import { requirePage } from "@/helper/requireRole";
 import { useTRPC } from "@/helper/trpc";
@@ -64,13 +64,11 @@ function UsersPage() {
       />
       {users.isPending ? (
         <DataTableSkeleton />
-      ) : users.isError ? (
-        <div className="flex flex-col items-center gap-4 py-8">
-          <Typography text="pages.users.load_error" />
-          <Button variant="outline" onClick={() => void users.refetch()}>
-            <Typography text="pages.users.retry" />
-          </Button>
-        </div>
+      ) : !users.data ? (
+        <LoadError
+          text="pages.users.load_error"
+          onRetry={() => void users.refetch()}
+        />
       ) : (
         <UsersTable
           users={users.data}
@@ -84,6 +82,8 @@ function UsersPage() {
       <UserRoleSheet
         userId={userId}
         users={users.data}
+        isError={users.isError}
+        onRetry={() => void users.refetch()}
         onClose={() => openSheet(undefined)}
       />
       <ConfirmDialog

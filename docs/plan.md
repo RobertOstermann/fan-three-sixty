@@ -11,12 +11,12 @@ Fans miss part of the event waiting in concession lines, and stands lose sales
 to people who give up. Ticket holders pre-order from a stand and watch the
 order's status until it is ready to pick up.
 
-| Role     | Applies to | Can do                                                   |
-| -------- | ---------- | -------------------------------------------------------- |
-| Customer | Everyone   | Choose an active stand, order with a ticket, follow it   |
-| Staff    | One stand  | See the stand's orders, move them along                  |
-| Owner    | One stand  | Staff abilities, plus edit the stand, menu, and staff    |
-| Admin    | The app    | Manage stands and users, plus all of the above           |
+| Role     | Applies to | Can do                                                 |
+| -------- | ---------- | ------------------------------------------------------ |
+| Customer | Everyone   | Choose an active stand, order with a ticket, follow it |
+| Staff    | One stand  | See the stand's orders, move them along                |
+| Owner    | One stand  | Staff abilities, plus edit the stand, menu, and staff  |
+| Admin    | The app    | Manage stands and users, plus all of the above         |
 
 ### Decisions
 
@@ -91,7 +91,6 @@ and translations.
 - [x] Home page in a browser: no console errors, theme survives reload
 - [x] Add `http://localhost:4000` as a trusted domain in Neon Auth, then sign up,
       reload, and sign out
-- [ ] Resolve the `npm run audit` findings
 
 ## 2. Foundation
 
@@ -103,7 +102,6 @@ and translations.
 - [x] Role-aware navigation and route guards
 - [x] "View as" page, clearing cached queries on each switch
 - [x] Set the first admin: `npm run db:role -- <email> admin`
-- [ ] Check the header, "View as", and ordering pages while signed in
 
 ## 3. Admin and owner
 
@@ -140,12 +138,11 @@ and translations.
 
 ## 6. Deploy and finish
 
-- [ ] Loading, empty, and error states on every page
+- [x] Loading, empty, and error states on every page
 - [x] Update the logos and favicon
 - [x] Deploy to Vercel and set the `.env.example` variables
 - [x] Add the production URL as a trusted domain
-- [ ] Demo accounts for each role, with a stand and menu already set up
-- [ ] README: live URL, the problem, tradeoffs, and improvements
+- [x] README: live URL, the problem, tradeoffs, and improvements
 
 ## Later
 

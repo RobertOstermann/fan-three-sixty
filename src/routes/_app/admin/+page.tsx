@@ -5,6 +5,7 @@ import { Plus } from "lucide-react";
 import { z } from "zod";
 
 import { ConfirmDialog } from "@/components/custom/dialog/ConfirmDialog";
+import { LoadError } from "@/components/custom/LoadError";
 import { PageHeader } from "@/components/custom/PageHeader";
 import { Typography } from "@/components/custom/Typography";
 import { Button } from "@/components/shadcn/ui/button";
@@ -80,13 +81,11 @@ function AdminPage() {
       />
       {stands.isPending ? (
         <DataTableSkeleton />
-      ) : stands.isError ? (
-        <div className="flex flex-col items-center gap-4 py-8">
-          <Typography text="pages.admin.load_error" />
-          <Button variant="outline" onClick={() => void stands.refetch()}>
-            <Typography text="pages.admin.retry" />
-          </Button>
-        </div>
+      ) : !stands.data ? (
+        <LoadError
+          text="pages.admin.load_error"
+          onRetry={() => void stands.refetch()}
+        />
       ) : stands.data.length === 0 ? (
         <div className="flex flex-col items-center gap-4 rounded-lg border border-dashed p-8 text-center">
           <Typography
@@ -109,6 +108,8 @@ function AdminPage() {
       <StandFormSheet
         target={target}
         stands={stands.data}
+        isError={stands.isError}
+        onRetry={() => void stands.refetch()}
         onClose={() => openSheet(undefined)}
       />
       <ConfirmDialog

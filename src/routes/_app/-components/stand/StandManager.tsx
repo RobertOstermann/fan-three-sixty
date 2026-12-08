@@ -5,6 +5,7 @@ import { Pencil } from "lucide-react";
 
 import { ConfirmDialog } from "@/components/custom/dialog/ConfirmDialog";
 import { FormSheet } from "@/components/custom/dialog/FormSheet";
+import { LoadError } from "@/components/custom/LoadError";
 import { NotFound } from "@/components/custom/NotFound";
 import { PageHeader } from "@/components/custom/PageHeader";
 import { SearchTabs } from "@/components/custom/SearchTabs";
@@ -98,14 +99,14 @@ export function StandManager(props: Props) {
   if (stand.isPending) return <DataTableSkeleton />;
   // A stand that was deleted, or never existed
   if (stand.error?.data?.code === "NOT_FOUND") return <NotFound />;
-  if (stand.isError) {
+  if (!stand.data) {
     return (
-      <div className="flex flex-col items-center gap-4 py-8">
+      <div className="flex flex-col items-center">
         {breadcrumb}
-        <Typography text="pages.manage.load_error" />
-        <Button variant="outline" onClick={() => void stand.refetch()}>
-          <Typography text="pages.manage.retry" />
-        </Button>
+        <LoadError
+          text="pages.manage.load_error"
+          onRetry={() => void stand.refetch()}
+        />
       </div>
     );
   }

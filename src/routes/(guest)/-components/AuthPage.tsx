@@ -152,9 +152,15 @@ export function AuthPage({ mode, error: reason }: Props) {
                   </p>
                 )}
 
-                <form.SubmitButton status={undefined}>
-                  {t(title)}
-                </form.SubmitButton>
+                <form.Subscribe selector={(state) => state.isSubmitting}>
+                  {(isSubmitting) => (
+                    <form.SubmitButton
+                      status={isSubmitting ? "pending" : "idle"}
+                    >
+                      {t(title)}
+                    </form.SubmitButton>
+                  )}
+                </form.Subscribe>
               </form>
             </form.AppForm>
 

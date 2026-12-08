@@ -4,6 +4,7 @@ import { cn } from "cn";
 import { RefreshCw } from "lucide-react";
 import { z } from "zod";
 
+import { LoadError } from "@/components/custom/LoadError";
 import { NotFound } from "@/components/custom/NotFound";
 import {
   Breadcrumb,
@@ -17,9 +18,10 @@ import { Skeleton } from "@/components/shadcn/ui/skeleton";
 import { formatPrice } from "@/helper/formatPrice";
 import { requirePage } from "@/helper/requireRole";
 import { useTRPC } from "@/helper/trpc";
+import { tKey } from "@/i18n/constants";
 import { useTranslation } from "@/i18n/hooks";
-import { LoadError } from "@/routes/_app/order/-components/LoadError";
 import { ORDER_STATUSES } from "@/server/orders/orderStatus";
+import { useToasts } from "@/store/local/toast/useToasts";
 
 export const Route = createFileRoute("/_app/order/status/$orderId")({
   params: {
@@ -38,9 +40,16 @@ function OrderStatusPage() {
   const { orderId } = Route.useParams();
   const trpc = useTRPC();
   const { t } = useTranslation();
+  const toasts = useToasts();
   const order = useQuery(
     trpc.customer.order.queryOptions({ orderId }, { staleTime: 0 }),
   );
+
+  const refresh = async () => {
+    const { isError } = await order.refetch();
+    // The last known status stays on screen, so say it may be out of date
+    if (isError) toasts.queue({ text: tKey("components.refresh_error") });
+  };
 
   if (order.isPending) return <Skeleton className="h-60 w-full" />;
   if (order.error?.data?.code === "NOT_FOUND") return <NotFound />;
@@ -67,7 +76,7 @@ function OrderStatusPage() {
           <Button
             variant="outline"
             disabled={order.isFetching}
-            onClick={() => void order.refetch()}
+            onClick={() => void refresh()}
           >
             <RefreshCw className={cn(order.isFetching && "animate-spin")} />
             <Typography text="pages.queue.refresh" />

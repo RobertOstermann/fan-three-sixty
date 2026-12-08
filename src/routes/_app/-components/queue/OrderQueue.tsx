@@ -13,6 +13,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { cn } from "cn";
 import { RefreshCw } from "lucide-react";
 
+import { LoadError } from "@/components/custom/LoadError";
 import { PageHeader } from "@/components/custom/PageHeader";
 import { SearchTabs } from "@/components/custom/SearchTabs";
 import { Typography } from "@/components/custom/Typography";
@@ -79,7 +80,13 @@ export function OrderQueue(props: {
     ),
   });
   const isRefreshing = queries.some((query) => query.isFetching);
-  const refresh = () => queries.forEach((query) => void query.refetch());
+  const refresh = async () => {
+    const results = await Promise.all(queries.map((query) => query.refetch()));
+    // The orders already loaded stay on screen, so say they may be out of date
+    if (results.some((result) => result.isError && result.data)) {
+      toasts.queue({ text: tKey("components.refresh_error") });
+    }
+  };
 
   const mutation = useMutation(
     trpc.orders.move.mutationOptions({
@@ -146,7 +153,11 @@ export function OrderQueue(props: {
         title={<Typography text="pages.queue.title" />}
         subtitle={<Typography text="pages.queue.description" />}
         actions={
-          <Button variant="outline" disabled={isRefreshing} onClick={refresh}>
+          <Button
+            variant="outline"
+            disabled={isRefreshing}
+            onClick={() => void refresh()}
+          >
             <RefreshCw className={cn(isRefreshing && "animate-spin")} />
             <Typography text="pages.queue.refresh" />
           </Button>
@@ -161,12 +172,10 @@ export function OrderQueue(props: {
         />
       </div>
       {isFailed ? (
-        <div className="flex flex-col items-center gap-4 py-8">
-          <Typography text="pages.queue.load_error" />
-          <Button variant="outline" onClick={refresh}>
-            <Typography text="pages.queue.retry" />
-          </Button>
-        </div>
+        <LoadError
+          text="pages.queue.load_error"
+          onRetry={() => void refresh()}
+        />
       ) : queries.some((query) => !query.data) ? (
         <Skeleton className="h-60 w-full" />
       ) : (
@@ -216,6 +225,7 @@ export function OrderQueue(props: {
             ? [...queries[0].data, ...queries[1].data]
             : undefined
         }
+        isError={isFailed}
         onClose={() => setOpenOrder(undefined)}
       />
     </div>
