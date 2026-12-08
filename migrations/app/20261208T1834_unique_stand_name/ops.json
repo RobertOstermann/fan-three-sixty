@@ -1,0 +1,49 @@
+[
+  {
+    "id": "index.Stand.stand_unique_name_1fab31b7",
+    "label": "Create index \"stand_unique_name_1fab31b7\" on \"Stand\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "stand_unique_name_1fab31b7",
+        "table": "Stand"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"stand_unique_name_1fab31b7\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"stand_unique_name_1fab31b7\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"stand_unique_name_1fab31b7\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"stand_unique_name_1fab31b7\"",
+        "sql": "CREATE UNIQUE INDEX \"stand_unique_name_1fab31b7\" ON \"public\".\"Stand\" (lower(name)) WHERE (\"deletedAt\" IS NULL)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"stand_unique_name_1fab31b7\" exists on \"Stand\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND \"i\".\"indpred\" IS NOT NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"stand_unique_name_1fab31b7\"",
+          "i",
+          "I",
+          "\"public\".\"Stand\"",
+          "btree"
+        ]
+      }
+    ]
+  }
+]

@@ -1096,7 +1096,15 @@
                 }
               },
               "foreignKeys": [],
-              "indexes": [],
+              "indexes": [
+                {
+                  "expression": "lower(name)",
+                  "name": "stand_unique_name_1fab31b7",
+                  "prefix": "stand_unique_name",
+                  "unique": true,
+                  "where": "\"deletedAt\" IS NULL"
+                }
+              ],
               "primaryKey": {
                 "columns": [
                   "id"
@@ -1291,7 +1299,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "cd68efa564f10ae9941e3e834d78eb72ba2c8e6c61a3fe30bd7f8677bec7be63"
+    "storageHash": "967d78f043037552c59105ec4500b85bd13d522816170f9a4f1d962494d8e93a"
   },
   "requiredCapabilities": [
     "conn.interactiveTransactions",

@@ -5,12 +5,16 @@ import type { inferRouterOutputs } from "@trpc/server";
 import type { FormSheetHandlers } from "@/components/custom/dialog/FormSheet";
 import { FormSheet } from "@/components/custom/dialog/FormSheet";
 import { Typography } from "@/components/custom/Typography";
+import {
+  StandNameField,
+  useStandNameValidators,
+} from "@/components/stand/StandNameField";
 import { useOnFormDirtyChange } from "@/components/tanstack/form/utilities/useOnFormDirtyChange";
 import { useAppForm } from "@/helper/tanstack/tanstackFormHook";
 import { useTRPC } from "@/helper/trpc";
 import { useRefreshViewer } from "@/helper/useRefreshViewer";
 import { tKey } from "@/i18n/constants";
-import { standSchema } from "@/server/stands/standSchema";
+import { NAME_TAKEN, standSchema } from "@/server/stands/standSchema";
 import type { AppRouter } from "@/server/trpc/router";
 import { useToasts } from "@/store/local/toast/useToasts";
 
@@ -86,17 +90,20 @@ function StandForm(
       // Owners decide who an admin can "view as"
       void refreshViewer();
     },
-    onError: (error: { data?: { code?: string } | null }) =>
+    onError: (error: { message: string; data?: { code?: string } | null }) =>
       toasts.queue({
         text:
-          error.data?.code === "CONFLICT"
-            ? tKey("pages.admin.form.save_conflict")
-            : tKey("pages.admin.form.save_error"),
+          error.message === NAME_TAKEN
+            ? tKey("pages.admin.form.name_taken")
+            : error.data?.code === "CONFLICT"
+              ? tKey("pages.admin.form.save_conflict")
+              : tKey("pages.admin.form.save_error"),
       }),
   };
   const create = useMutation(trpc.stands.create.mutationOptions(options));
   const update = useMutation(trpc.stands.update.mutationOptions(options));
   const mutation = stand ? update : create;
+  const nameValidators = useStandNameValidators(stand);
 
   // Read once, so a background refetch doesn't reset the open form
   const [defaultValues] = useState(() => ({
@@ -133,10 +140,8 @@ function StandForm(
           />
         }
       >
-        <form.AppField name="name">
-          {(field) => (
-            <field.TextField label="pages.admin.form.name" required />
-          )}
+        <form.AppField name="name" validators={nameValidators}>
+          {() => <StandNameField stand={stand} />}
         </form.AppField>
         <form.AppField name="ownerId">
           {(field) => (

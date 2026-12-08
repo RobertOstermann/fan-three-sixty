@@ -3,6 +3,9 @@ import { z } from "zod";
 import { tKey } from "@/i18n/constants";
 import { FOOD_IMAGES } from "./foodImages";
 
+/** The error message that tells forms the stand name is in use */
+export const NAME_TAKEN = "stand_name_taken";
+
 /** A stand as its create and edit form sends it, shared with the server. */
 export const standSchema = z.object({
   name: z.string().trim().min(1, tKey("form.error.required")).max(60),

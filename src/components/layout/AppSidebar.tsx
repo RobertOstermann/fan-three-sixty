@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useHotkey } from "@tanstack/react-hotkeys";
 import { Link, useLocation } from "@tanstack/react-router";
+import { Undo2 } from "lucide-react";
 
 import { ThemeController } from "@/components/custom/ThemeController";
 import { Logo } from "@/components/images/Logo";
@@ -23,9 +24,10 @@ import {
   useSidebar,
 } from "@/components/shadcn/ui/sidebar";
 import { appHotkeys } from "@/helper/tanstack/tanstackHotkeys";
-import { ROLE_PAGES } from "@/helper/view";
+import { ROLE_PAGES, switchView } from "@/helper/view";
 import { useTranslation } from "@/i18n/hooks";
 import type { Viewer } from "@/routes/_app";
+import { viewKey } from "@/server/access/roles";
 import { usePersistStore } from "@/store/persistStore";
 
 export function AppSidebar({ viewer }: { viewer: Viewer }) {
@@ -33,6 +35,13 @@ export function AppSidebar({ viewer }: { viewer: Viewer }) {
   const { setOpenMobile, toggleSidebar } = useSidebar();
   const { pathname } = useLocation();
   const toggleTheme = usePersistStore((state) => state.theme.toggleTheme);
+
+  // The first option is the person's own role
+  const own = viewer.options[0]!;
+  const isEmulating = viewKey(viewer.view) !== viewKey(own);
+  const backLabel = t("components.view_as.back", {
+    role: t(`components.view_as.roles.${own.role}`),
+  });
 
   useHotkey(appHotkeys.toggleSidebar, () => toggleSidebar());
   useHotkey(appHotkeys.toggleTheme, () => toggleTheme());
@@ -94,6 +103,20 @@ export function AppSidebar({ viewer }: { viewer: Viewer }) {
         </SidebarContent>
 
         <SidebarFooter>
+          {isEmulating && (
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton
+                  variant="outline"
+                  tooltip={backLabel}
+                  onClick={() => switchView(undefined)}
+                >
+                  <Undo2 />
+                  <SidebarMenuButtonLabel>{backLabel}</SidebarMenuButtonLabel>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          )}
           <SidebarUserMenu viewer={viewer} />
         </SidebarFooter>
         <SidebarRail />

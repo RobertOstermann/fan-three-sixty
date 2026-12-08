@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'cd68efa564f10ae9941e3e834d78eb72ba2c8e6c61a3fe30bd7f8677bec7be63'>;
+  StorageHashBase<'967d78f043037552c59105ec4500b85bd13d522816170f9a4f1d962494d8e93a'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'acce1918cc027c4643d54a338c3244818bcb05a68c5bf3bee655dc1ed12e8310'>;
@@ -734,7 +734,15 @@ type ContractBase = Omit<
               };
               primaryKey: { readonly columns: readonly ['id'] };
               uniques: readonly [];
-              indexes: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'stand_unique_name_1fab31b7';
+                  readonly prefix: 'stand_unique_name';
+                  readonly expression: 'lower(name)';
+                  readonly where: '"deletedAt" IS NULL';
+                  readonly unique: true;
+                },
+              ];
               foreignKeys: readonly [];
             };
             readonly StandMember: {

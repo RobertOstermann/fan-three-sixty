@@ -2,8 +2,8 @@
 
 This checklist tracks the items left to complete for the take home project.
 
-See [requirements.md](./requirements.md) for the project overview. The target is
-about two hours, so anything not needed for the demo goes under "Later".
+See [requirements.md](./requirements.md) for the project overview. Anything not
+needed for the demo goes under "Later".
 
 ## The app: concession pre-ordering
 
@@ -37,7 +37,7 @@ order's status until it is ready to pick up.
 - **One stand each:** a person is owner or staff of at most one stand
   (`StandMember.userId` is unique), and a stand has one owner. Deleting a stand
   removes its memberships. Anyone can still order as a customer.
-- **View as:** a dropdown lets people see and act as a lower role, and switch
+- **View as:** a page lets people see and act as a lower role, and switch
   back to their own:
 
   | Highest role | Can view as                                          |
@@ -56,6 +56,8 @@ order's status until it is ready to pick up.
   pictures in `public/assets/images/food`. No uploads.
 - **Deleting:** stands and items are archived (`deletedAt`), so past orders stay
   intact. A stand with unfinished orders cannot be deleted.
+- **Stand names:** unique among stands that are not deleted, ignoring case. A
+  database index enforces it, and the forms check the name while it is typed.
 - **Active stands:** customers only see stands that are active and not deleted.
 - **Order lines:** the item name and price are copied onto the order, and the
   server calculates the total. Money is stored in cents.
@@ -96,7 +98,7 @@ and translations.
 - [x] `adminProcedure`, plus stand-level checks for staff and owners
 - [x] Server resolves the real user and the viewed role on each request
 - [x] Role-aware navigation and route guards
-- [x] "View as" dropdown, clearing cached queries on each switch
+- [x] "View as" page, clearing cached queries on each switch
 - [x] Set the first admin: `npm run db:role -- <email> admin`
 - [ ] Check the header, "View as", and work-in-progress pages while signed in
 

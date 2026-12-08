@@ -5,13 +5,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Project
 
 A take-home interview project: a small web app that addresses a common
-organizational challenge, deployed to a public URL, built in about two hours.
+organizational challenge, deployed to a public URL. Don't limit the work to the
+brief's two-hour target.
 
 - [docs/requirements.md](../docs/requirements.md): the brief
 - [docs/plan.md](../docs/plan.md): the checklist; update it as items are done
 
-Prefer the simplest thing that demos well. Anything not needed for the demo goes
-under "Later" in the plan. Every decision should be explainable in the interview.
+Prefer the simplest thing that demos well, including small touches that improve
+it. Anything not needed for the demo goes under "Later" in the plan. Every decision should be explainable in the interview.
 
 ## Stack
 

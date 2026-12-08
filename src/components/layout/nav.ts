@@ -1,5 +1,6 @@
 import {
   ClipboardList,
+  Eye,
   ShoppingBag,
   Store,
   Users,
@@ -13,6 +14,7 @@ export const NAV_ITEMS = {
   "/manage": { label: "components.nav.manage", Icon: UtensilsCrossed },
   "/queue": { label: "components.nav.queue", Icon: ClipboardList },
   "/order": { label: "components.nav.order", Icon: ShoppingBag },
+  "/view-as": { label: "components.view_as.title", Icon: Eye },
 } as const;
 
 /** The sidebar page a path belongs to: itself, or the page it sits under */

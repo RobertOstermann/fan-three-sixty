@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { ChevronsUpDown, Eye, LogOut, UserPlus, UserRound } from "lucide-react";
 
 import { Avatar, AvatarFallback } from "@/components/shadcn/ui/avatar";
@@ -7,12 +8,7 @@ import {
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
   DropdownMenuSeparator,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/shadcn/ui/dropdown-menu";
 import {
@@ -26,11 +22,10 @@ import { useAccounts } from "@/helper/useAccounts";
 import { switchView } from "@/helper/view";
 import { useTranslation } from "@/i18n/hooks";
 import type { Viewer } from "@/routes/_app";
-import { viewKey } from "@/server/access/roles";
 
 /**
  * The user button at the bottom of the sidebar. Shows the role being viewed,
- * and opens a menu to view as a lower role or sign out.
+ * and opens a menu to switch accounts, go to "View as", or sign out.
  */
 export function SidebarUserMenu({ viewer }: { viewer: Viewer }) {
   const { t } = useTranslation();
@@ -38,41 +33,6 @@ export function SidebarUserMenu({ viewer }: { viewer: Viewer }) {
   const { user, view, options } = viewer;
   const { accounts, switchTo, add } = useAccounts();
   const others = accounts.filter((account) => account.id !== user.id);
-
-  const label = (option: Viewer["options"][number]) => {
-    const role = t(`components.view_as.roles.${option.role}`);
-    const detail = [option.ownerName, option.standName]
-      .filter(Boolean)
-      .join(", ");
-
-    return detail ? `${role} (${detail})` : role;
-  };
-
-  const viewOptions = (
-    <>
-      <DropdownMenuRadioGroup
-        value={viewKey(view)}
-        onValueChange={(key: string) =>
-          // The first option is the person's own role
-          switchView(key === viewKey(options[0]!) ? undefined : key)
-        }
-      >
-        {options.map((option) => (
-          <DropdownMenuRadioItem key={viewKey(option)} value={viewKey(option)}>
-            {label(option)}
-          </DropdownMenuRadioItem>
-        ))}
-      </DropdownMenuRadioGroup>
-      {options[0]?.role === "admin" &&
-        !options.some((option) => option.role === "owner") && (
-          <DropdownMenuGroup>
-            <DropdownMenuLabel>
-              {t("components.view_as.no_owners")}
-            </DropdownMenuLabel>
-          </DropdownMenuGroup>
-        )}
-    </>
-  );
 
   return (
     <SidebarMenu>
@@ -108,27 +68,10 @@ export function SidebarUserMenu({ viewer }: { viewer: Viewer }) {
             {/* Customers have nothing to switch to */}
             {options.length > 1 && (
               <>
-                {/* A submenu has no room beside a phone's sidebar */}
-                {isMobile ? (
-                  <>
-                    <DropdownMenuGroup>
-                      <DropdownMenuLabel>
-                        {t("components.view_as.title")}
-                      </DropdownMenuLabel>
-                    </DropdownMenuGroup>
-                    {viewOptions}
-                  </>
-                ) : (
-                  <DropdownMenuSub>
-                    <DropdownMenuSubTrigger>
-                      <Eye />
-                      {t("components.view_as.title")}
-                    </DropdownMenuSubTrigger>
-                    <DropdownMenuSubContent className="w-auto min-w-48">
-                      {viewOptions}
-                    </DropdownMenuSubContent>
-                  </DropdownMenuSub>
-                )}
+                <DropdownMenuItem render={<Link to="/view-as" />}>
+                  <Eye />
+                  {t("components.view_as.title")}
+                </DropdownMenuItem>
                 <DropdownMenuSeparator />
               </>
             )}

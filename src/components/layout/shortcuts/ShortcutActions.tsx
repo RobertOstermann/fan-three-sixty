@@ -27,7 +27,11 @@ function useBuildGroups(viewer: Viewer): ShortcutActionGroup[] {
   );
   const { view, options } = viewer;
 
-  const pages = ROLE_PAGES[view.role].map((to): ShortcutAction => ({
+  const pagePaths = [
+    ...ROLE_PAGES[view.role],
+    ...(options.length > 1 ? (["/view-as"] as const) : []),
+  ];
+  const pages = pagePaths.map((to): ShortcutAction => ({
     id: to,
     label: NAV_ITEMS[to].label,
     link: { to },
@@ -35,6 +39,8 @@ function useBuildGroups(viewer: Viewer): ShortcutActionGroup[] {
 
   const viewAs = options
     .filter((option) => viewKey(option) !== viewKey(view))
+    // An admin has two per stand, too many to list: those are on "View as"
+    .filter((option) => options[0]?.role !== "admin" || !("standId" in option))
     .map((option): ShortcutAction => {
       const role = t(`components.view_as.roles.${option.role}`);
       const detail = [option.ownerName, option.standName]

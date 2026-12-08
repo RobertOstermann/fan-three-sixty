@@ -37,6 +37,9 @@ model Stand {
   members   StandMember[]
   menuItems MenuItem[]
   orders    Order[]
+
+  // Names are unique whatever their case; deleted stands free theirs
+  @@index(expression: sql`lower(name)`, unique: true, where: sql`"deletedAt" IS NULL`, name: "stand_unique_name")
 }
 
 /// A person's role at a stand. `userId` is the key: one stand per person.

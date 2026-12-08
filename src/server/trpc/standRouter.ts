@@ -6,6 +6,7 @@ import { db } from "@/server/prisma/db";
 import { findStand } from "@/server/stands/findStand";
 import type { FoodImage } from "@/server/stands/foodImages";
 import { SAMPLE_MENU } from "@/server/stands/sampleMenu";
+import { rejectTakenName } from "@/server/stands/standName";
 import {
   menuItemSchema,
   staffSchema,
@@ -67,10 +68,12 @@ export const standRouter = router({
   update: ownerProcedure
     .input(standDetailsSchema)
     .mutation(({ input: { standId, ...details } }) =>
-      db.transaction(async (tx) => {
-        await findStand(tx, standId);
-        await tx.orm.public.Stand.where({ id: standId }).update(details);
-      }),
+      db
+        .transaction(async (tx) => {
+          await findStand(tx, standId);
+          await tx.orm.public.Stand.where({ id: standId }).update(details);
+        })
+        .catch(rejectTakenName),
     ),
 
   /** Creates an item, or updates one when `itemId` is given */

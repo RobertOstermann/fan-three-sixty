@@ -19,6 +19,7 @@ import { Route as AppAdminRouteImport } from './routes/_app/admin'
 import { Route as AppManageRouteImport } from './routes/_app/manage'
 import { Route as AppOrderRouteImport } from './routes/_app/order'
 import { Route as AppQueueRouteImport } from './routes/_app/queue'
+import { Route as AppViewAsRouteImport } from './routes/_app/view-as'
 import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
 import { Route as AppAdminStandIdRouteImport } from './routes/_app/admin_.$standId'
 import { Route as AppAdminUsersRouteImport } from './routes/_app/admin_.users'
@@ -74,6 +75,11 @@ const AppQueueRoute = AppQueueRouteImport.update({
   path: '/queue',
   getParentRoute: () => AppRoute,
 } as any)
+const AppViewAsRoute = AppViewAsRouteImport.update({
+  id: '/view-as',
+  path: '/view-as',
+  getParentRoute: () => AppRoute,
+} as any)
 const AuthCallbackRoute = AuthCallbackRouteImport.update({
   id: '/auth/callback',
   path: '/auth/callback',
@@ -110,6 +116,7 @@ export interface FileRoutesByFullPath {
   '/manage': typeof AppManageRoute
   '/order': typeof AppOrderRoute
   '/queue': typeof AppQueueRoute
+  '/view-as': typeof AppViewAsRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/admin/$standId': typeof AppAdminStandIdRoute
   '/admin/users': typeof AppAdminUsersRoute
@@ -126,6 +133,7 @@ export interface FileRoutesByTo {
   '/manage': typeof AppManageRoute
   '/order': typeof AppOrderRoute
   '/queue': typeof AppQueueRoute
+  '/view-as': typeof AppViewAsRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/admin/$standId': typeof AppAdminStandIdRoute
   '/admin/users': typeof AppAdminUsersRoute
@@ -144,6 +152,7 @@ export interface FileRoutesById {
   '/_app/manage': typeof AppManageRoute
   '/_app/order': typeof AppOrderRoute
   '/_app/queue': typeof AppQueueRoute
+  '/_app/view-as': typeof AppViewAsRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/_app/admin_/$standId': typeof AppAdminStandIdRoute
   '/_app/admin_/users': typeof AppAdminUsersRoute
@@ -162,6 +171,7 @@ export interface FileRouteTypes {
     | '/manage'
     | '/order'
     | '/queue'
+    | '/view-as'
     | '/auth/callback'
     | '/admin/$standId'
     | '/admin/users'
@@ -178,6 +188,7 @@ export interface FileRouteTypes {
     | '/manage'
     | '/order'
     | '/queue'
+    | '/view-as'
     | '/auth/callback'
     | '/admin/$standId'
     | '/admin/users'
@@ -195,6 +206,7 @@ export interface FileRouteTypes {
     | '/_app/manage'
     | '/_app/order'
     | '/_app/queue'
+    | '/_app/view-as'
     | '/auth/callback'
     | '/_app/admin_/$standId'
     | '/_app/admin_/users'
@@ -286,6 +298,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppQueueRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/view-as': {
+      id: '/_app/view-as'
+      path: '/view-as'
+      fullPath: '/view-as'
+      preLoaderRoute: typeof AppViewAsRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/auth/callback': {
       id: '/auth/callback'
       path: '/auth/callback'
@@ -329,6 +348,7 @@ interface AppRouteChildren {
   AppManageRoute: typeof AppManageRoute
   AppOrderRoute: typeof AppOrderRoute
   AppQueueRoute: typeof AppQueueRoute
+  AppViewAsRoute: typeof AppViewAsRoute
   AppAdminStandIdRoute: typeof AppAdminStandIdRoute
   AppAdminUsersRoute: typeof AppAdminUsersRoute
 }
@@ -338,6 +358,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppManageRoute: AppManageRoute,
   AppOrderRoute: AppOrderRoute,
   AppQueueRoute: AppQueueRoute,
+  AppViewAsRoute: AppViewAsRoute,
   AppAdminStandIdRoute: AppAdminStandIdRoute,
   AppAdminUsersRoute: AppAdminUsersRoute,
 }

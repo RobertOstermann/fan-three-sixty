@@ -1,0 +1,93 @@
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { CheckIcon, LoaderCircleIcon, XIcon } from "lucide-react";
+
+import { TextField } from "@/components/tanstack/form/fields/TextField";
+import { useFieldContext } from "@/helper/tanstack/tanstackFormContext";
+import { useTRPC } from "@/helper/trpc";
+import { tKey } from "@/i18n/constants";
+import { useTranslation } from "@/i18n/hooks";
+
+type Stand = { id: number; name: string } | undefined;
+
+/** Whether there is a new name to look up. A change of case is not one. */
+const isNewName = (name: string, stand: Stand) =>
+  name.trim() !== "" && name.trim().toLowerCase() !== stand?.name.toLowerCase();
+
+/** Field validators that look the name up once typing pauses */
+export function useStandNameValidators(stand: Stand) {
+  const trpc = useTRPC();
+  const queryClient = useQueryClient();
+
+  return {
+    onChangeAsyncDebounceMs: 400,
+    onChangeAsync: async ({ value }: { value: string }) => {
+      if (!isNewName(value, stand)) return undefined;
+
+      const isAvailable = await queryClient
+        .fetchQuery(
+          trpc.stands.isNameAvailable.queryOptions(
+            { name: value.trim(), standId: stand?.id },
+            { staleTime: 0 },
+          ),
+        )
+        // Saving checks again, so a failed lookup doesn't block the form
+        .catch(() => true);
+
+      return isAvailable ? undefined : tKey("pages.admin.form.name_taken");
+    },
+  };
+}
+
+/** The stand name input, showing whether the name can be used */
+export function StandNameField({ stand }: { stand: Stand }) {
+  const field = useFieldContext<string>();
+  const trpc = useTRPC();
+  const { t } = useTranslation();
+
+  const name = field.state.value;
+  // Reads the validator's result without requesting it again
+  const { data: isAvailable } = useQuery(
+    trpc.stands.isNameAvailable.queryOptions(
+      { name: name.trim(), standId: stand?.id },
+      { enabled: false },
+    ),
+  );
+
+  const status = !isNewName(name, stand)
+    ? undefined
+    : field.state.meta.isValidating
+      ? "checking"
+      : field.state.meta.errors.length > 0
+        ? "taken"
+        : isAvailable
+          ? "available"
+          : undefined;
+
+  return (
+    <TextField
+      label="pages.admin.form.name"
+      required
+      adornment={
+        status === "checking" ? (
+          <LoaderCircleIcon
+            role="img"
+            aria-label={t("pages.admin.form.name_checking")}
+            className="size-4 animate-spin text-muted-foreground"
+          />
+        ) : status === "taken" ? (
+          <XIcon
+            role="img"
+            aria-label={t("pages.admin.form.name_taken")}
+            className="size-4 text-destructive"
+          />
+        ) : status === "available" ? (
+          <CheckIcon
+            role="img"
+            aria-label={t("pages.admin.form.name_available")}
+            className="size-4 text-green-600"
+          />
+        ) : undefined
+      }
+    />
+  );
+}

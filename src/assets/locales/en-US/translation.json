@@ -116,13 +116,13 @@
     },
     "view_as": {
       "title": "View as",
-      "no_owners": "No stand owners yet",
       "roles": {
         "admin": "Admin",
         "owner": "Owner",
         "staff": "Staff",
         "customer": "Customer"
-      }
+      },
+      "back": "Back to {{role}}"
     },
     "work_in_progress": {
       "badge": "Work in progress"
@@ -269,6 +269,9 @@
         "owner_hint": "Only people who have signed in and are not at another stand are listed.",
         "is_active": "Open for orders",
         "is_active_description": "Customers only see open stands.",
+        "name_available": "This name is available.",
+        "name_checking": "Checking the name…",
+        "name_taken": "Another stand already has that name.",
         "save_conflict": "That person already belongs to another stand.",
         "save_error": "The stand could not be saved.",
         "not_found": "This stand no longer exists."
@@ -384,6 +387,15 @@
       "title": "Looks like this one spilled",
       "description": "The page you're after doesn't exist, or it has moved.",
       "home": "Back to home"
+    },
+    "view_as": {
+      "title": "View as",
+      "description": "See the app as a lower role, and switch back here.",
+      "current": "Current",
+      "stand": "Stand",
+      "owner": "Owner",
+      "actions": "Actions",
+      "no_owners": "No stand owners yet"
     }
   },
   "text": {

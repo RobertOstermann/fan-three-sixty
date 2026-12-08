@@ -5,6 +5,10 @@ import type { inferRouterOutputs } from "@trpc/server";
 import type { FormSheetHandlers } from "@/components/custom/dialog/FormSheet";
 import { Typography } from "@/components/custom/Typography";
 import { FoodImagePicker } from "@/components/stand/FoodImagePicker";
+import {
+  StandNameField,
+  useStandNameValidators,
+} from "@/components/stand/StandNameField";
 import { useOnFormDirtyChange } from "@/components/tanstack/form/utilities/useOnFormDirtyChange";
 import { useAppForm } from "@/helper/tanstack/tanstackFormHook";
 import { useTRPC } from "@/helper/trpc";
@@ -13,6 +17,7 @@ import { tKey } from "@/i18n/constants";
 import type { FoodImage } from "@/server/stands/foodImages";
 import {
   menuItemSchema,
+  NAME_TAKEN,
   staffSchema,
   standDetailsSchema,
 } from "@/server/stands/standSchema";
@@ -35,9 +40,17 @@ export function StandDetailsForm(props: FormSheetHandlers & { stand: Stand }) {
         // The sidebar's "View as" shows stand names
         void refreshViewer();
       },
-      onError: () => toasts.queue({ text: tKey("pages.manage.details.error") }),
+      onError: (error) =>
+        toasts.queue({
+          text:
+            error.message === NAME_TAKEN
+              ? tKey("pages.admin.form.name_taken")
+              : tKey("pages.manage.details.error"),
+        }),
     }),
   );
+
+  const nameValidators = useStandNameValidators(stand);
 
   // Read once, so a background refetch doesn't reset the open form
   const [defaultValues] = useState(() => ({
@@ -61,10 +74,8 @@ export function StandDetailsForm(props: FormSheetHandlers & { stand: Stand }) {
           />
         }
       >
-        <form.AppField name="name">
-          {(field) => (
-            <field.TextField label="pages.admin.form.name" required />
-          )}
+        <form.AppField name="name" validators={nameValidators}>
+          {() => <StandNameField stand={stand} />}
         </form.AppField>
         <form.AppField name="isActive">
           {(field) => (
