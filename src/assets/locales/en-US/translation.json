@@ -124,9 +124,6 @@
       },
       "back": "Back to {{role}}"
     },
-    "work_in_progress": {
-      "badge": "Work in progress"
-    },
     "shortcut_actions": {
       "pages": "Pages",
       "actions": "Actions",
@@ -137,6 +134,10 @@
       "add": "Add another account",
       "continue_as": "Continue as {{email}}",
       "switch_error": "That account is no longer signed in."
+    },
+    "quantity": {
+      "decrease": "One fewer {{name}}",
+      "increase": "One more {{name}}"
     }
   },
   "form": {
@@ -368,11 +369,48 @@
         "in_progress": "Move back to In progress",
         "completed": "Move back to Completed"
       },
-      "refresh": "Refresh"
+      "refresh": "Refresh",
+      "edit": {
+        "open": "Edit order #{{id}}",
+        "title": "Order #{{id}}",
+        "total": "Total",
+        "empty": "Add at least one item, or delete the order.",
+        "delete": "Delete order",
+        "delete_description": "Order #{{id}} for {{name}} will be permanently deleted.",
+        "load_error": "The menu could not be loaded.",
+        "not_found": "This order is completed or no longer exists.",
+        "save_error": "The order could not be saved. It may have changed.",
+        "delete_error": "The order could not be deleted. It may have changed."
+      }
     },
     "order": {
       "title": "Order ahead",
-      "description": "Soon you can pick a stand, order with your ticket and follow your order."
+      "description": "Pick a stand, order with your ticket and follow your order.",
+      "load_error": "This could not be loaded.",
+      "retry": "Try again",
+      "no_stands": "No stands are open right now.",
+      "empty_menu": "This stand has nothing on its menu yet.",
+      "your_orders": "Your orders",
+      "summary": "Order #{{id}} · {{total}}",
+      "total": "Total",
+      "view_order_one": "Review order · {{count}} item · {{total}}",
+      "view_order_other": "Review order · {{count}} items · {{total}}",
+      "pickup": "Pay at pickup. Ticket {{ticket}}.",
+      "status": {
+        "pending": "Received",
+        "in_progress": "Being made",
+        "completed": "Ready for pickup"
+      },
+      "checkout": {
+        "title": "Your order",
+        "ticket": "Ticket code",
+        "hint": "For this demo, use DEMO-1001 through DEMO-1010. You pay at pickup.",
+        "place": "Place order",
+        "bad_ticket": "That ticket code is not valid.",
+        "closed": "This stand is no longer taking orders.",
+        "item_gone": "Something in your order is no longer on the menu. Please review it.",
+        "error": "Your order could not be placed."
+      }
     },
     "users": {
       "title": "User management",

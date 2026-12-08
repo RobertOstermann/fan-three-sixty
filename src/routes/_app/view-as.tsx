@@ -7,7 +7,7 @@ import { DataTable } from "@/components/tanstack/table/DataTable";
 import { TanstackTable } from "@/helper/tanstack/tanstackTable";
 import { switchView } from "@/helper/view";
 import { useTranslation } from "@/i18n/hooks";
-import type { Viewer } from "@/routes/_app";
+import type { Viewer } from "@/routes/_app/+layout";
 import { viewKey } from "@/server/access/roles";
 
 export const Route = createFileRoute("/_app/view-as")({

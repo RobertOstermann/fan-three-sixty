@@ -57,6 +57,11 @@ interactively on warnings or failures, so run the commands individually.
 
 ## Conventions
 
+- Routes are folders, not dotted file names: `+page.tsx` is a folder's own
+  page, `+layout.tsx` its layout, and `(group)` folders don't change the URL.
+- Components for one section live in a `-components` folder (the router ignores
+  the `-` prefix) in the closest route folder that covers every page using them.
+  `src/components` is for what is shared across sections.
 - Reuse an existing component before writing one or adding a dependency.
 - Everything must be responsive. Build for phones first (fans order from them),
   and check every page and dialog at phone, tablet, and desktop widths.

@@ -51,7 +51,7 @@ order's status until it is ready to pick up.
   the viewed role. Orders placed in customer view belong to the real user.
 
 - **Tickets:** there is no ticketing system, so a ticket code is checked against
-  a fixed demo list on the server and saved on the order.
+  a fixed demo list on the server (`DEMO-1001` to `DEMO-1010`) and saved on the order.
 - **Items:** each item belongs to one stand and shows one of the clipart
   pictures in `public/assets/images/food`. No uploads.
 - **Deleting:** stands and items are archived (`deletedAt`), so past orders stay
@@ -63,6 +63,8 @@ order's status until it is ready to pick up.
   server calculates the total. Money is stored in cents.
 - **Order status:** `pending` → `in_progress` → `completed`. Forward one
   step at a time; staff can move an order back to fix a mistake.
+- **Changing orders:** staff can edit or delete an order until it is completed.
+  Lines already ordered keep their price. Deleting removes the order for good.
 - **Order visibility:** staff and owners see only their own stands' orders.
 - **Updates:** no automatic updates yet; the staff queue has a refresh button.
 - **Payment:** none; customers pay at pickup.
@@ -101,7 +103,7 @@ and translations.
 - [x] Role-aware navigation and route guards
 - [x] "View as" page, clearing cached queries on each switch
 - [x] Set the first admin: `npm run db:role -- <email> admin`
-- [ ] Check the header, "View as", and work-in-progress pages while signed in
+- [ ] Check the header, "View as", and ordering pages while signed in
 
 ## 3. Admin and owner
 
@@ -126,14 +128,15 @@ and translations.
 - [x] Order queue for the user's stands, with a refresh button
 - [x] Board layout, with drag and drop on wider screens
 - [x] Admin: open any stand's queue from its page
+- [x] Click an unfinished order to edit its items or delete it
 - [x] Seed a few orders to build against, since customers come next
 
 ## 5. Customer
 
-- [ ] List active stands, then a stand's menu
-- [ ] Cart with quantities, ticket code, and place order
-- [ ] Server checks the ticket, the stand, and the items, and sets the prices
-- [ ] Order status page with a refresh button, limited to the customer's own orders
+- [x] List active stands, then a stand's menu
+- [x] Cart with quantities, ticket code, and place order
+- [x] Server checks the ticket, the stand, and the items, and sets the prices
+- [x] Order status page with a refresh button, limited to the customer's own orders
 
 ## 6. Deploy and finish
 

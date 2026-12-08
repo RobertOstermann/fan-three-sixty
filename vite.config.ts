@@ -22,7 +22,13 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [
-      tanstackStart(),
+      tanstackStart({
+        router: {
+          // A folder's own page and layout
+          indexToken: { regex: "\\+page" },
+          routeToken: { regex: "\\+layout" },
+        },
+      }),
       nitro(),
       // Must come after `tanstackStart`
       viteReact({

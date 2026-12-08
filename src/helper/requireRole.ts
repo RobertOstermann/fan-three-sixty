@@ -1,7 +1,7 @@
 import { redirect } from "@tanstack/react-router";
 
 import { ROLE_PAGES } from "@/helper/view";
-import type { Viewer } from "@/routes/_app";
+import type { Viewer } from "@/routes/_app/+layout";
 
 /** A route guard: sends people whose view lacks this page back home. */
 export function requirePage(viewer: Viewer, page: string) {

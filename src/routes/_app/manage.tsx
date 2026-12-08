@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { StandManager } from "@/components/stand/StandManager";
-import { standSearchSchema } from "@/components/stand/standSearch";
 import { requirePage } from "@/helper/requireRole";
+import { StandManager } from "@/routes/_app/-components/stand/StandManager";
+import { standSearchSchema } from "@/routes/_app/-components/stand/standSearch";
 
 export const Route = createFileRoute("/_app/manage")({
   validateSearch: standSearchSchema,
