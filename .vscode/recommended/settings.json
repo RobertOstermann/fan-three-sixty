@@ -16,7 +16,10 @@
     "styles.css": "scss"
   },
   "files.exclude": {
-    "**/.claude": false
+    "**/.claude": false,
+    "**/.output": true,
+    "**/.tanstack": true,
+    "**/.vercel": true
   },
   "files.readonlyInclude": {
     "src/routeTree.gen.ts": true,
