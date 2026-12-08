@@ -111,7 +111,8 @@
       "queue": "Order queue",
       "sign_out": "Sign out",
       "menu": "Menu",
-      "tools": "Tools"
+      "tools": "Tools",
+      "users": "Users"
     },
     "view_as": {
       "title": "View as",
@@ -176,7 +177,8 @@
       "sign_up": "Create account",
       "social_error": "Google sign-in did not complete. Please try again.",
       "title": "Sign in",
-      "subtitle": "Order ahead and skip the concession line."
+      "subtitle": "Order ahead and skip the concession line.",
+      "removed": "This account has been removed. Ask an admin to restore it."
     },
     "privacy": {
       "title": "Privacy Policy",
@@ -232,11 +234,84 @@
     },
     "admin": {
       "title": "Stand management",
-      "description": "Soon you can create and delete concession stands and choose their owners."
+      "description": "Create stands and choose who runs them.",
+      "add": "New stand",
+      "load_error": "The stands could not be loaded.",
+      "retry": "Try again",
+      "empty": "No stands yet. Create the first one.",
+      "columns": {
+        "name": "Stand",
+        "location": "Location",
+        "owner": "Owner",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "no_owner": "No owner",
+      "active": "Open",
+      "inactive": "Closed",
+      "edit": "Edit stand",
+      "delete": "Delete stand",
+      "delete_description": "{{name}} will be removed, and its owner and staff go back to being customers. Past orders are kept.",
+      "delete_conflict": "This stand has unfinished orders, so it cannot be deleted yet.",
+      "delete_error": "The stand could not be deleted.",
+      "form": {
+        "create_title": "New stand",
+        "edit_title": "Edit stand",
+        "name": "Name",
+        "location": "Location",
+        "owner": "Owner",
+        "owner_placeholder": "No owner",
+        "owner_search": "Search by name or email",
+        "owner_hint": "Only people who have signed in and are not at another stand are listed.",
+        "is_active": "Open for orders",
+        "is_active_description": "Customers only see open stands.",
+        "save_conflict": "That person already belongs to another stand.",
+        "save_error": "The stand could not be saved.",
+        "not_found": "This stand no longer exists."
+      }
     },
     "manage": {
       "title": "Your stand",
-      "description": "Soon you can edit your stand, its menu and your staff."
+      "description": "Soon you can edit your stand, its menu and your staff.",
+      "back": "Stands",
+      "breadcrumb": "Breadcrumb",
+      "load_error": "The stand could not be loaded.",
+      "retry": "Try again",
+      "active": "Open",
+      "inactive": "Closed",
+      "edit": "Edit details",
+      "tabs": {
+        "label": "Stand sections",
+        "menu": "Menu",
+        "staff": "Staff"
+      },
+      "details": {
+        "title": "Edit stand",
+        "error": "The stand could not be saved."
+      },
+      "menu": {
+        "add": "New item",
+        "edit": "Edit item",
+        "remove": "Remove item",
+        "name": "Item",
+        "price": "Price",
+        "actions": "Actions",
+        "remove_description": "{{name}} will no longer be offered. Past orders are kept.",
+        "error": "The menu could not be saved.",
+        "not_found": "This item no longer exists."
+      },
+      "staff": {
+        "add": "Add staff",
+        "remove": "Remove staff member",
+        "name": "Name",
+        "email": "Email",
+        "actions": "Actions",
+        "hint": "They need to have signed in once.",
+        "remove_description": "{{name}} will no longer see this stand's orders.",
+        "not_found": "Nobody with that email has signed in yet.",
+        "conflict": "That person already belongs to a stand.",
+        "error": "The staff list could not be saved."
+      }
     },
     "queue": {
       "title": "Order queue",
@@ -245,6 +320,45 @@
     "order": {
       "title": "Order ahead",
       "description": "Soon you can pick a stand, order with your ticket and follow your order."
+    },
+    "users": {
+      "title": "User management",
+      "description": "Everyone who has signed in, and what they can do.",
+      "load_error": "The users could not be loaded.",
+      "retry": "Try again",
+      "columns": {
+        "name": "Name",
+        "email": "Email",
+        "role": "Role",
+        "actions": "Actions"
+      },
+      "you": "You",
+      "admin": "Admin",
+      "owner": "Owner of {{stand}}",
+      "staff": "Staff at {{stand}}",
+      "customer": "Customer",
+      "edit": "Change role",
+      "delete": "Delete user",
+      "delete_description": "{{name}} will lose their roles and can no longer use the app. Past orders are kept.",
+      "delete_error": "The user could not be deleted.",
+      "form": {
+        "title": "Change role",
+        "is_admin": "Admin",
+        "is_admin_description": "Can manage every stand and user.",
+        "stand_role": "Stand role",
+        "stand_role_placeholder": "Choose a role",
+        "roles": {
+          "none": "None",
+          "owner": "Owner",
+          "staff": "Staff"
+        },
+        "stand": "Stand",
+        "stand_placeholder": "Choose a stand",
+        "owner_hint": "A stand has one owner. Saving replaces the current one.",
+        "error": "The role could not be saved.",
+        "not_found": "This user no longer exists.",
+        "self": "You already have full access, so your own role cannot be changed."
+      }
     }
   },
   "text": {

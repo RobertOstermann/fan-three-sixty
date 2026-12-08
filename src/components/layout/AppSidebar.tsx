@@ -4,7 +4,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 
 import { ThemeController } from "@/components/custom/ThemeController";
 import { Logo } from "@/components/images/Logo";
-import { NAV_ITEMS } from "@/components/layout/nav";
+import { getNavPage, NAV_ITEMS } from "@/components/layout/nav";
 import { KeyboardShortcutsItem } from "@/components/layout/shortcuts/KeyboardShortcutsItem";
 import { ShortcutActionsProvider } from "@/components/layout/shortcuts/ShortcutActions";
 import { SidebarUserMenu } from "@/components/layout/SidebarUserMenu";
@@ -70,7 +70,7 @@ export function AppSidebar({ viewer }: { viewer: Viewer }) {
                   <SidebarMenuItem key={page}>
                     <SidebarMenuButton
                       tooltip={t(label)}
-                      isActive={pathname === page}
+                      isActive={getNavPage(pathname) === page}
                       render={<Link to={page} />}
                     >
                       <Icon />

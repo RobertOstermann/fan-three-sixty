@@ -35,6 +35,7 @@ export async function getViewer(request: Request, responseHeaders: Headers) {
   if (!sessionUser) return null;
 
   const user = await ensureUser(sessionUser);
+  if (user.deletedAt) return null;
   const membership = await db.orm.public.StandMember.first({
     userId: user.id,
   });
@@ -77,4 +78,14 @@ export async function getViewer(request: Request, responseHeaders: Headers) {
       };
     }),
   };
+}
+
+/** Whether the signed-in person was deleted by an admin. */
+export async function isRemoved(request: Request, responseHeaders: Headers) {
+  const sessionUser = await getSessionUser(request, responseHeaders);
+  if (!sessionUser) return false;
+
+  const user = await db.orm.public.User.first({ id: sessionUser.id });
+
+  return Boolean(user?.deletedAt);
 }

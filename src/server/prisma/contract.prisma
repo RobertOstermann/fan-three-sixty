@@ -19,6 +19,8 @@ model User {
   email      String
   name       String
   isAdmin    Boolean      @default(false)
+  /// Set when an admin deletes them; they can no longer use the app
+  deletedAt  DateTime?
   createdAt  DateTime     @default(now())
   membership StandMember?
   orders     Order[]

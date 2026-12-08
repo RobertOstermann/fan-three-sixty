@@ -4,7 +4,7 @@ import { z } from "zod";
 import { AuthPage } from "@/components/layout/AuthPage";
 
 export const Route = createFileRoute("/sign-in")({
-  // Set when a social sign-in fails and returns here
+  // Set when a social sign-in fails, or the account was deleted
   validateSearch: z.object({ error: z.string().optional() }),
   component: SignInPage,
 });
@@ -12,5 +12,16 @@ export const Route = createFileRoute("/sign-in")({
 function SignInPage() {
   const search = Route.useSearch();
 
-  return <AuthPage mode="sign_in" hasSocialError={Boolean(search.error)} />;
+  return (
+    <AuthPage
+      mode="sign_in"
+      error={
+        search.error === "removed"
+          ? "removed"
+          : search.error
+            ? "social"
+            : undefined
+      }
+    />
+  );
 }

@@ -151,7 +151,8 @@ export function useDataTableState<TData extends RowData>(
         // `url` is the current path plus the new query, so no route typing applies
         navigate({ href: url });
       },
-      query,
+      // A route's own params widen this type; the library only reads its own
+      query: query as Record<string, string>,
       pathname: router.state.location.pathname,
     },
     {

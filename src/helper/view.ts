@@ -3,7 +3,7 @@ import { VIEW_COOKIE } from "@/server/access/roles";
 
 /** The pages each role can open, the first being where it lands. */
 export const ROLE_PAGES = {
-  admin: ["/admin"],
+  admin: ["/admin", "/admin/users"],
   owner: ["/manage", "/queue"],
   staff: ["/queue"],
   customer: ["/order"],

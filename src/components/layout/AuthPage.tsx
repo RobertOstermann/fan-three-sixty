@@ -20,12 +20,12 @@ const schema = z.object({
 
 type Props = {
   mode: "sign_in" | "sign_up";
-  /** Whether a social sign-in just failed */
-  hasSocialError?: boolean;
+  /** Why the person was sent here */
+  error?: "social" | "removed";
 };
 
 /** The shared card of the sign-in and create-account pages. */
-export function AuthPage({ mode, hasSocialError }: Props) {
+export function AuthPage({ mode, error: reason }: Props) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const isSignUp = mode === "sign_up";
@@ -89,9 +89,13 @@ export function AuthPage({ mode, hasSocialError }: Props) {
               </p>
             </div>
 
-            {hasSocialError && (
+            {reason && (
               <p role="alert" className="text-sm text-destructive">
-                {t("pages.sign_in.social_error")}
+                {t(
+                  reason === "removed"
+                    ? "pages.sign_in.removed"
+                    : "pages.sign_in.social_error",
+                )}
               </p>
             )}
 

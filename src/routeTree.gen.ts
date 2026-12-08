@@ -20,6 +20,8 @@ import { Route as AppManageRouteImport } from './routes/_app/manage'
 import { Route as AppOrderRouteImport } from './routes/_app/order'
 import { Route as AppQueueRouteImport } from './routes/_app/queue'
 import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
+import { Route as AppAdminStandIdRouteImport } from './routes/_app/admin_.$standId'
+import { Route as AppAdminUsersRouteImport } from './routes/_app/admin_.users'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
 import { Route as ApiTrpcSplatRouteImport } from './routes/api/trpc.$'
 
@@ -77,6 +79,16 @@ const AuthCallbackRoute = AuthCallbackRouteImport.update({
   path: '/auth/callback',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppAdminStandIdRoute = AppAdminStandIdRouteImport.update({
+  id: '/admin_/$standId',
+  path: '/admin/$standId',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAdminUsersRoute = AppAdminUsersRouteImport.update({
+  id: '/admin_/users',
+  path: '/admin/users',
+  getParentRoute: () => AppRoute,
+} as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
@@ -99,6 +111,8 @@ export interface FileRoutesByFullPath {
   '/order': typeof AppOrderRoute
   '/queue': typeof AppQueueRoute
   '/auth/callback': typeof AuthCallbackRoute
+  '/admin/$standId': typeof AppAdminStandIdRoute
+  '/admin/users': typeof AppAdminUsersRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/trpc/$': typeof ApiTrpcSplatRoute
 }
@@ -113,6 +127,8 @@ export interface FileRoutesByTo {
   '/order': typeof AppOrderRoute
   '/queue': typeof AppQueueRoute
   '/auth/callback': typeof AuthCallbackRoute
+  '/admin/$standId': typeof AppAdminStandIdRoute
+  '/admin/users': typeof AppAdminUsersRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/trpc/$': typeof ApiTrpcSplatRoute
 }
@@ -129,6 +145,8 @@ export interface FileRoutesById {
   '/_app/order': typeof AppOrderRoute
   '/_app/queue': typeof AppQueueRoute
   '/auth/callback': typeof AuthCallbackRoute
+  '/_app/admin_/$standId': typeof AppAdminStandIdRoute
+  '/_app/admin_/users': typeof AppAdminUsersRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/trpc/$': typeof ApiTrpcSplatRoute
 }
@@ -145,6 +163,8 @@ export interface FileRouteTypes {
     | '/order'
     | '/queue'
     | '/auth/callback'
+    | '/admin/$standId'
+    | '/admin/users'
     | '/api/auth/$'
     | '/api/trpc/$'
   fileRoutesByTo: FileRoutesByTo
@@ -159,6 +179,8 @@ export interface FileRouteTypes {
     | '/order'
     | '/queue'
     | '/auth/callback'
+    | '/admin/$standId'
+    | '/admin/users'
     | '/api/auth/$'
     | '/api/trpc/$'
   id:
@@ -174,6 +196,8 @@ export interface FileRouteTypes {
     | '/_app/order'
     | '/_app/queue'
     | '/auth/callback'
+    | '/_app/admin_/$standId'
+    | '/_app/admin_/users'
     | '/api/auth/$'
     | '/api/trpc/$'
   fileRoutesById: FileRoutesById
@@ -269,6 +293,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthCallbackRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_app/admin_/$standId': {
+      id: '/_app/admin_/$standId'
+      path: '/admin/$standId'
+      fullPath: '/admin/$standId'
+      preLoaderRoute: typeof AppAdminStandIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/admin_/users': {
+      id: '/_app/admin_/users'
+      path: '/admin/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AppAdminUsersRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
@@ -291,6 +329,8 @@ interface AppRouteChildren {
   AppManageRoute: typeof AppManageRoute
   AppOrderRoute: typeof AppOrderRoute
   AppQueueRoute: typeof AppQueueRoute
+  AppAdminStandIdRoute: typeof AppAdminStandIdRoute
+  AppAdminUsersRoute: typeof AppAdminUsersRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
@@ -298,6 +338,8 @@ const AppRouteChildren: AppRouteChildren = {
   AppManageRoute: AppManageRoute,
   AppOrderRoute: AppOrderRoute,
   AppQueueRoute: AppQueueRoute,
+  AppAdminStandIdRoute: AppAdminStandIdRoute,
+  AppAdminUsersRoute: AppAdminUsersRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)

@@ -16,6 +16,14 @@ export const Route = createFileRoute("/")({
       context.trpc.me.queryOptions(undefined, { staleTime: 0 }),
     );
     if (viewer) throw redirect({ to: ROLE_PAGES[viewer.view.role][0] });
+
+    // Signing in lands here, so say why a deleted account goes nowhere
+    const isRemoved = await context.queryClient.query(
+      context.trpc.isRemoved.queryOptions(undefined, { staleTime: 0 }),
+    );
+    if (isRemoved) {
+      throw redirect({ to: "/sign-in", search: { error: "removed" } });
+    }
   },
   component: HomePage,
 });

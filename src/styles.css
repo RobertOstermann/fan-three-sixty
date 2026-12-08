@@ -331,3 +331,33 @@ code {
     @apply bg-background text-foreground;
   }
 }
+
+/* #region Pointer cursor */
+/*
+ * Anything clickable gets the hand. Deliberately outside @layer so it also beats
+ * the `cursor-default` that shadcn puts on menu and list items. Disabled
+ * controls keep their own cursor, as does the sidebar's resize rail.
+ */
+:is(
+  button,
+  [role="button"],
+  [role="radio"],
+  [role="checkbox"],
+  [role="switch"],
+  [role="tab"],
+  [role="option"],
+  [role="menuitem"],
+  [role="menuitemradio"],
+  [role="menuitemcheckbox"],
+  label:has([role="radio"], [role="checkbox"], [role="switch"]),
+  :is([role="radio"], [role="checkbox"], [role="switch"]) ~ label
+):not(
+  :disabled,
+  [aria-disabled="true"],
+  [data-disabled]:not([data-disabled="false"]),
+  [data-sidebar="rail"]
+) {
+  cursor: pointer;
+}
+
+/* #endregion */

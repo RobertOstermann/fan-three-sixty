@@ -618,6 +618,16 @@
                   }
                 }
               },
+              "deletedAt": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
               "email": {
                 "nullable": false,
                 "type": {
@@ -684,6 +694,9 @@
               "fields": {
                 "createdAt": {
                   "column": "createdAt"
+                },
+                "deletedAt": {
+                  "column": "deletedAt"
                 },
                 "email": {
                   "column": "email"
@@ -1200,6 +1213,14 @@
                     "precision": 3
                   }
                 },
+                "deletedAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
                 "email": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
@@ -1266,7 +1287,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "f9a31a47130d403e85abe805f27801ea7b0f4b8f67aa5accd241226595f2d2e0"
+    "storageHash": "0488a527c90045794b7d1815986672be9a108b15c59998d215015b1b435f3e0f"
   },
   "requiredCapabilities": [
     "conn.interactiveTransactions",

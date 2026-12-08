@@ -83,6 +83,10 @@ interactively on warnings or failures, so run the commands individually.
 - The React Compiler handles memoization; don't add `useMemo` or `useCallback`
   by default.
 
+## Status
+
+- Real sign-in has been tested and works.
+
 ## Gotchas
 
 - Prisma 8 differs from earlier versions. Check the installed package's types

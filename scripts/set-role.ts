@@ -4,7 +4,7 @@
  *
  * Usage: npm run db:role -- <email> <admin|owner|staff|customer>
  *
- * Owners and staff are added to a "Demo Stand", created if needed.
+ * Also restores a deleted user. Owners and staff are added to a "Demo Stand", created if needed.
  */
 
 import "dotenv/config";
@@ -23,6 +23,8 @@ async function main() {
 
   await db.orm.public.User.where({ id: user.id }).update({
     isAdmin: role === "admin",
+    // Restores a deleted user
+    deletedAt: null,
   });
   await db.orm.public.StandMember.where({ userId: user.id }).delete();
 

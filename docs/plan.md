@@ -16,7 +16,7 @@ order's status until it is ready to pick up.
 | Customer | Everyone   | Choose an active stand, order with a ticket, follow it   |
 | Staff    | One stand  | See the stand's orders, move them along                  |
 | Owner    | One stand  | Staff abilities, plus edit the stand, menu, and staff    |
-| Admin    | The app    | Create and delete stands, assign owners, do all of above |
+| Admin    | The app    | Manage stands and users, plus all of the above           |
 
 ### Decisions
 
@@ -25,6 +25,13 @@ order's status until it is ready to pick up.
 - **Granting roles:** the first admin is set directly in the database. Admins
   create stands and assign their owners; owners add their staff. People are added
   by email and must have signed in once.
+- **Managing users:** admins see everyone who has signed in, change their admin
+  access and stand role, and delete them. Admins cannot change or delete
+  themselves: they already have full access, and so there is always an admin.
+  Making someone the owner of a stand replaces its current owner.
+- **Deleting users:** the person is archived (`deletedAt`), so their orders stay
+  intact, loses their roles, and can no longer use the app. Their login stays in
+  Neon Auth. `npm run db:role` restores them.
 - **Where roles live:** `User.isAdmin` is app-wide. Owner and staff are rows in
   `StandMember`.
 - **One stand each:** a person is owner or staff of at most one stand
@@ -60,7 +67,7 @@ order's status until it is ready to pick up.
 
 | Model         | Fields                                                         |
 | ------------- | -------------------------------------------------------------- |
-| `User`        | id (from Neon Auth), email, name, isAdmin                      |
+| `User`        | id (from Neon Auth), email, name, isAdmin, deletedAt           |
 | `StandMember` | standId, userId, role (`owner` or `staff`)                     |
 | `Stand`       | id, name, location, isActive, deletedAt                        |
 | `MenuItem`    | id, standId, name, priceCents, deletedAt                       |
@@ -76,7 +83,7 @@ and translations.
 ## 1. Check the skeleton
 
 - [x] Home page in a browser: no console errors, theme survives reload
-- [ ] Add `http://localhost:4000` as a trusted domain in Neon Auth, then sign up,
+- [x] Add `http://localhost:4000` as a trusted domain in Neon Auth, then sign up,
       reload, and sign out
 - [ ] Resolve the `npm run audit` findings
 
@@ -89,16 +96,19 @@ and translations.
 - [x] Server resolves the real user and the viewed role on each request
 - [x] Role-aware navigation and route guards
 - [x] "View as" dropdown, clearing cached queries on each switch
-- [ ] Set the first admin: `npm run db:role -- <email> admin`
+- [x] Set the first admin: `npm run db:role -- <email> admin`
 - [ ] Check the header, "View as", and work-in-progress pages while signed in
 
 ## 3. Admin and owner
 
-- [ ] Stands router: list, create, edit, activate, delete
-- [ ] Admin: stands page with `DataTable` and `SheetForm`, including the owner
-- [ ] Owner: edit their stand and activate it
-- [ ] Owner: add, edit, and remove menu items
-- [ ] Owner: add and remove staff by email
+- [x] Stands router: list, create, edit, activate, delete
+- [x] Admin: stands page with `DataTable` and `SheetForm`, including the owner
+- [x] Owner: edit their stand and activate it
+- [x] Owner: add, edit, and remove menu items
+- [x] Owner: add and remove staff by email
+- [x] Admin: users page listing everyone and their roles
+- [x] Admin: change a user's admin access and stand role
+- [x] Admin: delete a user, who then can no longer use the app
 
 ## 4. Staff
 

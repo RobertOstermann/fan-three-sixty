@@ -2,7 +2,7 @@ import type { PropsWithChildren } from "react";
 import { useLocation } from "@tanstack/react-router";
 
 import { AppSidebar } from "@/components/layout/AppSidebar";
-import { NAV_ITEMS } from "@/components/layout/nav";
+import { getNavPage, NAV_ITEMS } from "@/components/layout/nav";
 import {
   SidebarInset,
   SidebarProvider,
@@ -20,7 +20,8 @@ export function AppLayout(props: PropsWithChildren<{ viewer: Viewer }>) {
   const isOpen = usePersistStore((state) => state.sidebar.isOpen);
   const setIsOpen = usePersistStore((state) => state.sidebar.setIsOpen);
   const { pathname } = useLocation();
-  const page = Object.entries(NAV_ITEMS).find(([to]) => to === pathname)?.[1];
+  const navPage = getNavPage(pathname);
+  const page = navPage && NAV_ITEMS[navPage];
 
   return (
     <SidebarProvider
