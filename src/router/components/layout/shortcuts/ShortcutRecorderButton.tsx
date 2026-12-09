@@ -1,4 +1,4 @@
-import type { Hotkey } from "@tanstack/react-hotkeys";
+import type { AppHotkeyBinding } from "@tanstack/react-hotkeys";
 import { cn } from "cn";
 import { RotateCcw, X } from "lucide-react";
 
@@ -10,7 +10,7 @@ import { Button } from "@/components/shadcn/ui/button";
 export type ShortcutRecorderButtonProps = {
   /** What the shortcut runs, already translated, for the button's label */
   actionLabel: string;
-  hotkey: Hotkey | undefined;
+  hotkey: NonNullable<AppHotkeyBinding> | undefined;
   isRecording: boolean;
   onToggleRecording: () => void;
   onCancelRecording: () => void;

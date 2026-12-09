@@ -1,9 +1,5 @@
-import type { AppHotkeyId, Hotkey } from "@tanstack/react-hotkeys";
-import {
-  isHotkeySequence,
-  useAppHotkeys,
-  useFormatForDisplay,
-} from "@tanstack/react-hotkeys";
+import type { AppHotkeyBinding, AppHotkeyId } from "@tanstack/react-hotkeys";
+import { useAppHotkeys, useFormatForDisplay } from "@tanstack/react-hotkeys";
 import { cn } from "cn";
 
 import { Kbd, KbdGroup } from "@/components/shadcn/ui/kbd";
@@ -18,10 +14,21 @@ type Props = {
     }
   | {
       /** Shows these keys */
-      hotkey: Hotkey;
+      hotkey: NonNullable<AppHotkeyBinding>;
       shortcut?: never;
     }
 );
+
+/** The key labels of each step: one step for a chord, several for a sequence */
+function toSteps(parts: string | string[] | string[][]): string[][] {
+  if (typeof parts === "string") return [[parts]];
+
+  const sequence = parts.filter((part) => typeof part !== "string");
+
+  return sequence.length > 0
+    ? sequence
+    : [parts.filter((part) => typeof part === "string")];
+}
 
 /**
  * The keys of a keyboard shortcut, e.g. `⌃ B` on macOS and `Ctrl B` elsewhere.
@@ -36,13 +43,15 @@ export function ShortcutKeys(props: Props) {
 
   if (!hotkey) return undefined;
 
-  const steps = isHotkeySequence(hotkey) ? hotkey : [hotkey];
+  // A chord gives its key labels, and a sequence gives them for each step
+  const parts = formatForDisplay(hotkey, { parts: true });
+  const steps = toSteps(parts);
 
   return (
     <span className={cn("inline-flex items-center gap-1", props.className)}>
       {steps.map((step, index) => (
         <KbdGroup key={index}>
-          {formatForDisplay(step, { parts: true }).map((key) => (
+          {step.map((key) => (
             <Kbd key={key}>{key}</Kbd>
           ))}
         </KbdGroup>

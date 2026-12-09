@@ -17,6 +17,7 @@ import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { themeScript } from "@/components/providers/themeScript";
 import { Toaster } from "@/components/shadcn/ui/sonner";
 import { TooltipProvider } from "@/components/shadcn/ui/tooltip";
+import { getPlatform } from "@/server/platform";
 import type { AppRouter } from "@/server/trpc/router";
 import styles from "@/styles.css?url";
 
@@ -26,6 +27,7 @@ type RouterContext = {
 };
 
 export const Route = createRootRouteWithContext<RouterContext>()({
+  loader: () => getPlatform(),
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -37,11 +39,15 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       { rel: "icon", href: "/favicon.ico" },
     ],
   }),
+  // The platform doesn't change while the app is open
+  staleTime: Infinity,
   component: RootComponent,
   notFoundComponent: () => <NotFoundComponent fullScreen />,
 });
 
 function RootComponent() {
+  const platform = Route.useLoaderData();
+
   return (
     <html lang="en-US" suppressHydrationWarning>
       <head>
@@ -51,7 +57,7 @@ function RootComponent() {
       <body>
         <ThemeProvider>
           <TextDirectionProvider>
-            <ShortcutsProvider>
+            <ShortcutsProvider platform={platform}>
               <TooltipProvider>
                 <Outlet />
                 <Toaster />

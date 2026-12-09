@@ -46,7 +46,7 @@ Everyone, whatever their role, can also order for themselves.
 
 ## How it works
 
-One TypeScript app serves both the pages and the API:
+One TypeScript app serves both the pages and the API (see the [project guide](docs/README.md) for each part):
 
 - **Interface:** file-based routes in `src/router/routes`, built for phones first.
   Pages, tabs, filters, open sheets, and the cart live in the URL, so they

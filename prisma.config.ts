@@ -15,6 +15,12 @@ export default definePrismaConfig({
       requiredCapabilities: [...postgres18, ...postgresDriver],
     },
     // The direct (unpooled) connection, which migrations need
-    db: { connection: process.env["DATABASE_URL"] },
+    // (`verify-full` is what `sslmode=require` already means, minus a warning)
+    db: {
+      connection: process.env["DATABASE_URL"]?.replace(
+        "sslmode=require",
+        "sslmode=verify-full",
+      ),
+    },
   }),
 });
