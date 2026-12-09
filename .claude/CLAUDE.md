@@ -5,8 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Project
 
 A take-home interview project: a small web app that addresses a common
-organizational challenge, deployed to a public URL. Don't limit the work to the
-brief's two-hour target.
+organizational challenge, deployed to a public URL..
 
 - [docs/task/requirements.md](../docs/task/requirements.md): the brief
 - [docs/task/plan.md](../docs/task/plan.md): the checklist; update it as items are done
@@ -26,16 +25,16 @@ it. Anything not needed for the demo goes under "Later" in the plan. Every decis
 
 ## Commands
 
-| Command                             | Use                                         |
-| ----------------------------------- | ------------------------------------------- |
-| `npm start`                         | Dev server on http://localhost:4000         |
-| `npm run ts:check`                  | Type check                                  |
-| `npm run lint` / `npm run fix`      | Lint, or fix                                |
-| `npm run build`                     | Production build                            |
-| `npm run codegen:translations`      | Regenerate translation resources            |
-| `npm run db:emit`                   | Regenerate types after editing the contract |
-| `npm run db:plan`                   | Create a migration                          |
-| `npm run db:migrate`                | Apply migrations                            |
+| Command                        | Use                                         |
+| ------------------------------ | ------------------------------------------- |
+| `npm start`                    | Dev server on http://localhost:4000         |
+| `npm run ts:check`             | Type check                                  |
+| `npm run lint` / `npm run fix` | Lint, or fix                                |
+| `npm run build`                | Production build                            |
+| `npm run codegen:translations` | Regenerate translation resources            |
+| `npm run db:emit`              | Regenerate types after editing the contract |
+| `npm run db:plan`              | Create a migration                          |
+| `npm run db:migrate`           | Apply migrations                            |
 
 `npm run checks` runs type check, lint, translations, and audit, but prompts
 interactively on warnings or failures, so run the commands individually.
