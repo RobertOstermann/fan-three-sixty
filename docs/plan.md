@@ -31,7 +31,7 @@ order's status until it is ready to pick up.
   Making someone the owner of a stand replaces its current owner.
 - **Deleting users:** the person is archived (`deletedAt`), so their orders stay
   intact, loses their roles, and can no longer use the app. Their login stays in
-  Neon Auth. `npm run db:role` restores them.
+  Neon Auth.
 - **Names:** everyone can change their own name on the profile page. The app's
   `User` row owns it: it is copied from Neon Auth on first sign-in only. Orders
   show the current name.
@@ -100,7 +100,6 @@ and translations.
 - [x] Server resolves the real user and the impersonated person on each request
 - [x] Role-aware navigation and route guards
 - [x] Impersonate page, clearing cached queries on each switch
-- [x] Set the first admin: `npm run db:role -- <email> admin`
 
 ## 3. Admin and owner
 

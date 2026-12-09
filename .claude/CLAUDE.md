@@ -36,7 +36,6 @@ it. Anything not needed for the demo goes under "Later" in the plan. Every decis
 | `npm run db:emit`                   | Regenerate types after editing the contract |
 | `npm run db:plan`                   | Create a migration                          |
 | `npm run db:migrate`                | Apply migrations                            |
-| `npm run db:role -- <email> <role>` | Set a person's role                         |
 
 `npm run checks` runs type check, lint, translations, and audit, but prompts
 interactively on warnings or failures, so run the commands individually.

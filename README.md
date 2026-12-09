@@ -65,9 +65,6 @@ up), one step at a time. Staff can move it back to fix a mistake.
 
 ## Decisions and tradeoffs
 
-The brief suggests two hours. I went past that to build the whole ordering loop
-with all four roles, and cut these corners:
-
 | Decision                                | Tradeoff                                                |
 | --------------------------------------- | ------------------------------------------------------- |
 | No event ticket needed to order         | Anyone who signs up can order                           |
@@ -92,7 +89,7 @@ Some things were worth doing properly:
 
 With more time, roughly in this order:
 
-1. More tests (only the role rules have any), starting with order changes, and
+1. Add tests, starting with the role rules and order changes, and
    running them in CI.
 2. Live order updates and a "ready for pickup" notification.
 3. Payments and event ticket verification.
@@ -127,11 +124,7 @@ npm start                  # dev server on http://localhost:4000
 ```
 
 In the Neon console, add `http://localhost:4000` as a trusted domain for Auth.
-Then sign up in the app and make yourself the first admin:
-
-```bash
-npm run db:role -- <email> admin
-```
+Then sign up in the app.
 
 On macOS, `npm run setup` can instead install the right Node.js version with asdf
 and Homebrew, install dependencies, and create `.env`.
@@ -159,12 +152,10 @@ and Homebrew, install dependencies, and create `.env`.
 | `npm run preview`                   | Run the production build                     |
 | `npm run checks`                    | Type check, lint, translations, and audit    |
 | `npm run fix`                       | Fix lint issues                              |
-| `npx vitest run`                    | Run the tests                                |
 | `npm run codegen:translations`      | Regenerate translation resources             |
 | `npm run db:emit`                   | Regenerate types after editing the contract  |
 | `npm run db:plan`                   | Create a migration from contract changes     |
 | `npm run db:migrate`                | Apply pending migrations                     |
-| `npm run db:role -- <email> <role>` | Set a person's role, such as the first admin |
 
 Pull requests run the type check, lint, and translation checks, plus an audit
 when dependencies change.
