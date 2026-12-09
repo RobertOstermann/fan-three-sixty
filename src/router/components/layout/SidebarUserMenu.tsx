@@ -1,11 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import {
-  ChevronsUpDown,
-  LogOut,
-  UserPlus,
-  UserRound,
-  VenetianMask,
-} from "lucide-react";
+import { ChevronsUpDown, LogOut, VenetianMask } from "lucide-react";
 
 import type { Viewer } from "@/router/routes/_user/+layout";
 
@@ -14,9 +8,7 @@ import { Avatar, AvatarFallback } from "@/components/shadcn/ui/avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/shadcn/ui/dropdown-menu";
@@ -27,20 +19,17 @@ import {
   useSidebar,
 } from "@/components/shadcn/ui/sidebar";
 import { authClient } from "@/helper/auth";
-import { useAccounts } from "@/helper/useAccounts";
 import { switchImpersonation } from "@/helper/view";
 import { useTranslation } from "@/i18n/hooks";
 
 /**
  * The user button at the bottom of the sidebar. Shows the role in use, and
- * opens a menu to switch accounts, impersonate someone, or sign out.
+ * opens a menu to impersonate someone or sign out.
  */
 export function SidebarUserMenu({ viewer }: { viewer: Viewer }) {
   const { t } = useTranslation();
   const { isMobile } = useSidebar();
-  const { user, view, actor, isImpersonating } = viewer;
-  const { accounts, switchTo, add } = useAccounts();
-  const others = accounts.filter((account) => account.id !== actor.id);
+  const { user, view, isImpersonating } = viewer;
 
   return (
     <SidebarMenu>
@@ -93,27 +82,6 @@ export function SidebarUserMenu({ viewer }: { viewer: Viewer }) {
                 <DropdownMenuSeparator />
               </>
             )}
-            {others.length > 0 && (
-              <DropdownMenuGroup>
-                <DropdownMenuLabel>
-                  <Typography text="components.accounts.switch" />
-                </DropdownMenuLabel>
-                {others.map((account) => (
-                  <DropdownMenuItem
-                    key={account.id}
-                    onClick={() => switchTo(account.id)}
-                  >
-                    <UserRound />
-                    <span className="truncate">{account.email}</span>
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuGroup>
-            )}
-            <DropdownMenuItem onClick={add}>
-              <UserPlus />
-              <Typography text="components.accounts.add" />
-            </DropdownMenuItem>
-            <DropdownMenuSeparator />
             <DropdownMenuItem
               onClick={async () => {
                 await authClient.signOut();

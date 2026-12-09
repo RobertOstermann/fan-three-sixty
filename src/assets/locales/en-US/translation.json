@@ -114,12 +114,6 @@
       "pages": "Pages",
       "actions": "Actions"
     },
-    "accounts": {
-      "switch": "Switch account",
-      "add": "Add another account",
-      "continue_as": "Continue as {{email}}",
-      "switch_error": "That account is no longer signed in."
-    },
     "quantity": {
       "decrease": "One fewer {{name}}",
       "increase": "One more {{name}}"
@@ -193,7 +187,7 @@
       },
       "cookies": {
         "heading": "Cookies and local storage",
-        "body": "The app uses cookies to keep you signed in, including to any other accounts you add, and to remember who you are impersonating. Your theme, sidebar and keyboard shortcuts are stored in your browser. It uses no advertising or tracking cookies."
+        "body": "The app uses cookies to keep you signed in, and to remember who you are impersonating. Your theme, sidebar and keyboard shortcuts are stored in your browser. It uses no advertising or tracking cookies."
       },
       "deletion": {
         "heading": "Retention and deletion",

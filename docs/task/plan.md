@@ -114,10 +114,6 @@ and translations.
 - [x] Admin: change a user's admin access and stand role
 - [x] Admin: delete a user, who then can no longer use the app
 
-## Also: switching accounts
-
-- [x] Stay signed in as several accounts and switch between them
-
 ## Also: profile
 
 - [x] Profile page to change your name, shown on your orders

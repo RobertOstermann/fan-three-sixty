@@ -1,5 +1,4 @@
 import { getViewer } from "@/server/access/viewer";
-import { accountsRouter } from "./accountsRouter";
 import { customerRouter } from "./customerRouter";
 import { impersonateRouter } from "./impersonateRouter";
 import { ordersRouter } from "./ordersRouter";
@@ -10,7 +9,6 @@ import { publicProcedure, router } from "./trpc";
 import { usersRouter } from "./usersRouter";
 
 export const appRouter = router({
-  accounts: accountsRouter,
   /** The signed-in person and their view, or why there is none */
   me: publicProcedure.query(({ ctx }) =>
     getViewer(ctx.request, ctx.responseHeaders),

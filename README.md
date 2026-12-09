@@ -40,8 +40,7 @@ Everyone, whatever their role, can also order for themselves.
 - **Stand setup:** clipart menu pictures, and a sample menu to fill an empty one.
 - **Impersonate:** admins can use the app as anyone who is not an admin, and
   owners as one of their staff. Handy for demoing every role from one account.
-- **Accounts:** stay signed in to several and switch between them, and change
-  your name on the profile page.
+- **Profile:** change your name, which is shown on your orders.
 - **Comfort:** light and dark themes, and customizable keyboard shortcuts.
 
 ## How it works
